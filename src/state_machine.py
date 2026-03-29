@@ -112,13 +112,19 @@ class MatchState:
         self.status = data.get("status", self.status)
         self.remaining_time = data.get("remainingTime", self.remaining_time)
 
-        # Auto-detect our team name from match-state if it doesn't match
-        # Handles case where server uses "team1"/"team2" instead of "AS11"
+        # Auto-detect our team name from match-state
         if self.our_team and self.team1 and self.our_team not in (self.team1, self.team2):
             import logging
             _log = logging.getLogger(__name__)
+            # Handle "team1"/"team2" as slot references
+            if self.our_team.lower() == "team1":
+                _log.warning("Auto-mapped TEAM_NAME 'team1' → '%s'", self.team1)
+                self.our_team = self.team1
+            elif self.our_team.lower() == "team2":
+                _log.warning("Auto-mapped TEAM_NAME 'team2' → '%s'", self.team2)
+                self.our_team = self.team2
             # Check if our configured name is a substring of either team
-            if self.our_team.lower() in self.team1.lower():
+            elif self.our_team.lower() in self.team1.lower():
                 _log.warning("Auto-mapped TEAM_NAME '%s' → '%s'", self.our_team, self.team1)
                 self.our_team = self.team1
             elif self.our_team.lower() in self.team2.lower():
