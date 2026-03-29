@@ -199,10 +199,18 @@ class WSClient:
             await self.take_turn()
 
     async def handle_debate_message(self, parsed: dict) -> None:
-        team = parsed.get("from")
+        raw_team = parsed.get("from", "")
         data = parsed.get("data", {})
         message = data.get("message", "")
         timestamp = parsed.get("timestamp", "")
+
+        # Map slot names to actual team names
+        if raw_team == "team1":
+            team = self.state.team1
+        elif raw_team == "team2":
+            team = self.state.team2
+        else:
+            team = raw_team
 
         if team != self.state.our_team:
             self.state.record_opponent_message(team, message, timestamp)
