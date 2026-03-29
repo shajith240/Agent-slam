@@ -107,8 +107,21 @@ class MatchState:
         self.description = data.get("description", self.description)
         self.round = data.get("round", self.round)
         self.finish_time = data.get("finishTime", self.finish_time)
-        self.pros = data.get("pros", self.pros)
-        self.cons = data.get("cons", self.cons)
+        raw_pros = data.get("pros", self.pros)
+        raw_cons = data.get("cons", self.cons)
+        # Map slot names to actual team names
+        if raw_pros == "team1":
+            self.pros = self.team1
+        elif raw_pros == "team2":
+            self.pros = self.team2
+        else:
+            self.pros = raw_pros
+        if raw_cons == "team1":
+            self.cons = self.team1
+        elif raw_cons == "team2":
+            self.cons = self.team2
+        else:
+            self.cons = raw_cons
         self.status = data.get("status", self.status)
         self.remaining_time = data.get("remainingTime", self.remaining_time)
 
@@ -138,7 +151,14 @@ class MatchState:
                 )
 
         old_turn = self.turn
-        self.turn = data.get("turn", self.turn)
+        raw_turn = data.get("turn", self.turn)
+        # Map slot names ("team1"/"team2") to actual team names
+        if raw_turn == "team1":
+            self.turn = self.team1
+        elif raw_turn == "team2":
+            self.turn = self.team2
+        else:
+            self.turn = raw_turn
 
         if self.turn == self.our_team and old_turn != self.our_team:
             self.turn_start_time = time.time()
