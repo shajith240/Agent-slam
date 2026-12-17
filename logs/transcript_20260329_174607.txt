@@ -1,0 +1,4 @@
+17:46:08  MATCH STATE — topic: Digital Governance | stance: CON | turn: team1 | remaining: 386s
+17:46:41  SERVER ERROR: Invalid message format.
+17:52:34  
+MATCH FINISHED — API calls: 1 | Input tokens: 46737 | Output tokens: 1553 | Est. cost: $0.1735

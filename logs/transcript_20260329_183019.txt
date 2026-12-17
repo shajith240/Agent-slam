@@ -1,0 +1,16 @@
+18:30:20  SERVER ERROR: Invalid message format.
+18:31:14  MATCH STATE — topic: Digital Policy | stance: PRO | turn: AS11 | remaining: 599s
+18:32:05  
+------------------------------------------------------------
+[US — FAST] (2777 chars, 12.7s, phase=rebuttal_first):
+Children under 14 must be banned from social media to protect their developing minds from documented psychological harm, predatory exploitation, and addictive design mechanisms that prioritize profit over wellbeing.
+
+First, social media platforms deploy sophisticated algorithmic manipulation that targets children's neurological vulnerabilities. The European Union recognized these digital threats by implementing the Artificial Intelligence Act in August 2024, specifically addressing high-risk AI systems that pose significant risks to health, safety, and fundamental rights (Source: https://www.iiea.com/blog/the-transition-to-a-new-digital-policy-agenda-eu-digital-policy-2025-2026). Children under 14 lack the cognitive maturity to recognize when algorithms are exploiting their attention through dopamine-driven feedback loops. Their prefrontal cortex, responsible for impulse control and risk assessment, remains underdeveloped until their mid-twenties. Allowing tech companies unrestricted access to shape young minds during critical developmental windows is neurologically reckless and ethically indefensible.
+
+Second, evidence-based digital policymaking demonstrates that proactive regulation delivers measurable protection for vulnerable populations. Research confirms that evidence-based approaches in digital policy improve consumer and market outcomes by creating effective, fit-for-purpose protections (Source: https://digitalregulation.org/evidence-based-approaches-in-digital-policy-regulation-and-governance/). The European Commission's recent enforcement action fining X 120 million euros for breaching transparency obligations proves that accountability mechanisms work when implemented with resolve (Source: https://www.techpolicy.press/global-digital-policy-roundup-december-2025/). A social media age ban represents precisely this kind of evidence-driven intervention, translating documented developmental science into enforceable safeguards.
+
+Third, comprehensive digital regulation yields substantial societal benefits that far outweigh implementation costs. The European Commission projects its Digital Omnibus proposals will generate at least six billion euros in administrative cost savings for businesses and public administrations by 2029 (Source: https://iapp.org/news/a/eu-digital-omnibus-analysis-of-key-changes). Furthermore, 77% of European respondents in the 2025 AI Governance Profession Survey agreed that regulation actively helps their organizations use digital technology for innovation while achieving business outcomes (Source: https://iapp.org/resources/article/eu-digital-laws-report). Protection and progress are not opposing forces—smart regulation creates the trust infrastructure that enables sustainable digital innovation.
+
+.
+------------------------------------------------------------
+18:32:05  SERVER ERROR: Too many messages!

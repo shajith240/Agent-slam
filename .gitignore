@@ -5,3 +5,13 @@ venv/
 .venv/
 logs/*.log
 !logs/.gitkeep
+node_modules/
+dist/
+build/
+.next/
+.astro/
+target/
+.gradle/
+.cache/
+test-results/
+/.env

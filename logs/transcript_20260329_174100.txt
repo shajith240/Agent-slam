@@ -1,0 +1,2 @@
+17:41:01  SERVER ERROR: Invalid message format.
+17:42:34  MATCH STATE — topic: Digital Governance | stance: CON | turn: team1 | remaining: 599s
