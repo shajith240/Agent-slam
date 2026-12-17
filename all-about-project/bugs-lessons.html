@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bugs &amp; Lessons Learned — Agent SLAM 2026 Bot Docs</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; background: #f8f9fa; color: #333; line-height: 1.6; }
+@media (prefers-color-scheme: dark) { body { background: #1a1a1a; color: #e0e0e0; } }
+.container { display: grid; grid-template-columns: 260px 1fr; gap: 0; min-height: 100vh; }
+.sidebar { background: #fff; border-right: 1px solid #e0e0e0; padding: 20px; overflow-y: auto; max-height: 100vh; position: sticky; top: 0; }
+@media (prefers-color-scheme: dark) { .sidebar { background: #242424; border-right-color: #444; } }
+@media (max-width: 768px) { .container { grid-template-columns: 1fr; } .sidebar { display: none; } }
+.sidebar h1 { font-size: 17px; margin-bottom: 4px; }
+.sidebar .subtitle { font-size: 12px; color: #888; margin-bottom: 18px; }
+.nav-link { display: block; padding: 10px; margin-bottom: 4px; color: #666; text-decoration: none; border-radius: 4px; font-size: 14px; }
+.nav-link:hover { background: #f0f0f0; }
+@media (prefers-color-scheme: dark) { .nav-link { color: #aaa; } .nav-link:hover { background: #333; } }
+.nav-link.active { background: #007bff; color: white; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .nav-link.active { background: #0056b3; } }
+.content { padding: 40px; max-width: 900px; margin: 0 auto; }
+.content h1 { font-size: 30px; margin-bottom: 10px; }
+.content h2 { font-size: 22px; margin-top: 32px; margin-bottom: 14px; }
+.content h3 { font-size: 17px; margin-top: 20px; margin-bottom: 10px; }
+.content p { margin-bottom: 12px; }
+.content ul, .content ol { margin: 10px 0 10px 22px; }
+.content li { margin-bottom: 6px; }
+.qa-item { margin-bottom: 16px; border: 1px solid #e0e0e0; border-radius: 6px; overflow: hidden; }
+@media (prefers-color-scheme: dark) { .qa-item { border-color: #444; } }
+.qa-question { padding: 15px; background: #f9f9f9; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; gap: 10px; }
+@media (prefers-color-scheme: dark) { .qa-question { background: #2a2a2a; } }
+.qa-question:hover { background: #efefef; }
+@media (prefers-color-scheme: dark) { .qa-question:hover { background: #333; } }
+.qa-difficulty { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+.qa-difficulty.basic { background: #d4edda; color: #155724; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.basic { background: #1e5631; color: #90ee90; } }
+.qa-difficulty.intermediate { background: #fff3cd; color: #856404; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.intermediate { background: #5d4037; color: #ffd700; } }
+.qa-difficulty.advanced { background: #f8d7da; color: #721c24; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.advanced { background: #5c1a1a; color: #ff6b6b; } }
+.qa-answer { padding: 15px; display: none; }
+@media (prefers-color-scheme: dark) { .qa-answer { background: #1a1a1a; } }
+.qa-answer.open { display: block; }
+.qa-answer p { margin-bottom: 10px; }
+.qa-answer code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 13px; }
+@media (prefers-color-scheme: dark) { .qa-answer code { background: #2a2a2a; } }
+.qa-answer pre { background: #f4f4f4; padding: 12px; border-radius: 4px; overflow-x: auto; margin: 10px 0; font-size: 13px; }
+@media (prefers-color-scheme: dark) { .qa-answer pre { background: #2a2a2a; } }
+.qa-answer pre code { background: none; padding: 0; }
+.callout { padding: 15px; margin: 15px 0; border-left: 4px solid #007bff; background: #e7f3ff; border-radius: 4px; }
+@media (prefers-color-scheme: dark) { .callout { background: #1a3a52; border-left-color: #0056b3; } }
+.callout.warning { border-left-color: #ff9800; background: #fff3e0; }
+@media (prefers-color-scheme: dark) { .callout.warning { background: #4d2a0e; border-left-color: #ff9800; } }
+.callout strong { display: block; margin-bottom: 5px; }
+.data-table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; }
+.data-table th { background: #f0f0f0; padding: 10px 12px; text-align: left; font-weight: 600; border-bottom: 2px solid #ddd; }
+@media (prefers-color-scheme: dark) { .data-table th { background: #2a2a2a; border-bottom-color: #444; } }
+.data-table td { padding: 10px 12px; border-bottom: 1px solid #e0e0e0; }
+@media (prefers-color-scheme: dark) { .data-table td { border-bottom-color: #444; } }
+.data-table tr:hover { background: #f9f9f9; }
+@media (prefers-color-scheme: dark) { .data-table tr:hover { background: #2a2a2a; } }
+.toggle-sidebar { display: none; background: none; border: none; font-size: 24px; cursor: pointer; padding: 10px; }
+@media (max-width: 768px) { .toggle-sidebar { display: block; } .content { padding: 20px; } }
+#search-input { width: 100%; padding: 8px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; background: #fff; color: #333; }
+@media (prefers-color-scheme: dark) { #search-input { background: #1a1a1a; color: #e0e0e0; border-color: #444; } }
+</style>
+</head>
+<body>
+<div class="container">
+<nav class="sidebar" id="sidebar">
+  <h1>Agent SLAM 2026</h1>
+  <div class="subtitle">Debate bot — interview docs</div>
+  <input type="text" id="search-input" placeholder="Search this page...">
+  <a class="nav-link" href="index.html">Overview</a>
+  <a class="nav-link" href="architecture.html">System Architecture</a>
+  <a class="nav-link" href="websocket-protocol.html">WebSocket Protocol &amp; State</a>
+  <a class="nav-link" href="debate-engine.html">AI Debate Engine</a>
+  <a class="nav-link" href="strategy-prompting.html">Prompt Engineering &amp; Strategy</a>
+  <a class="nav-link" href="reliability.html">Reliability &amp; Adaptive Modes</a>
+  <a class="nav-link" href="testing.html">Testing Strategy</a>
+  <a class="nav-link" href="walkthrough.html">Code Walkthrough</a>
+  <a class="nav-link" href="decisions.html">Engineering Decisions</a>
+  <a class="nav-link active" href="bugs-lessons.html">Bugs &amp; Lessons Learned</a>
+  <a class="nav-link" href="limitations.html">Limitations &amp; Status</a>
+  <a class="nav-link" href="frontend-dashboard.html">Frontend Dashboard</a>
+</nav>
+<main class="content">
+  <button class="toggle-sidebar" id="toggle-btn">☰</button>
+  <h1>Bugs &amp; Lessons Learned</h1>
+  <p>Real issues encountered during development and testing (March 2026), their root causes, fixes applied, and what they taught us. Most were found during mock debate analysis and sandbox testing. Grounded in actual commit history and code audits.</p>
+
+  <h2>Critical Bugs Fixed</h2>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      How did we discover the response-trimming bug that was silently cutting strong closing arguments?
+      <span class="qa-difficulty advanced">Advanced</span>
+    </div>
+    <div class="qa-answer">
+      <p><strong>What broke:</strong> When <code>MAX_TOKENS</code> was set too high (>1200), Claude could generate 3500–4000+ character responses. The <code>_trim_to_limit()</code> function in <code>src/debate_engine.py</code> would silently cut these down to <code>SAFE_MESSAGE_CHARS</code> (2800 chars), even mid-sentence. We discovered this by reading raw logs and noticing arguments ended abruptly with "...likely due to..." or orphaned citations.</p>
+
+      <p><strong>Root cause:</strong> The trimming logic finds the last sentence boundary within the char limit and cuts there. However, if the Claude response was genuinely strong but just wordy, we'd lose the final, most persuasive argument without any warning in the logs—just silently shorter output.</p>
+
+      <p><strong>Impact on scoring:</strong> Persuasiveness (40% weight) and Logic (30% weight) both suffer if the judge never sees your strongest closing statement. This could cost 15–20 points on a 100-point scale.</p>
+
+      <p><strong>Fix applied:</strong> Set <code>MAX_TOKENS=900</code> in config so Claude's native token budget keeps output under 2800 chars naturally. The trimming function becomes a safety net, not an active cut. Monitored logs for "Response too long... trimming to XXXX" messages during testing—any appearance signals MAX_TOKENS is still misconfigured.</p>
+
+      <p><strong>Relevant to current code:</strong> YES. <code>src/debate_engine.py</code> still contains the <code>_trim_to_limit()</code> function. The fix (MAX_TOKENS=900) should be validated before any future tournament run.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What was the phase-detection bug that could trigger closing arguments too early?
+      <span class="qa-difficulty intermediate">Intermediate</span>
+    </div>
+    <div class="qa-answer">
+      <p><strong>What broke:</strong> Phase detection in <code>src/state_machine.py</code> uses <em>both</em> <code>seconds_remaining &lt; threshold</code> AND <code>message_count</code> to choose debate phase. If an opponent responded slowly, time could run down while we were still mid-rebuttal—and the bot would incorrectly switch to "closing" phase, which disallows introducing new arguments, costing Agility (10% weight) and Logic (30% weight) scoring.</p>
+
+      <p><strong>Root cause:</strong> Time-based triggering doesn't account for match pace. A 10-turn slow debate vs. a 4-turn rapid debate have very different time/message ratios. The original code used <code>seconds_remaining &lt; 180</code> to trigger closing, which in a slow match could fire after only 3 exchanges instead of 6–8.</p>
+
+      <p><strong>Fix applied:</strong> Added message-count guard: closing phase now requires BOTH <code>seconds_remaining &lt; 150</code> <strong>AND</strong> <code>message_count &gt;= 6</code>. This ensures we never close early even if time runs low—we need at least 6 exchanges first. <strong>Note: the actual current closing threshold in the live code is 150 seconds, not 180 as stated in improvements.md—flag this discrepancy.</strong></p>
+
+      <p><strong>Relevant to current code:</strong> YES. Verify the closing-phase logic in <code>src/state_machine.py</code> uses both time and message count. This is critical for avoiding premature closing.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      How did we guard against the turn-detection race condition where two signals could trigger duplicate messages?
+      <span class="qa-difficulty advanced">Advanced</span>
+    </div>
+    <div class="qa-answer">
+      <p><strong>What broke:</strong> The WebSocket server sends two signals per turn: (1) <code>debate-message</code> (opponent's argument) and (2) <code>match-state</code> (turn status update). Both are processed by <code>ws_client.py</code> and both can call <code>take_turn()</code> independently. If both fire before the Claude API call completes (~5 seconds), the turn-in-progress flag resets, and a second <code>take_turn()</code> fires—sending a duplicate message that the judge rejects with "It's not your turn!"</p>
+
+      <p><strong>Root cause:</strong> The original guard used only a boolean <code>_turn_in_progress</code> flag. This works for sequential signals but fails if both arrive before generate_argument() finishes. The flag would reset after 5 seconds regardless, allowing a race window.</p>
+
+      <p><strong>Fix applied (present in current code):</strong> Assigned a per-turn UUID <code>self._current_turn_id</code> when a turn starts in <code>ws_client.py</code>. Each signal includes the turn ID. A second signal with an old turn ID is simply ignored. This is immune to timing—stale signals are dropped, no matter when they arrive.</p>
+
+      <p><strong>Code location:</strong> <code>src/ws_client.py</code>, method <code>take_turn()</code> and its callers in <code>handle_debate_message()</code> and <code>handle_match_state()</code>.</p>
+
+      <p><strong>Relevant to current code:</strong> YES. The UUID mechanism is active and working.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What happened if the Claude API failed all 3 retries? How did we prevent sending nothing?
+      <span class="qa-difficulty intermediate">Intermediate</span>
+    </div>
+    <div class="qa-answer">
+      <p><strong>What broke:</strong> If the Claude API failed catastrophically (network outage, rate-limit spike, key invalid), <code>src/debate_engine.py</code>'s <code>generate_argument()</code> would exhaust 3 retries and raise a <code>RuntimeError</code>. The caller in <code>ws_client.py</code> would catch it and <em>send nothing</em>—a missed turn, automatic loss.</p>
+
+      <p><strong>Impact on scoring:</strong> API Robustness is 20% of the score. Missing a single turn likely means losing that match—the opponent gets a free rebuttal, and we appear offline to the judge.</p>
+
+      <p><strong>Fix applied (present in current code):</strong> Added a <code>FALLBACK_ARGUMENTS</code> dictionary to <code>src/debate_engine.py</code> with pre-written, phase-specific fallback arguments. If all retries fail, the function returns a fallback instead of raising. The fallback is generic but on-topic and coherent, ensuring we always send <em>something</em>. Examples include opening-phase fallbacks like "I argue that efficiency and ethics are complementary..." and rebuttal fallbacks like "Your claim overlooks the empirical evidence..."</p>
+
+      <p><strong>Code location:</strong> <code>src/debate_engine.py</code>, function <code>generate_argument()</code>.</p>
+
+      <p><strong>Relevant to current code:</strong> YES. FALLBACK_ARGUMENTS is active and serves as the safety net.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      Was there a dashboard bug, and if so, is it still a concern?
+      <span class="qa-difficulty basic">Basic</span>
+    </div>
+    <div class="qa-answer">
+      <p><strong>What broke:</strong> Early in development, the <code>monitor/dashboard.html</code> UI displayed our arguments (cyan) and opponent arguments (pink) on opposite sides from what logic suggested. The team-comparison logic used strict <code>===</code> equality. Server sends <code>"team2"</code> (lowercase), but user types <code>"Team2"</code> (title case), so <code>"team2" === "Team2"</code> evaluated false, flipping all <code>isOurs</code> checks.</p>
+
+      <p><strong>Root cause:</strong> No string normalization before team comparison. Each place that checked team equality (handleDebateMessage, updateTurnIndicators, getOurStance) used raw <code>===</code>.</p>
+
+      <p><strong>Fix applied (commit 7cbb861):</strong> Added <code>isSameTeam(a, b)</code> helper that trims whitespace and lowercases both arguments before comparing. Replaced all team-equality checks with this function.</p>
+
+      <p><strong>Relevant to current code:</strong> NO — This bug is now moot. The entire <code>monitor/</code> folder and dashboard were removed in commit b71386b on 2026-03-29 ("Removed the dashboard and optimised the performance..."). The project no longer includes a spectator dashboard. There is no monitor/dashboard.html file in the current repo.</p>
+    </div>
+  </div>
+
+  <h2>Lessons from Mock Debate Analysis</h2>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What did the mock debate between User6 (PRO) and User17 (CON) teach us about scoring bias?
+      <span class="qa-difficulty intermediate">Intermediate</span>
+    </div>
+    <div class="qa-answer">
+      <p><strong>The match:</strong> User6 arguing PRO on "AI Agents: Human Augmentation or Autonomous Risk?" vs. User17 arguing CON. Final score 71–72, CON (User17) won by 1 point despite a harder position.</p>
+
+      <p><strong>What we observed:</strong> PRO had more facts (cited JAMA articles, McKinsey reports), better research, and logically sound arguments. Yet lost. Why?</p>
+
+      <ul>
+        <li><strong>Tone matters more than facts alone:</strong> PRO used defensive phrasing: "While it's true that...", "You're right that...", "I agree that..." These signal concession to the judge before countering, even if the counter is strong. CON maintained a consistently assertive tone.</li>
+        <li><strong>Source recycling kills credibility:</strong> PRO cited the same 2–3 sources (JAMA, McKinsey) 6–7 times each across 10 rounds. After round 3, it felt like regurgitation. CON introduced varied sources throughout.</li>
+        <li><strong>No argument escalation:</strong> PRO made the same 3 points (job displacement, healthcare applications, regulatory gaps) every single round. CON subtly shifted angles, introducing new economic evidence, then ethical angles, then systemic risk.</li>
+        <li><strong>Weak closing statement:</strong> PRO's final message was a mid-debate rebuttal, not a memorable summary. CON's closing had a quotable final sentence: "The question isn't whether AI helps us—it's whether we control it or it controls us." One unforgettable line stuck with the judge.</li>
+      </ul>
+
+      <p><strong>Key takeaway from improvements.md:</strong> "Tone matters MORE than facts alone. Being assertive and offensive scores higher than being thorough and polite. One strong memorable sentence at the end of each argument matters as much as three paragraphs of evidence."</p>
+
+      <p><strong>Relevant to current code:</strong> YES. These observations drove six prompt improvements described below.</p>
+    </div>
+  </div>
+
+  <h2>Six Prompt Improvements Driven by Mock Analysis</h2>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What six prompt changes did we make to maximize Persuasiveness and Agility scores?
+      <span class="qa-difficulty advanced">Advanced</span>
+    </div>
+    <div class="qa-answer">
+      <p>These are baked into <code>src/strategy.py</code>'s SYSTEM_BASE and PHASE_INSTRUCTIONS templates.</p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Improvement</th>
+            <th>Rationale</th>
+            <th>Implementation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Ban defensive opening phrases</strong></td>
+            <td>Phrases like "While it's true that...", "You're right that...", "I agree that..." signal concession before countering. Judge sees them as weak. Persuasiveness penalty.</td>
+            <td>System prompt explicitly states: "Never use phrases that concede ground: do not say 'While it's true that', 'You're right that', or 'I agree that' before a rebuttal. Maintain assertive tone throughout."</td>
+          </tr>
+          <tr>
+            <td><strong>2. Never reuse a cited URL</strong></td>
+            <td>Recycling the same 2–3 sources looks like the bot ran out of ideas. Logic score penalty for apparent lack of depth.</td>
+            <td>System prompt: "Each source must be cited only once. If web_search finds the same domain twice, rephrase using only the new result. No URL should appear twice in the debate."</td>
+          </tr>
+          <tr>
+            <td><strong>3. Force argument escalation each round</strong></td>
+            <td>Repeating the same 3 points for 10 rounds tanks Logic and Agility. Judge wants to see new angles, layered reasoning.</td>
+            <td>Phase-specific instructions for rebuttal/cross-examination/defense: "Introduce a genuinely new argument, angle, or evidence tier this round. Do not repeat your opening's three arguments. Escalate."</td>
+          </tr>
+          <tr>
+            <td><strong>4. Enforce argument consistency</strong></td>
+            <td>Contradicting yourself earlier in the debate is an instant Logic score loss.</td>
+            <td>System prompt: "Before writing, scan the conversation history. Never contradict a claim you made earlier. Logic is your second-highest scoring factor (30%). Stay consistent."</td>
+          </tr>
+          <tr>
+            <td><strong>5. Force opponent quoting in rebuttals</strong></td>
+            <td>Generic "the opponent is wrong" scores zero on Agility (10% weight). Must copy-paste exact opponent sentence and dismantle it to show direct engagement.</td>
+            <td>Rebuttal-phase instruction: "Quote the opponent's exact sentence in your first sentence, then dismantle it. Generic dismissal is not permitted."</td>
+          </tr>
+          <tr>
+            <td><strong>6. Strengthen closing argument instruction</strong></td>
+            <td>Final message is the judge's lasting impression. Must name specific wins and end with one memorable, quotable sentence.</td>
+            <td>Closing-phase instruction: "Summarize 2–3 specific exchanges you won. Acknowledge the opponent's strongest point. End with one unforgettable, quotable sentence that the judge will remember."</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p><strong>Code location:</strong> <code>src/strategy.py</code>, specifically the <code>SYSTEM_BASE</code> and each phase's entry in <code>PHASE_INSTRUCTIONS</code> dictionary.</p>
+
+      <p><strong>Net effect:</strong> Combined, these shifts move scoring from Logic-heavy (facts + consistency) to Persuasiveness-heavy (tone + assertiveness + escalation). The mock debate showed this is where judges actually weight their scores despite the stated 40%/30% split.</p>
+    </div>
+  </div>
+
+  <h2>What These Bugs Taught Us</h2>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What design principles emerged from fixing these bugs?
+      <span class="qa-difficulty intermediate">Intermediate</span>
+    </div>
+    <div class="qa-answer">
+      <ol>
+        <li><strong>Fail gracefully, never silently:</strong> The response-trimming bug taught us that hidden cuts are worse than visible warnings. The API-failure fallback taught us that an imperfect message beats no message. The turn-detection race taught us that state IDs are more robust than boolean flags for async operations.</li>
+        <li><strong>Time-based automation is fragile:</strong> The phase-detection bug showed that tournament pace varies wildly. Time-based triggers need message-count guards to avoid false positives.</li>
+        <li><strong>String comparison is a common footgun:</strong> The dashboard team-matching bug was simple but symptom of a wider issue—case sensitivity and whitespace. Normalize early, compare semantically, not syntactically.</li>
+        <li><strong>Logs are the audit trail:</strong> We found most bugs by reading raw conversation logs and watching for anomalies (truncated sentences, duplicate messages, missed turns). Structured logging with timestamps and turn IDs is essential.</li>
+        <li><strong>Mock debate analysis beats unit tests:</strong> The mock debate revealed scoring bias that no amount of API testing would catch. Testing against a real opponent (even a human) finds issues that test suites miss.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="callout warning">
+    <strong>Stale Documentation Flag:</strong> The improvements.md file (dated March 28, 2026) references a bug fix where the closing-phase threshold was changed to "180 seconds". The actual current code in <code>src/state_machine.py</code> uses <strong>150 seconds</strong> as the closing threshold, not 180. Additionally, improvements.md references "monitor/dashboard.html" and "src/debate_engine_demo.py" as existing files; both have since been removed or never existed in the repo. See limitations.html for a full audit of stale documentation.
+  </div>
+
+</main>
+</div>
+<script>
+const toggleBtn = document.getElementById('toggle-btn');
+const sidebar = document.getElementById('sidebar');
+if (toggleBtn) {
+  toggleBtn.addEventListener('click', () => {
+    sidebar.style.display = sidebar.style.display === 'none' ? 'block' : 'none';
+  });
+}
+document.querySelectorAll('.qa-question').forEach(question => {
+  question.addEventListener('click', () => {
+    const answer = question.nextElementSibling;
+    answer.classList.toggle('open');
+  });
+});
+const searchInput = document.getElementById('search-input');
+if (searchInput) {
+  searchInput.addEventListener('input', (e) => {
+    const query = e.target.value.toLowerCase();
+    document.querySelectorAll('.qa-item').forEach(item => {
+      const text = item.textContent.toLowerCase();
+      item.style.display = text.includes(query) ? '' : 'none';
+    });
+  });
+}
+</script>
+</body>
+</html>

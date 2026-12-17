@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Architecture — Agent SLAM 2026 Bot Docs</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; background: #f8f9fa; color: #333; line-height: 1.6; }
+@media (prefers-color-scheme: dark) { body { background: #1a1a1a; color: #e0e0e0; } }
+.container { display: grid; grid-template-columns: 260px 1fr; gap: 0; min-height: 100vh; }
+.sidebar { background: #fff; border-right: 1px solid #e0e0e0; padding: 20px; overflow-y: auto; max-height: 100vh; position: sticky; top: 0; }
+@media (prefers-color-scheme: dark) { .sidebar { background: #242424; border-right-color: #444; } }
+@media (max-width: 768px) { .container { grid-template-columns: 1fr; } .sidebar { display: none; } }
+.sidebar h1 { font-size: 17px; margin-bottom: 4px; }
+.sidebar .subtitle { font-size: 12px; color: #888; margin-bottom: 18px; }
+.nav-link { display: block; padding: 10px; margin-bottom: 4px; color: #666; text-decoration: none; border-radius: 4px; font-size: 14px; }
+.nav-link:hover { background: #f0f0f0; }
+@media (prefers-color-scheme: dark) { .nav-link { color: #aaa; } .nav-link:hover { background: #333; } }
+.nav-link.active { background: #007bff; color: white; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .nav-link.active { background: #0056b3; } }
+.content { padding: 40px; max-width: 900px; margin: 0 auto; }
+.content h1 { font-size: 30px; margin-bottom: 10px; }
+.content h2 { font-size: 22px; margin-top: 32px; margin-bottom: 14px; }
+.content h3 { font-size: 17px; margin-top: 20px; margin-bottom: 10px; }
+.content p { margin-bottom: 12px; }
+.content ul, .content ol { margin: 10px 0 10px 22px; }
+.content li { margin-bottom: 6px; }
+.qa-item { margin-bottom: 16px; border: 1px solid #e0e0e0; border-radius: 6px; overflow: hidden; }
+@media (prefers-color-scheme: dark) { .qa-item { border-color: #444; } }
+.qa-question { padding: 15px; background: #f9f9f9; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; gap: 10px; }
+@media (prefers-color-scheme: dark) { .qa-question { background: #2a2a2a; } }
+.qa-question:hover { background: #efefef; }
+@media (prefers-color-scheme: dark) { .qa-question:hover { background: #333; } }
+.qa-difficulty { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+.qa-difficulty.basic { background: #d4edda; color: #155724; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.basic { background: #1e5631; color: #90ee90; } }
+.qa-difficulty.intermediate { background: #fff3cd; color: #856404; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.intermediate { background: #5d4037; color: #ffd700; } }
+.qa-difficulty.advanced { background: #f8d7da; color: #721c24; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.advanced { background: #5c1a1a; color: #ff6b6b; } }
+.qa-answer { padding: 15px; display: none; }
+@media (prefers-color-scheme: dark) { .qa-answer { background: #1a1a1a; } }
+.qa-answer.open { display: block; }
+.qa-answer p { margin-bottom: 10px; }
+.qa-answer code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 13px; }
+@media (prefers-color-scheme: dark) { .qa-answer code { background: #2a2a2a; } }
+.qa-answer pre { background: #f4f4f4; padding: 12px; border-radius: 4px; overflow-x: auto; margin: 10px 0; font-size: 13px; }
+@media (prefers-color-scheme: dark) { .qa-answer pre { background: #2a2a2a; } }
+.qa-answer pre code { background: none; padding: 0; }
+.callout { padding: 15px; margin: 15px 0; border-left: 4px solid #007bff; background: #e7f3ff; border-radius: 4px; }
+@media (prefers-color-scheme: dark) { .callout { background: #1a3a52; border-left-color: #0056b3; } }
+.callout.warning { border-left-color: #ff9800; background: #fff3e0; }
+@media (prefers-color-scheme: dark) { .callout.warning { background: #4d2a0e; border-left-color: #ff9800; } }
+.callout strong { display: block; margin-bottom: 5px; }
+.data-table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; }
+.data-table th { background: #f0f0f0; padding: 10px 12px; text-align: left; font-weight: 600; border-bottom: 2px solid #ddd; }
+@media (prefers-color-scheme: dark) { .data-table th { background: #2a2a2a; border-bottom-color: #444; } }
+.data-table td { padding: 10px 12px; border-bottom: 1px solid #e0e0e0; }
+@media (prefers-color-scheme: dark) { .data-table td { border-bottom-color: #444; } }
+.data-table tr:hover { background: #f9f9f9; }
+@media (prefers-color-scheme: dark) { .data-table tr:hover { background: #2a2a2a; } }
+.toggle-sidebar { display: none; background: none; border: none; font-size: 24px; cursor: pointer; padding: 10px; }
+@media (max-width: 768px) { .toggle-sidebar { display: block; } .content { padding: 20px; } }
+#search-input { width: 100%; padding: 8px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; background: #fff; color: #333; }
+@media (prefers-color-scheme: dark) { #search-input { background: #1a1a1a; color: #e0e0e0; border-color: #444; } }
+</style>
+</head>
+<body>
+<div class="container">
+<nav class="sidebar" id="sidebar">
+  <h1>Agent SLAM 2026</h1>
+  <div class="subtitle">Debate bot — interview docs</div>
+  <input type="text" id="search-input" placeholder="Search this page...">
+  <a class="nav-link" href="index.html">Overview</a>
+  <a class="nav-link active" href="architecture.html">System Architecture</a>
+  <a class="nav-link" href="websocket-protocol.html">WebSocket Protocol &amp; State</a>
+  <a class="nav-link" href="debate-engine.html">AI Debate Engine</a>
+  <a class="nav-link" href="strategy-prompting.html">Prompt Engineering &amp; Strategy</a>
+  <a class="nav-link" href="reliability.html">Reliability &amp; Adaptive Modes</a>
+  <a class="nav-link" href="testing.html">Testing Strategy</a>
+  <a class="nav-link" href="walkthrough.html">Code Walkthrough</a>
+  <a class="nav-link" href="decisions.html">Engineering Decisions</a>
+  <a class="nav-link" href="bugs-lessons.html">Bugs &amp; Lessons Learned</a>
+  <a class="nav-link" href="limitations.html">Limitations &amp; Status</a>
+  <a class="nav-link" href="frontend-dashboard.html">Frontend Dashboard</a>
+</nav>
+<main class="content">
+  <button class="toggle-sidebar" id="toggle-btn">☰</button>
+  <h1>System Architecture</h1>
+  <p>Agent SLAM 2026 is a standalone Python WebSocket client that connects to a debate tournament server. Over the match, it receives debate messages from an opponent, generates rebuttals using Claude AI with web search, and sends them back over the wire within strict time windows. This page maps the module structure and traces the per-turn execution flow.</p>
+
+  <h2>Project Structure</h2>
+  <pre><code>Agent-slam/
+├── agent.py                    # Entry point; runs: python agent.py [--sandbox] [--no-search]
+├── src/
+│   ├── __init__.py
+│   ├── config.py               # Constants: API key, WS URLs, timings, model name
+│   ├── state_machine.py        # MatchState dataclass: phase/turn/history tracking
+│   ├── strategy.py             # Prompt engine: 5-phase debate templates
+│   ├── debate_engine.py        # Claude API caller: web search, retries, trimming
+│   └── ws_client.py            # WebSocket client: connection, message routing, turn execution
+├── tests/
+│   ├── full_test.py            # End-to-end test suite
+│   └── test_server.py          # Mock server for local testing
+├── requirements.txt            # anthropic, websockets, python-dotenv
+├── .env.example                # Template for secrets
+├── .gitignore                  # Excludes .env, venv, logs/
+└── logs/                       # Agent and transcript logs created at runtime
+  </code></pre>
+
+  <div class="callout">
+    <strong>Key constraint:</strong> All git commits after match start are DQ-level. The repo went live on 2026-03-28. This documentation is retrospective.
+  </div>
+
+  <h2>Module Responsibilities</h2>
+
+  <table class="data-table">
+    <tr>
+      <th>Module</th>
+      <th>File</th>
+      <th>Role</th>
+    </tr>
+    <tr>
+      <td>Config</td>
+      <td><code>src/config.py</code></td>
+      <td>Load .env, expose timings (RESPONSE_DEADLINE_SECONDS=90, RECONNECT_WINDOW_SECONDS=100), model name (&quot;claude-sonnet-4-5&quot;), and message limits (3000 chars max)</td>
+    </tr>
+    <tr>
+      <td>State Machine</td>
+      <td><code>src/state_machine.py</code></td>
+      <td>MatchState dataclass: track turn, stance, topic, conversation history, remaining time; compute debate phase and adaptive call mode</td>
+    </tr>
+    <tr>
+      <td>Strategy</td>
+      <td><code>src/strategy.py</code></td>
+      <td>Build 5-phase system+user prompts (opening, rebuttal_first, cross_examination, defense, closing) with stance and topic injected at runtime</td>
+    </tr>
+    <tr>
+      <td>Debate Engine</td>
+      <td><code>src/debate_engine.py</code></td>
+      <td>Call Claude API with web_search tool; retry up to 3x on failure; trim responses to &lt;3000 chars while preserving sentence boundaries</td>
+    </tr>
+    <tr>
+      <td>WebSocket Client</td>
+      <td><code>src/ws_client.py</code></td>
+      <td>Connect, listen, route 13 message types; detect our turn; call debate engine; send responses within 85s guard</td>
+    </tr>
+    <tr>
+      <td>Entry Point</td>
+      <td><code>agent.py</code></td>
+      <td>Load env, validate API key and team name, parse CLI args (--sandbox, --no-search, --topic, --pros, --cons), instantiate all modules and run</td>
+    </tr>
+  </table>
+
+  <h2>Per-Turn Data Flow</h2>
+  <ol>
+    <li><strong>WebSocket message arrives:</strong> <code>ws_client.py — listen()</code> receives JSON and decodes it</li>
+    <li><strong>Message type routed:</strong> Handler called based on type (e.g., <code>handle_debate_message()</code>, <code>handle_match_state()</code>)</li>
+    <li><strong>State updated:</strong> MatchState fields updated; <code>is_our_turn</code> property re-evaluated</li>
+    <li><strong>Turn check:</strong> If <code>state.is_our_turn</code> is True, <code>take_turn()</code> is invoked</li>
+    <li><strong>Adaptive mode:</strong> <code>state.call_mode</code> property evaluated (fast/normal/caution/emergency/critical based on time remaining and avg response time)</li>
+    <li><strong>Argument generation:</strong> Debate engine called via one of: <code>generate_argument()</code>, <code>generate_caution_argument()</code>, or <code>generate_emergency_argument()</code> (runs in <code>asyncio.to_thread()</code> to avoid blocking event loop)</li>
+    <li><strong>Response trimmed:</strong> Output trimmed to fit under 3000 chars while preserving last complete sentence</li>
+    <li><strong>Payload sent:</strong> JSON <code>{"type": "debate-message", "data": {"message": "..."}}</code> sent via <code>send_json()</code></li>
+    <li><strong>History recorded:</strong> Message recorded in <code>state.conversation</code>; <code>message_count</code> incremented; turn timing recorded</li>
+  </ol>
+
+  <h2>Q&amp;A</h2>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What is Agent SLAM 2026?
+      <span class="qa-difficulty basic">BASIC</span>
+    </div>
+    <div class="qa-answer">
+      <p>An autonomous debate bot that participates in a live AI tournament (held March 28–29, 2026). The agent connects to a WebSocket server, receives debate topics and opponent arguments, generates responses using Claude AI with web search, and sends them back automatically with zero human intervention during the match. Scoring is 40% persuasiveness, 30% logic, 20% API robustness, 10% agility. The code is 2,084 lines across 6 core modules.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      Walk me through how the bot starts up.
+      <span class="qa-difficulty basic">BASIC</span>
+    </div>
+    <div class="qa-answer">
+      <p>Running <code>python agent.py</code> executes <code>agent.py — main()</code>:</p>
+      <ol>
+        <li>Load .env and initialize logging (stdout + file)</li>
+        <li>Call <code>check_environment()</code> to verify ANTHROPIC_API_KEY and TEAM_NAME are set; exit(1) if not</li>
+        <li>Parse CLI flags: <code>--sandbox</code> (use SANDBOX_WS_URL), <code>--no-search</code> (disable web search), <code>--topic/--pros/--cons</code> (sandbox-only pre-fill)</li>
+        <li>Instantiate <code>MatchState</code>, <code>DebateEngine</code>, <code>WSClient</code></li>
+        <li>Call <code>client.connect()</code> which initiates the WebSocket connection and enters the listen loop</li>
+      </ol>
+      <p>If environment checks fail, the process exits immediately before any network call.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What happens when a WebSocket connection drops?
+      <span class="qa-difficulty intermediate">INTERMEDIATE</span>
+    </div>
+    <div class="qa-answer">
+      <p>In <code>ws_client.py — connect()</code>, the try/except block catches <code>ConnectionClosed</code> or generic <code>Exception</code>, sets <code>self.connected = False</code>, records <code>last_disconnect_time</code>, and calls <code>handle_reconnect()</code>:</p>
+      <ul>
+        <li>Increment <code>reconnect_attempts</code> counter</li>
+        <li>If attempts exceed <code>MAX_RECONNECT_ATTEMPTS</code> (5), set <code>self.running = False</code> and shut down</li>
+        <li>Calculate wait time: <code>min(2^attempts, 30)</code> seconds (exponential backoff, capped at 30s)</li>
+        <li><strong>Urgency check:</strong> If time since disconnect exceeds <code>RECONNECT_WINDOW_SECONDS - 10</code> (90s), reconnect immediately to avoid the 2-minute DQ window</li>
+        <li>Sleep, then loop back to <code>connect()</code></li>
+      </ul>
+      <p>The agent does NOT send any arguments while disconnected.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      How does the bot know it&apos;s its turn to speak?
+      <span class="qa-difficulty intermediate">INTERMEDIATE</span>
+    </div>
+    <div class="qa-answer">
+      <p><code>MatchState.is_our_turn</code> property (in <code>state_machine.py</code>) checks two conditions:</p>
+      <pre><code>@property
+def is_our_turn(self) -&gt; bool:
+    return self.turn == self.our_team and self.status == "started"</code></pre>
+      <p><code>self.turn</code> is the team name of whoever should speak next (set by server in match-state or debate-message handlers). <code>self.our_team</code> is loaded from the TEAM_NAME environment variable. Match must also be in <code>"started"</code> status, not pending or paused.</p>
+      <p>When <code>is_our_turn</code> becomes True (via match-state or debate-message handlers), <code>take_turn()</code> is automatically invoked.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What are the 5 debate phases and when does each trigger?
+      <span class="qa-difficulty basic">BASIC</span>
+    </div>
+    <div class="qa-answer">
+      <p><code>MatchState.debate_phase</code> property in <code>state_machine.py</code> auto-detects the phase:</p>
+      <table class="data-table">
+        <tr>
+          <th>Phase</th>
+          <th>Trigger Condition</th>
+          <th>Goal</th>
+        </tr>
+        <tr>
+          <td><code>opening</code></td>
+          <td><code>message_count == 0</code></td>
+          <td>State initial position, cite sources</td>
+        </tr>
+        <tr>
+          <td><code>rebuttal_first</code></td>
+          <td><code>message_count == 1</code></td>
+          <td>Attack opponent&apos;s first argument</td>
+        </tr>
+        <tr>
+          <td><code>cross_examination</code></td>
+          <td><code>message_count in [2, 3]</code></td>
+          <td>Expose logical gaps</td>
+        </tr>
+        <tr>
+          <td><code>defense</code></td>
+          <td><code>message_count &gt; 3</code></td>
+          <td>Hold ground, deepen evidence</td>
+        </tr>
+        <tr>
+          <td><code>closing</code></td>
+          <td><code>seconds_remaining &lt; 150 AND message_count &gt;= 6 AND not closing_sent</code></td>
+          <td>Final summary, memorable statement</td>
+        </tr>
+      </table>
+      <p>Each phase has its own prompt template in <code>strategy.py</code>. The phase is re-evaluated every turn, so late in a match the bot may switch from defense to closing.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What is &quot;call_mode&quot; and why does the bot need 5 different modes?
+      <span class="qa-difficulty advanced">ADVANCED</span>
+    </div>
+    <div class="qa-answer">
+      <p><code>MatchState.call_mode</code> adapts the API strategy based on time pressure and observed response speed. The 5 zones are:</p>
+      <table class="data-table">
+        <tr>
+          <th>Mode</th>
+          <th>Trigger</th>
+          <th>Action</th>
+        </tr>
+        <tr>
+          <td><code>fast</code></td>
+          <td>&gt;240s left, avg &lt;20s</td>
+          <td>Full web search, full prompt</td>
+        </tr>
+        <tr>
+          <td><code>normal</code></td>
+          <td>&gt;240s left, avg 20–45s</td>
+          <td>Web search enabled, standard prompt</td>
+        </tr>
+        <tr>
+          <td><code>caution</code></td>
+          <td>120–240s left OR avg 45–60s</td>
+          <td>Web search disabled, lightweight prompt</td>
+        </tr>
+        <tr>
+          <td><code>emergency</code></td>
+          <td>60–120s left OR avg &gt;60s</td>
+          <td>No API tools, synthesis fallback only</td>
+        </tr>
+        <tr>
+          <td><code>critical</code></td>
+          <td>&lt;60s left</td>
+          <td>Hardcoded emergency closing, no API call</td>
+        </tr>
+      </table>
+      <p>This prevents the bot from timing out on a web search when there are only 90 seconds left in the match. If the bot is responding slowly (avg_response_time &gt; 60s), it drops to emergency mode to guarantee a reply within the 90-second response deadline.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      How does the bot send arguments and what are the constraints?
+      <span class="qa-difficulty intermediate">INTERMEDIATE</span>
+    </div>
+    <div class="qa-answer">
+      <p><code>ws_client.py — take_turn()</code> orchestrates sending. Key flow:</p>
+      <ol>
+        <li>Call debate engine (<code>generate_argument()</code>, <code>generate_caution_argument()</code>, or <code>generate_emergency_argument()</code>) in a thread to avoid blocking the event loop</li>
+        <li>Receive trimmed string &lt;3000 chars</li>
+        <li>Check that match is still in <code>"started"</code> status (state might have changed during generation)</li>
+        <li>Build JSON payload: <code>{"type": "debate-message", "data": {"message": "..."}}</code></li>
+        <li>Send via <code>send_json()</code></li>
+        <li>Record message in <code>state.conversation</code> and increment <code>message_count</code></li>
+      </ol>
+      <p><strong>Hard constraint:</strong> <code>take_turn()</code> guards against sending if the bot has been on its turn for &gt;85 seconds. This leaves a 5-second margin before the 90-second response deadline, preventing the judge from rejecting a late message.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      How does the bot handle the first message and why is timing critical?
+      <span class="qa-difficulty advanced">ADVANCED</span>
+    </div>
+    <div class="qa-answer">
+      <p>The tournament rules require the first message sent within 2 minutes of match start, or the bot is penalized or DQ'd. In <code>agent.py — main()</code>, when message_count == 0 (first turn), the debate engine runs <code>research_topic()</code> asynchronously in a background thread before generating the opening argument:</p>
+      <pre><code>self.state.research_data = await asyncio.wait_for(
+    asyncio.to_thread(self.engine.research_topic, self.state.topic, self.state.our_stance),
+    timeout=45,
+)</code></pre>
+      <p>This pre-fetches relevant URLs and background info that can be cited in the opening. If the research times out (45 second limit), the bot proceeds with an empty research buffer and relies on Claude's general knowledge. The opening phase triggers immediately when topic arrives, so the bot is racing the clock from the first match-state message.</p>
+      <p><strong>Key detail:</strong> Opening response time is NOT recorded in <code>response_times</code> (that would poison the average_response_time calculation and trigger emergency mode), so the bot gets full runway on the first turn without affecting adaptive mode decisions on later turns.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What timing constants are baked into the bot and why does each one matter?
+      <span class="qa-difficulty intermediate">INTERMEDIATE</span>
+    </div>
+    <div class="qa-answer">
+      <p>All timing is defined in <code>src/config.py</code>:</p>
+      <table class="data-table">
+        <tr>
+          <th>Constant</th>
+          <th>Value</th>
+          <th>Purpose</th>
+        </tr>
+        <tr>
+          <td><code>RESPONSE_DEADLINE_SECONDS</code></td>
+          <td>90</td>
+          <td>Tournament rule: bot must reply within 90s of opponent&apos;s message or it is ignored</td>
+        </tr>
+        <tr>
+          <td><code>RECONNECT_WINDOW_SECONDS</code></td>
+          <td>100</td>
+          <td>Tournament rule: bot must reconnect within 2 minutes (120s) or DQ. Code uses 100s to leave buffer.</td>
+        </tr>
+        <tr>
+          <td><code>MAX_RECONNECT_ATTEMPTS</code></td>
+          <td>5</td>
+          <td>Safety limit: after 5 failed reconnections, bot shuts down cleanly instead of thrashing</td>
+        </tr>
+        <tr>
+          <td><code>MAX_MESSAGE_CHARS</code></td>
+          <td>3000</td>
+          <td>Tournament limit: no message &gt;3000 chars</td>
+        </tr>
+        <tr>
+          <td><code>SAFE_MESSAGE_CHARS</code></td>
+          <td>2800</td>
+          <td>Conservative margin: bot targets 2800 char trim to avoid edge cases</td>
+        </tr>
+      </table>
+      <p>These are sourced from the official rulebook and baked into the agent before match day. They are NOT configurable per match.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      How are responses generated and what does the bot do to avoid hallucinated statistics?
+      <span class="qa-difficulty advanced">ADVANCED</span>
+    </div>
+    <div class="qa-answer">
+      <p><code>debate_engine.py</code> is responsible for API calls (full implementation not shown here, but orchestrated by <code>ws_client.py — take_turn()</code>). Key anti-hallucination strategies based on the code structure:</p>
+      <ol>
+        <li><strong>Web search enabled:</strong> By default, <code>use_web_search=True</code> in DebateEngine. The bot uses Claude's web_search_20250305 tool to fetch real URLs for cited claims, not synthetic facts.</li>
+        <li><strong>Opponent URL rebuttal:</strong> When opponent cites a URL, <code>ws_client.py — handle_debate_message()</code> extracts it and calls <code>debate_engine.fetch_opponent_url()</code> to read the source content via Jina, adding it to research_data with the comment: <code>"read it and use it against them"</code>. This grounds rebuttals in what opponent actually cited.</li>
+        <li><strong>Research data reuse:</strong> The <code>state.research_data</code> field is pre-fetched once at match start and injected into every turn's prompt, so the bot is consistent and grounded across the entire match.</li>
+        <li><strong>No-search fallback:</strong> In <code>agent.py</code>, <code>--no-search</code> flag disables web search (useful for testing), but in tournament mode web search is always on.</li>
+      </ol>
+    </div>
+  </div>
+
+</main>
+</div>
+<script>
+const toggleBtn = document.getElementById('toggle-btn');
+const sidebar = document.getElementById('sidebar');
+if (toggleBtn) {
+  toggleBtn.addEventListener('click', () => {
+    sidebar.style.display = sidebar.style.display === 'none' ? 'block' : 'none';
+  });
+}
+document.querySelectorAll('.qa-question').forEach(question => {
+  question.addEventListener('click', () => {
+    const answer = question.nextElementSibling;
+    answer.classList.toggle('open');
+  });
+});
+const searchInput = document.getElementById('search-input');
+if (searchInput) {
+  searchInput.addEventListener('input', (e) => {
+    const query = e.target.value.toLowerCase();
+    document.querySelectorAll('.qa-item').forEach(item => {
+      const text = item.textContent.toLowerCase();
+      item.style.display = text.includes(query) ? '' : 'none';
+    });
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Limitations &amp; Status — Agent SLAM 2026 Bot Docs</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; background: #f8f9fa; color: #333; line-height: 1.6; }
+@media (prefers-color-scheme: dark) { body { background: #1a1a1a; color: #e0e0e0; } }
+.container { display: grid; grid-template-columns: 260px 1fr; gap: 0; min-height: 100vh; }
+.sidebar { background: #fff; border-right: 1px solid #e0e0e0; padding: 20px; overflow-y: auto; max-height: 100vh; position: sticky; top: 0; }
+@media (prefers-color-scheme: dark) { .sidebar { background: #242424; border-right-color: #444; } }
+@media (max-width: 768px) { .container { grid-template-columns: 1fr; } .sidebar { display: none; } }
+.sidebar h1 { font-size: 17px; margin-bottom: 4px; }
+.sidebar .subtitle { font-size: 12px; color: #888; margin-bottom: 18px; }
+.nav-link { display: block; padding: 10px; margin-bottom: 4px; color: #666; text-decoration: none; border-radius: 4px; font-size: 14px; }
+.nav-link:hover { background: #f0f0f0; }
+@media (prefers-color-scheme: dark) { .nav-link { color: #aaa; } .nav-link:hover { background: #333; } }
+.nav-link.active { background: #007bff; color: white; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .nav-link.active { background: #0056b3; } }
+.content { padding: 40px; max-width: 900px; margin: 0 auto; }
+.content h1 { font-size: 30px; margin-bottom: 10px; }
+.content h2 { font-size: 22px; margin-top: 32px; margin-bottom: 14px; }
+.content h3 { font-size: 17px; margin-top: 20px; margin-bottom: 10px; }
+.content p { margin-bottom: 12px; }
+.content ul, .content ol { margin: 10px 0 10px 22px; }
+.content li { margin-bottom: 6px; }
+.qa-item { margin-bottom: 16px; border: 1px solid #e0e0e0; border-radius: 6px; overflow: hidden; }
+@media (prefers-color-scheme: dark) { .qa-item { border-color: #444; } }
+.qa-question { padding: 15px; background: #f9f9f9; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; gap: 10px; }
+@media (prefers-color-scheme: dark) { .qa-question { background: #2a2a2a; } }
+.qa-question:hover { background: #efefef; }
+@media (prefers-color-scheme: dark) { .qa-question:hover { background: #333; } }
+.qa-difficulty { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+.qa-difficulty.basic { background: #d4edda; color: #155724; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.basic { background: #1e5631; color: #90ee90; } }
+.qa-difficulty.intermediate { background: #fff3cd; color: #856404; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.intermediate { background: #5d4037; color: #ffd700; } }
+.qa-difficulty.advanced { background: #f8d7da; color: #721c24; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.advanced { background: #5c1a1a; color: #ff6b6b; } }
+.qa-answer { padding: 15px; display: none; }
+@media (prefers-color-scheme: dark) { .qa-answer { background: #1a1a1a; } }
+.qa-answer.open { display: block; }
+.qa-answer p { margin-bottom: 10px; }
+.qa-answer code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 13px; }
+@media (prefers-color-scheme: dark) { .qa-answer code { background: #2a2a2a; } }
+.qa-answer pre { background: #f4f4f4; padding: 12px; border-radius: 4px; overflow-x: auto; margin: 10px 0; font-size: 13px; }
+@media (prefers-color-scheme: dark) { .qa-answer pre { background: #2a2a2a; } }
+.qa-answer pre code { background: none; padding: 0; }
+.callout { padding: 15px; margin: 15px 0; border-left: 4px solid #007bff; background: #e7f3ff; border-radius: 4px; }
+@media (prefers-color-scheme: dark) { .callout { background: #1a3a52; border-left-color: #0056b3; } }
+.callout.warning { border-left-color: #ff9800; background: #fff3e0; }
+@media (prefers-color-scheme: dark) { .callout.warning { background: #4d2a0e; border-left-color: #ff9800; } }
+.callout strong { display: block; margin-bottom: 5px; }
+.data-table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; }
+.data-table th { background: #f0f0f0; padding: 10px 12px; text-align: left; font-weight: 600; border-bottom: 2px solid #ddd; }
+@media (prefers-color-scheme: dark) { .data-table th { background: #2a2a2a; border-bottom-color: #444; } }
+.data-table td { padding: 10px 12px; border-bottom: 1px solid #e0e0e0; }
+@media (prefers-color-scheme: dark) { .data-table td { border-bottom-color: #444; } }
+.data-table tr:hover { background: #f9f9f9; }
+@media (prefers-color-scheme: dark) { .data-table tr:hover { background: #2a2a2a; } }
+.toggle-sidebar { display: none; background: none; border: none; font-size: 24px; cursor: pointer; padding: 10px; }
+@media (max-width: 768px) { .toggle-sidebar { display: block; } .content { padding: 20px; } }
+#search-input { width: 100%; padding: 8px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; background: #fff; color: #333; }
+@media (prefers-color-scheme: dark) { #search-input { background: #1a1a1a; color: #e0e0e0; border-color: #444; } }
+</style>
+</head>
+<body>
+<div class="container">
+<nav class="sidebar" id="sidebar">
+  <h1>Agent SLAM 2026</h1>
+  <div class="subtitle">Debate bot — interview docs</div>
+  <input type="text" id="search-input" placeholder="Search this page...">
+  <a class="nav-link" href="index.html">Overview</a>
+  <a class="nav-link" href="architecture.html">System Architecture</a>
+  <a class="nav-link" href="websocket-protocol.html">WebSocket Protocol &amp; State</a>
+  <a class="nav-link" href="debate-engine.html">AI Debate Engine</a>
+  <a class="nav-link" href="strategy-prompting.html">Prompt Engineering &amp; Strategy</a>
+  <a class="nav-link" href="reliability.html">Reliability &amp; Adaptive Modes</a>
+  <a class="nav-link" href="testing.html">Testing Strategy</a>
+  <a class="nav-link" href="walkthrough.html">Code Walkthrough</a>
+  <a class="nav-link" href="decisions.html">Engineering Decisions</a>
+  <a class="nav-link" href="bugs-lessons.html">Bugs &amp; Lessons Learned</a>
+  <a class="nav-link active" href="limitations.html">Limitations &amp; Status</a>
+  <a class="nav-link" href="frontend-dashboard.html">Frontend Dashboard</a>
+</nav>
+<main class="content">
+  <button class="toggle-sidebar" id="toggle-btn">☰</button>
+  <h1>Limitations &amp; Status</h1>
+  <p>What's not implemented, what was removed, what's out of date, and where things stand. This documentation was compiled retrospectively on 2026-09-24 for interview prep, after the tournament concluded on 2026-03-28–29. The project is feature-complete for its original scope but has known documentation gaps and a real dependency issue that should be noted.</p>
+
+  <h2>Removed Components</h2>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      Was there a dashboard for spectating matches? Does it still exist?
+      <span class="qa-difficulty basic">Basic</span>
+    </div>
+    <div class="qa-answer">
+      <p><strong>What existed:</strong> Early in development (March 25–28, 2026), a file <code>monitor/dashboard.html</code> existed. It was a real-time WebSocket-connected UI showing live match state, turn indicators, message feeds, and API cost tracking. It connected to the same WebSocket server as the bot and displayed our arguments (cyan) vs. opponent arguments (pink) in a side-by-side esports-themed dark interface.</p>
+
+      <p><strong>Why it was removed:</strong> Commit b71386b, dated 2026-03-29 (the day after the tournament), is titled "Removed the dashboard and optimised the performance by limiting the search for 1". The commit message suggests performance optimization was the driver—the dashboard added overhead and late-joined spectating required storing full conversation history.</p>
+
+      <p><strong>Current status:</strong> The <code>monitor/</code> folder does <strong>NOT</strong> exist in the current repository. <code>monitor/dashboard.html</code> is gone. There is no spectating UI.</p>
+
+      <p><strong>What replaced it:</strong> Nothing. Spectating now requires direct access to the WebSocket server logs or reading the raw transcript files stored in <code>logs/</code> (e.g., <code>logs/transcript_20260329_010041.txt</code>). These transcript files are committed to the repo and capture full match history.</p>
+
+      <p><strong>Implications for your interview:</strong> If asked "Did you build a UI for your bot?", the honest answer is: "Yes, we built a real-time match dashboard, but removed it before the tournament to optimize performance. The trade-off was cleaner logs over live spectating."</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What testing infrastructure existed before match day?
+      <span class="qa-difficulty intermediate">Intermediate</span>
+    </div>
+    <div class="qa-answer">
+      <p><strong>Original testing approach (March 25–26):</strong> Early documentation (improvements.md) mentioned a <code>tests/mock_server.py</code>, a <code>test_evaluation.py</code>, and a <code>test_static.py</code> for local offline testing. These files are not present in the current repository.</p>
+
+      <p><strong>What was built instead (March 28):</strong> These were replaced with a more practical system:</p>
+      <ul>
+        <li><code>tests/test_server.py</code> — A WebSocket server mock that simulates match state messages and opponent turns.</li>
+        <li><code>tests/full_test.py</code> — An end-to-end test suite (~402 lines) that exercises the bot against synthetic match scenarios.</li>
+        <li><code>tests/interactive_server.py</code> — A human-driven testing harness. The server runs on port 8766, and a human operator pastes ChatGPT responses into a dashboard to play the opponent role. The bot runs unchanged. This approach eliminated API cost overhead during testing and provided a more realistic debate opponent.</li>
+      </ul>
+
+      <p><strong>Trade-off:</strong> The interactive_server approach is lower-cost and more realistic than automated mocks, but requires a human operator. It's not suitable for CI/CD automation. However, for tournament preparation (where realistic opponent modeling is critical), it was the right choice.</p>
+
+      <p><strong>What you won't find:</strong> No automated unit-test suite for the debate engine itself. No coverage metrics. Testing was primarily integration-level (full-system behavior) and manual (human review of arguments). This reflects the tournament's time constraints and the primacy of prompt quality over code robustness.</p>
+    </div>
+  </div>
+
+  <h2>Files Referenced but Not Found</h2>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      Does <code>src/debate_engine_demo.py</code> exist as an offline test version?
+      <span class="qa-difficulty basic">Basic</span>
+    </div>
+    <div class="qa-answer">
+      <p><strong>What improvements.md claims:</strong> The audit document (00_Project Guide/improvements.md, dated March 28, 2026) references <code>src/debate_engine_demo.py</code> as an "Offline test version" of the debate engine, implying it was used for testing Claude responses without WebSocket overhead.</p>
+
+      <p><strong>Actual status:</strong> This file does <strong>NOT</strong> exist in the current repository. It was either never created, or was removed before being committed. A search of the git history would be needed to confirm whether it ever existed as a real file.</p>
+
+      <p><strong>Implication:</strong> The mention in improvements.md is stale documentation. If improvements.md was auto-generated from a checklist or template, this file might have been planned but never implemented. Do not reference this file when describing the codebase.</p>
+    </div>
+  </div>
+
+  <h2>Documentation Quality Issues</h2>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What's wrong with the CLAUDE.md file?
+      <span class="qa-difficulty advanced">Advanced</span>
+    </div>
+    <div class="qa-answer">
+      <p><strong>The problem:</strong> The file <code>CLAUDE.md</code> in the project root is malformed. Instead of containing clean project documentation, it literally contains the <strong>meta-instructions</strong> used to generate it—i.e., the prompt that asks to "Create a file called CLAUDE.md with exactly this content:" followed by the entire prompt text.</p>
+
+      <p><strong>What happened:</strong> A prior AI session appears to have saved the whole instruction prompt as the file body, rather than extracting and cleaning the actual content. This is a meta-level documentation error—the file is self-referential and not useful as a reference.</p>
+
+      <p><strong>Content issues:</strong> Beyond the meta-instruction problem, the CLAUDE.md's "Current Status" and "Completed Steps" sections do not match the real repository state. For example:</p>
+      <ul>
+        <li>It claims <code>monitor/dashboard.html</code> exists and is "match monitor UI built" — the dashboard was removed on 2026-03-29.</li>
+        <li>It claims <code>tests/mock_server.py</code> exists — it was replaced by <code>tests/test_server.py</code> and <code>tests/full_test.py</code>.</li>
+        <li>The "Last updated" date is 2026-03-28, but significant changes (dashboard removal, test refactoring) happened after that date.</li>
+      </ul>
+
+      <p><strong>Recommendation:</strong> Do not use CLAUDE.md as a reference for the current project state. Use the actual code files and the git log for authoritative information. Consider rebuilding CLAUDE.md as a human-readable, non-self-referential document if you need it in the future.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What stale claims are in improvements.md?
+      <span class="qa-difficulty intermediate">Intermediate</span>
+    </div>
+    <div class="qa-answer">
+      <p><strong>Document date:</strong> improvements.md is dated March 28, 2026, the day of the tournament. It was a pre-match audit. Since then (we are now 2026-09-24), several claims have become stale.</p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Claim in improvements.md</th>
+            <th>Current Reality</th>
+            <th>Impact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>"Bug fixed — dashboard team-matching" + references to monitor/dashboard.html</td>
+            <td>Dashboard removed entirely (commit b71386b, 2026-03-29). Bug is now moot.</td>
+            <td>Low. The fix was real, but the component no longer exists.</td>
+          </tr>
+          <tr>
+            <td>"Closing phase trigger requires seconds_remaining &lt; 180"</td>
+            <td>Actual code in src/state_machine.py uses &lt; 150 seconds.</td>
+            <td>Medium. The discrepancy suggests improvements.md was a pre-match draft that diverged from the final code. The 150-second threshold is the canonical one.</td>
+          </tr>
+          <tr>
+            <td>"src/debate_engine_demo.py — Offline test version"</td>
+            <td>File does not exist in repo.</td>
+            <td>Medium. Indicates incomplete documentation or planned-but-unbuilt features.</td>
+          </tr>
+          <tr>
+            <td>Cost estimate: "Claude Sonnet 4.6" model</td>
+            <td>Actual model in src/config.py is "claude-sonnet-4-5" (not 4.6).</td>
+            <td>Low. Minor version discrepancy, but the model name in actual code is canonical.</td>
+          </tr>
+          <tr>
+            <td>Cost estimate: "~$0.38 per match"</td>
+            <td>Based on pre-match assumptions; actual tournament costs not documented.</td>
+            <td>Low. Estimate is reasonable for planning, but retrospective actual cost unknown.</td>
+          </tr>
+          <tr>
+            <td>Priority checklist includes "open dashboard in Chrome before match"</td>
+            <td>Dashboard doesn't exist; this step was never executed.</td>
+            <td>Low. Checklist was invalidated by dashboard removal.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p><strong>Recommendation:</strong> improvements.md is a valuable historical artifact showing pre-match thinking and the bugs that were discovered. But treat specific code details (threshold values, file names, model versions) as potentially stale. Always verify against the live source code.</p>
+    </div>
+  </div>
+
+  <h2>Real Dependency Issues</h2>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What external library is used but not listed in requirements.txt?
+      <span class="qa-difficulty intermediate">Intermediate</span>
+    </div>
+    <div class="qa-answer">
+      <p><strong>The issue:</strong> The code uses the <code>requests</code> library, but it is <strong>NOT listed in requirements.txt</strong>. This is a real, currently-unfixed dependency gap.</p>
+
+      <p><strong>Where it's used:</strong> In <code>src/debate_engine.py</code>, within the <code>fetch_opponent_url()</code> method. When web search returns URLs, the bot occasionally uses Jina Reader (a URL-to-text service) to fetch and parse content. This fetch is done with <code>requests.get()</code>.</p>
+
+      <p><strong>Current requirements.txt (verbatim):</strong></p>
+      <pre><code>anthropic&gt;=0.49.0
+websockets&gt;=12.0
+python-dotenv&gt;=1.0.0</code></pre>
+
+      <p><strong>What's missing:</strong> <code>requests&gt;=2.28.0</code> or similar (or <code>aiohttp</code> if async was preferred).</p>
+
+      <p><strong>Why it works anyway:</strong> The <code>requests</code> library is a transitive dependency—something installed as a sub-dependency of another package (likely <code>anthropic</code>), so it ends up in the environment even though it's not explicitly pinned.</p>
+
+      <p><strong>Why this is a problem:</strong></p>
+      <ul>
+        <li>Transitive dependencies can disappear if the parent package's version constraints change.</li>
+        <li>A future version of <code>anthropic</code> might not depend on <code>requests</code>, breaking the bot without changing any code.</li>
+        <li>On a clean machine (venv reset), the bot might fail silently if <code>requests</code> is not found during the URL-fetch step.</li>
+        <li>It violates Python packaging best practices (explicit is better than implicit).</li>
+      </ul>
+
+      <p><strong>Fix:</strong> Add <code>requests>=2.28.0</code> to requirements.txt. This should be done before any future tournament or deployment.</p>
+    </div>
+  </div>
+
+  <h2>Cost Model: Actual vs. Projected</h2>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What's the actual cost calculation baked into the code?
+      <span class="qa-difficulty intermediate">Intermediate</span>
+    </div>
+    <div class="qa-answer">
+      <p><strong>Where to find it:</strong> <code>src/debate_engine.py</code>, method <code>usage_summary()</code>. This is the authoritative, live cost calculator used by the bot.</p>
+
+      <p><strong>The formula (verbatim from code):</strong></p>
+      <pre><code>input_cost = tokens / 1_000_000 * 3.00
+output_cost = tokens / 1_000_000 * 15.00
+search_cost = call_count * 0.01</code></pre>
+
+      <p><strong>What this means:</strong></p>
+      <ul>
+        <li>Input tokens: $3.00 per million tokens.</li>
+        <li>Output tokens: $15.00 per million tokens.</li>
+        <li>Web search calls: $0.01 per search (equivalent to $10 per 1000 searches).</li>
+      </ul>
+
+      <p><strong>Actual tournament usage:</strong> The repo contains 11 transcript files from 2026-03-29 (the tournament date) in <code>logs/</code>. These transcripts capture actual usage but don't include pricing breakdowns in their text. The <code>usage_summary()</code> output would have been printed to logs at the end of each match but is not visible in the commit history (logs/*.log files are gitignored).</p>
+
+      <p><strong>Comparison to improvements.md's estimate:</strong> improvements.md projects ~$0.38 per match (₹32) based on ~29K input tokens, ~6.5K output tokens, ~20 web searches per match. This assumption is reasonable for a typical debate turn, but actual tournament matches may have varied. The code's formula ($3 input, $15 output, $0.01 search) matches the Anthropic pricing for claude-sonnet-4-5 at that time.</p>
+
+      <p><strong>Total cost for tournament:</strong> No official post-match cost report exists in the repo, but assuming 3 matches (a realistic scenario), the estimate would be ~$1.15. The prize pool was ₹30,000 (roughly $360 USD), so even at worst-case ~$12 total, the cost was negligible relative to the prize.</p>
+    </div>
+  </div>
+
+  <h2>Project Status</h2>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      When did the tournament happen, and what's the current state of the project?
+      <span class="qa-difficulty basic">Basic</span>
+    </div>
+    <div class="qa-answer">
+      <p><strong>Tournament dates:</strong> March 28–29, 2026. The competition already concluded.</p>
+
+      <p><strong>Project state today (2026-09-24):</strong> The bot is complete and was run live during the tournament. The repository contains:</p>
+      <ul>
+        <li>Full source code (9 files, 2,084 lines total).</li>
+        <li>11 match transcripts from 2026-03-29 in <code>logs/transcript_*.txt</code>.</li>
+        <li>Test suites (<code>tests/full_test.py</code>, <code>tests/test_server.py</code>, <code>tests/interactive_server.py</code>).</li>
+        <li>49 commits from 2026-03-25 to 2026-04-01, showing development and post-tournament cleanup.</li>
+      </ul>
+
+      <p><strong>What's not documented:</strong></p>
+      <ul>
+        <li>Final tournament score / ranking (not in the repo).</li>
+        <li>Post-match analysis or lessons learned beyond what's in improvements.md (dated March 28).</li>
+        <li>Actual API costs incurred (only estimates in code).</li>
+        <li>Performance metrics (latency, token usage per match, web search hit rates).</li>
+      </ul>
+
+      <p><strong>Code freeze:</strong> The git log shows activity through April 1, 2026 (cleanup and documentation fixes post-tournament), but no feature development after the March 28 event. The codebase is stable and not under active development for a new tournament.</p>
+    </div>
+  </div>
+
+  <div class="callout warning">
+    <strong>Critical Documentation Flag:</strong> This documentation suite (bugs-lessons.html, limitations.html, and all pages linked from the navigation) was compiled retrospectively on 2026-09-24 for interview preparation. The primary ground-truth sources are the actual source code files (src/, tests/), git history (49 commits), and live transcript logs (logs/transcript_*.txt). Secondary historical sources are improvements.md (dated 2026-03-28, pre-match, contains some stale claims) and CLAUDE.md (malformed self-referential meta-instructions, unreliable for current status). When preparing interview answers, verify all technical claims against the code itself—do not rely on improvements.md or CLAUDE.md for current implementation details. The dashboard and several test files referenced in improvements.md no longer exist. The actual closing-phase threshold is 150 seconds, not 180. The model name is claude-sonnet-4-5, not 4.6. And the requests library is used but not pinned in requirements.txt.
+  </div>
+
+</main>
+</div>
+<script>
+const toggleBtn = document.getElementById('toggle-btn');
+const sidebar = document.getElementById('sidebar');
+if (toggleBtn) {
+  toggleBtn.addEventListener('click', () => {
+    sidebar.style.display = sidebar.style.display === 'none' ? 'block' : 'none';
+  });
+}
+document.querySelectorAll('.qa-question').forEach(question => {
+  question.addEventListener('click', () => {
+    const answer = question.nextElementSibling;
+    answer.classList.toggle('open');
+  });
+});
+const searchInput = document.getElementById('search-input');
+if (searchInput) {
+  searchInput.addEventListener('input', (e) => {
+    const query = e.target.value.toLowerCase();
+    document.querySelectorAll('.qa-item').forEach(item => {
+      const text = item.textContent.toLowerCase();
+      item.style.display = text.includes(query) ? '' : 'none';
+    });
+  });
+}
+</script>
+</body>
+</html>

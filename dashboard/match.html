@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Match Detail — Agent SLAM Dashboard</title>
+<meta name="description" content="Full turn-by-turn transcript for one real local test match of the Agent SLAM 2026 debate bot.">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="rail" id="rail">
+    <div class="rail-header">
+      <div class="brand">Agent SLAM — Match Log</div>
+      <div class="sub">Local test runs, parsed from logs/</div>
+    </div>
+    <input class="rail-search" id="rail-search" type="text" placeholder="Filter matches by topic…">
+    <div class="rail-list" id="rail-list">
+      <p class="note">Loading…</p>
+    </div>
+  </nav>
+  <main class="main" id="main-content">
+    <!-- FILL: match header (topic, stance, date, duration, usage/cost) -->
+    <!-- FILL: turn-by-turn transcript -->
+    <!-- FILL: handle missing ?id= and not-found id explicitly (see contract notes) -->
+    <p class="note">Loading match…</p>
+  </main>
+</div>
+<script src="assets/shared.js"></script>
+<script src="assets/detail.js"></script>
+</body>
+</html>

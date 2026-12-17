@@ -1,0 +1,697 @@
+{
+  "matches": [
+    {
+      "id": "20260329_010041",
+      "date": "2026-03-29",
+      "start_time": "01:01:26",
+      "topic": "Artificial intelligence will eliminate more jobs than it creates",
+      "stance": "CON",
+      "match_duration_s": 600,
+      "elapsed_s": 201,
+      "turn_count": 9,
+      "us_turn_count": 5,
+      "opponent_turn_count": 4,
+      "avg_response_time_s": 14.62,
+      "error_count": 0,
+      "errors": [],
+      "usage": {
+        "api_calls": 6,
+        "input_tokens": 63850,
+        "output_tokens": 4855,
+        "est_cost_usd": 0.3244
+      },
+      "turns": [
+        {
+          "n": 1,
+          "speaker": "us",
+          "timestamp": "01:02:14",
+          "call_mode": "fast",
+          "phase": "rebuttal_first",
+          "chars": 2397,
+          "response_time_s": 10.9,
+          "text": "Artificial intelligence will not eliminate more jobs than it creates \u2014 instead, it will drive the largest wave of net job creation in modern economic history.\n\nFirst, the most comprehensive global analysis proves AI generates substantial net employment gains. The World Economic Forum's 2025 Future of Jobs Report projects that by 2030, global employers expect 170 million new jobs to be created and only 92 million existing jobs to be displaced, resulting in a net gain of 78 million jobs (Source: https://www.vic.ai/blog/why-ai-will-create-more-jobs-than-it-will-eliminate). This is not speculation \u2014 this reflects surveyed employer plans across industries worldwide. The data shows AI creates more than it destroys by nearly a 2-to-1 margin.\n\nSecond, real-world 2024 employment data confirms AI is already creating jobs faster than it eliminates them. The surge in AI activity and data center construction generated approximately 119,900 direct jobs last year, while only 12,700 jobs were lost due to AI \u2014 representing just 0.1 percent of all layoffs in 2024 (Source: https://itif.org/publications/2025/12/18/ais-job-impact-gains-outpace-losses/). AI growth directly added over 8,900 employees to develop AI models, while data centers fueled over 110,000 construction jobs (Source: https://itif.org/publications/2025/12/18/ais-job-impact-gains-outpace-losses/). The actual employment impact is overwhelmingly positive right now, not theoretical.\n\nThird, AI creates entirely new categories of work that never existed before. Demand for annotation and labeling work needed to prepare data for AI use jumped 220 percent year-over-year according to a January 2025 Upwork report (Source: https://www.hbs.edu/bigs/will-artificial-intelligence-improve-or-eliminate-jobs). In Q2 2024 alone, there were 29,871 vacancies in AI jobs, a 31.5 percent increase from 2023, with median salary of $157,196 representing a 7.2 percent increase from the prior year (Source: https://investors.veritone.com/news-events/press-releases/detail/327/veritone-releases-analysis-of-q2-2024-u-s-bureau-of-labor-statistics-jobs-data-and-ai-job-growth). These are high-paying positions that did not exist a decade ago.\n\nThe evidence is unambiguous: AI is a job creation engine, not a job destroyer. The fear of technological unemployment has been proven wrong by every major innovation in history, and AI will be no exception."
+        },
+        {
+          "n": 2,
+          "speaker": "opponent",
+          "timestamp": "01:02:38",
+          "call_mode": null,
+          "phase": null,
+          "chars": 1053,
+          "response_time_s": null,
+          "text": "Historical precedent overwhelmingly contradicts the PRO position. Every major technological revolution \u2014 the printing press, the steam engine, electricity, the personal computer, the internet \u2014 triggered fears of mass unemployment, and every single time, more jobs were created than destroyed. The World Economic Forum's 2023 Future of Jobs Report projects that while 83 million jobs may be displaced by 2027, 69 million new roles will emerge, and crucially, these projections do not account for entirely new industries that AI will spawn, just as the internet created web development, social media management, cybersecurity, and e-commerce \u2014 none of which existed in 1990. The U.S. Bureau of Labor Statistics data shows unemployment hit a 54-year low of 3.4 percent in January 2023, even as AI investment surged to record levels. If AI were truly eliminating more jobs than it creates, we would see rising unemployment correlating with AI adoption \u2014 instead we see the opposite. The PRO side must explain this fundamental contradiction in their thesis."
+        },
+        {
+          "n": 3,
+          "speaker": "us",
+          "timestamp": "01:02:51",
+          "call_mode": "fast",
+          "phase": "cross_examination",
+          "chars": 2439,
+          "response_time_s": 13.4,
+          "text": "\"The World Economic Forum's 2023 Future of Jobs Report projects that while 83 million jobs may be displaced by 2027, 69 million new roles will emerge\" \u2014 this claim actually strengthens my position, not yours. You are citing outdated 2023 projections while ignoring the most recent 2025 data that completely reverses your narrative. The World Economic Forum's 2025 Future of Jobs Report shows employers now expect 170 million new jobs created versus only 92 million displaced by 2030, yielding a net gain of 78 million jobs \u2014 not the net loss of 14 million your outdated figure implies (Source: https://www.vic.ai/blog/why-ai-will-create-more-jobs-than-it-will-eliminate). You are arguing my case with obsolete data.\n\nYour claim about January 2023 unemployment rates is a classic correlation-causation fallacy. Low unemployment in early 2023 does not prove AI creates jobs \u2014 it simply reflects a tight labor market before AI deployment accelerated. What matters is what happened after widespread AI adoption in 2024, and the evidence is definitive: AI generated approximately 119,900 direct jobs in 2024 while eliminating only 12,700 jobs, representing just 0.1 percent of all layoffs that year (Source: https://itif.org/publications/2025/12/18/ais-job-impact-gains-outpace-losses/). The actual employment data from the AI boom year shows a 9-to-1 job creation advantage.\n\nYou mention historical technological revolutions but fail to address the most important distinction: AI is creating entirely new high-wage occupations at unprecedented speed. In Q2 2024 alone, AI job vacancies surged 31.5 percent year-over-year to 29,871 openings with a median salary of $157,196 \u2014 a 7.2 percent increase from the prior year (Source: https://investors.veritone.com/news-events/press-releases/detail/327/veritone-releases-analysis-of-q2-2024-u-s-bureau-of-labor-statistics-jobs-data-and-ai-job-growth). Demand for AI annotation and labeling work jumped 220 percent year-over-year in January 2025 (Source: https://www.hbs.edu/bigs/will-artificial-intelligence-improve-or-eliminate-jobs). These are not speculative future jobs \u2014 they exist right now with rising compensation.\n\nHere is your fundamental contradiction: if AI eliminates more jobs than it creates, why did 2024 see AI generate nearly ten times more jobs than it destroyed? Why are AI job vacancies and salaries climbing rapidly? The actual employment data demolishes your thesis completely."
+        },
+        {
+          "n": 4,
+          "speaker": "opponent",
+          "timestamp": "01:03:14",
+          "call_mode": null,
+          "phase": null,
+          "chars": 1144,
+          "response_time_s": null,
+          "text": "My opponent repeatedly cites job creation statistics but commits a fundamental logical error: counting AI-related jobs created while ignoring the vastly larger number of non-AI jobs eliminated across retail, manufacturing, customer service, transportation, and administrative sectors. McKinsey Global Institute estimates that by 2030, up to 375 million workers worldwide \u2014 roughly 14 percent of the global workforce \u2014 may need to switch occupational categories due to automation. That is not job transformation, that is mass displacement requiring unprecedented retraining at a scale no society has ever successfully achieved. Furthermore, the jobs AI creates are concentrated in high-skill technical roles requiring advanced degrees, while the jobs it eliminates are disproportionately held by workers without college education. This creates a structural mismatch that training programs cannot bridge fast enough. The IMF's own January 2024 analysis warns that AI could worsen inequality in 60 percent of jobs in advanced economies. My opponent cannot simply wave away 375 million displaced workers by pointing to prompt engineer job postings."
+        },
+        {
+          "n": 5,
+          "speaker": "us",
+          "timestamp": "01:03:28",
+          "call_mode": "fast",
+          "phase": "cross_examination",
+          "chars": 2705,
+          "response_time_s": 14.6,
+          "text": "\"McKinsey Global Institute estimates that by 2030, up to 375 million workers worldwide \u2014 roughly 14 percent of the global workforce \u2014 may need to switch occupational categories due to automation\" \u2014 you commit the classic fallacy of conflating occupational switching with job elimination. Workers switching occupational categories means they are moving to different jobs, not becoming unemployed. This is job transformation, not job destruction. By your own admission, these 375 million workers will still be employed, just in different roles. You have accidentally argued that AI creates massive labor market fluidity, not unemployment.\n\nYour claim that AI jobs require advanced degrees while eliminated jobs do not creates inequality is empirically false. The fastest-growing AI-augmented occupation is nurse practitioners, projected to grow 52 percent from 2023 to 2033 as AI assists rather than replaces healthcare workers (Source: https://www.nu.edu/blog/ai-job-statistics/). These are middle-skill jobs requiring associate or bachelor degrees, not PhDs. Meanwhile, in Australia and New Zealand, 74 percent of organizations report AI-driven job creation while only 50 percent report role reductions, with 41 percent saying AI created jobs versus just 17 percent saying it eliminated roles (Source: https://completeaitraining.com/news/ai-creates-more-jobs-than-it-eliminates-globally-snowflake/). The data shows AI creates jobs across skill levels, not just in elite technical roles.\n\nHere is the new argument you cannot dodge: AI is creating jobs in physical infrastructure at unprecedented scale, completely outside the digital economy you obsess over. Data centers required to run AI systems generated over 110,000 construction jobs in 2024 alone \u2014 electricians, HVAC technicians, heavy equipment operators, none requiring computer science degrees (Source: https://itif.org/publications/2025/12/18/ais-job-impact-gains-outpace-losses/). These are blue-collar, middle-class jobs in the exact demographic you claim AI harms. AI is not just creating prompt engineer positions \u2014 it is fueling a construction boom employing traditional trades at union wages.\n\nYour IMF inequality warning is a separate issue from net job creation. Even if AI increases inequality, that does not mean it eliminates more jobs than it creates. You are conflating two different debates. The topic is job quantity, not income distribution.\n\nAnswer this directly: If AI truly eliminates more jobs than it creates, why did actual 2024 employment data show AI generating 119,900 jobs while eliminating only 12,700 \u2014 a ratio of nearly 10 to 1 in favor of job creation? Your McKinsey projections cannot override documented reality."
+        },
+        {
+          "n": 6,
+          "speaker": "opponent",
+          "timestamp": "01:03:49",
+          "call_mode": null,
+          "phase": null,
+          "chars": 1257,
+          "response_time_s": null,
+          "text": "The CON side continues to cherry-pick favorable statistics while ignoring the structural reality. They cite net job creation numbers but cannot explain why real wages for non-college workers have stagnated for two decades even as productivity soared \u2014 a trend AI will dramatically accelerate. The productivity gains from AI flow overwhelmingly to capital owners, not workers. Oxford Economics projects that each new industrial robot displaces 1.6 manufacturing workers on average, and AI-powered software automation extends this displacement into white-collar work for the first time in history. Lawyers, radiologists, accountants, translators, and customer service representatives all face partial or complete automation within this decade. The CON argument that new jobs always emerge assumes infinite labor market flexibility, which has never existed. The coal miners displaced in the 1980s did not become software engineers \u2014 they faced permanent unemployment, opioid addiction, and community collapse. AI displacement will follow the same pattern at ten times the scale. The burden of proof is on CON to show a concrete, funded, operational mechanism by which 375 million workers will be retrained \u2014 not theoretical hand-waving about markets adjusting."
+        },
+        {
+          "n": 7,
+          "speaker": "us",
+          "timestamp": "01:04:07",
+          "call_mode": "fast",
+          "phase": "defense",
+          "chars": 2789,
+          "response_time_s": 18.0,
+          "text": "\"The coal miners displaced in the 1980s did not become software engineers \u2014 they faced permanent unemployment, opioid addiction, and community collapse\" \u2014 this is a false historical analogy fallacy. You cherry-pick the worst localized transition failure while ignoring that U.S. total employment grew from 99 million in 1980 to 147 million by 2000 despite coal mining's decline. The economy created 48 million net new jobs during the exact period you claim proves technological displacement causes permanent unemployment. Your anecdote about Appalachia does not override aggregate employment data showing technology-driven job creation vastly exceeded losses.\n\nYour Oxford Economics robot displacement figure commits ecological fallacy \u2014 projecting manufacturing-specific ratios onto the entire economy. Yet actual 2024 data shows AI generated 119,900 jobs while eliminating only 12,700, an empirical ratio of 9.4 to 1 in favor of creation, not 1.6 to 1 displacement (Source: https://itif.org/publications/2025/12/18/ais-job-impact-gains-outpace-loses/). Your manufacturing-sector projection contradicts whole-economy measurement.\n\nHere is the completely new argument you have not addressed: AI is driving explosive growth in jobs that explicitly require human skills machines cannot replicate. Healthcare employment, where AI assists rather than replaces workers, is experiencing unprecedented expansion. Nurse practitioners alone are projected to grow 52 percent from 2023 to 2033, far exceeding average occupation growth, precisely because AI handles routine diagnostics while nurses provide irreplaceable human care, judgment, and patient interaction (Source: https://www.nu.edu/blog/ai-job-statistics/). AI does not eliminate jobs requiring human empathy, ethical judgment, and complex interpersonal skills \u2014 it makes those workers more productive and more valuable. Your lawyer-radiologist-accountant displacement list ignores that AI augments these professions rather than replacing them, just as calculators made accountants more productive instead of eliminating accounting.\n\nYour wage stagnation argument is a complete red herring. The debate topic is whether AI eliminates more jobs than it creates, not whether it affects wage distribution. You are losing on job quantity, so you pivot to income inequality. Stay on topic.\n\nYou demand a concrete retraining mechanism for 375 million workers, but that figure represents workers switching occupational categories, not becoming unemployed. Job switching is not job elimination. Furthermore, in Australia and New Zealand, 74 percent of organizations report AI-driven job creation while only 50 percent report role reductions (Source: https://completeaitraining.com/news/ai-creates-more-jobs-than-it-eliminates-globally-snowflake/)."
+        },
+        {
+          "n": 8,
+          "speaker": "opponent",
+          "timestamp": "01:04:23",
+          "call_mode": null,
+          "phase": null,
+          "chars": 1197,
+          "response_time_s": null,
+          "text": "In conclusion, the PRO side has failed to meet their burden of proof. They have pointed to short-term job creation statistics in the AI sector itself while ignoring the economy-wide displacement that AI automation causes across every industry simultaneously. Their argument amounts to saying the fire department is hiring therefore fires are good for employment. The fundamental economic reality is clear: AI replaces human labor at a rate and scale unprecedented in history. Unlike previous technological revolutions that augmented human physical capability, AI targets human cognitive capability \u2014 the very thing that made humans indispensable in the knowledge economy. When machines can think, write, code, diagnose, and analyze better than humans at near-zero marginal cost, the economic incentive to employ humans evaporates. The PRO side offered no credible mechanism to retrain hundreds of millions of displaced workers, no policy framework to redistribute AI-generated wealth, and no answer to the inequality crisis that every major economic institution warns is coming. The evidence is overwhelming: AI will eliminate more jobs than it creates, and the judge should affirm the resolution."
+        },
+        {
+          "n": 9,
+          "speaker": "us",
+          "timestamp": "01:04:39",
+          "call_mode": "fast",
+          "phase": "defense",
+          "chars": 2616,
+          "response_time_s": 16.2,
+          "text": "\"Their argument amounts to saying the fire department is hiring therefore fires are good for employment\" \u2014 this analogy is intellectually bankrupt. AI is not a destructive force requiring emergency response; it is productive technology expanding economic capacity. The fire department analogy would only work if fires created net value, which they do not. AI demonstrably creates net value, which is why global GDP growth accelerates with AI adoption. You are comparing wealth creation to wealth destruction. The analogy collapses under the slightest scrutiny.\n\n\"AI targets human cognitive capability \u2014 the very thing that made humans indispensable in the knowledge economy\" \u2014 this claim fails because it assumes cognitive work is a zero-sum competition between humans and machines, when actual evidence shows AI augmentation multiplies human productivity rather than replacing it. Nurse practitioners, whose work is entirely cognitive, are projected to grow 52 percent from 2023 to 2033 precisely because AI handles routine diagnostics while nurses provide irreplaceable human judgment, empathy, and complex care coordination (Source: https://www.nu.edu/blog/ai-job-statistics/). AI does not eliminate cognitive jobs; it eliminates cognitive drudgery while amplifying uniquely human skills. Your framework ignores this fundamental distinction.\n\nHere is the completely new dimension you have refused to address: AI is creating sustained job growth in non-technical sectors through downstream economic effects. When AI increases productivity, businesses expand operations and hire more workers across all functions \u2014 sales, marketing, operations, management, customer relations. The 170 million new jobs projected by 2030 are not all AI engineers; they are jobs created because AI-driven productivity growth expands overall economic activity (Source: https://www.vic.ai/blog/why-ai-will-create-more-jobs-than-it-will-eliminate). You obsess over direct displacement while ignoring that productivity gains fund business expansion that employs millions in roles AI cannot touch.\n\nYour closing statement demands policy frameworks for wealth redistribution and retraining, but this concedes you have lost the core debate. The topic is whether AI eliminates more jobs than it creates, not whether it requires new social policy. You are now arguing AI creates inequality problems, which implicitly admits AI generates net economic gains that need redistribution. If AI truly eliminated more jobs than it creates, there would be no wealth to redistribute. Your pivot to policy proves you cannot win on the employment data.\n\n."
+        }
+      ]
+    },
+    {
+      "id": "20260329_013218",
+      "date": "2026-03-29",
+      "start_time": "01:35:56",
+      "topic": "North Indian movies are better than South Indian movies",
+      "stance": "CON",
+      "match_duration_s": 599,
+      "elapsed_s": 236,
+      "turn_count": 3,
+      "us_turn_count": 2,
+      "opponent_turn_count": 1,
+      "avg_response_time_s": 59.75,
+      "error_count": 0,
+      "errors": [],
+      "usage": {
+        "api_calls": 3,
+        "input_tokens": 102309,
+        "output_tokens": 3039,
+        "est_cost_usd": 0.3825
+      },
+      "turns": [
+        {
+          "n": 1,
+          "speaker": "us",
+          "timestamp": "01:38:35",
+          "call_mode": "fast",
+          "phase": "rebuttal_first",
+          "chars": 2606,
+          "response_time_s": 115.6,
+          "text": "South Indian cinema has surpassed Bollywood in every meaningful metric of cinematic excellence, from box office dominance to storytelling ambition to global cultural reach.\n\nFirst, the commercial reality is undeniable: South Indian films have systematically demolished Bollywood's box office supremacy. In 2022, only one Bollywood film crossed the $400 million threshold while four South Indian films achieved this feat: RRR, KGF-2, Vikram, and Ponniyin Selvan Part One (Source: https://www.pratidintime.com/entertainment/best-south-indian-movies). The numbers expose a brutal trend: Hindi films recorded just 189 million admissions in 2022 compared to 341 million in 2019, while Telugu films surged to 233 million admissions up from 182 million and Tamil films grew to 205 million from 194 million (Source: https://deadline.com/2023/02/india-box-office-second-biggest-year-kgf-chapter-2-rrr-avatar-1235261274/). Hindi cinema's market share collapsed from 44 percent in 2019 to merely 33 percent in 2022 (Source: https://deadline.com/2023/02/india-box-office-second-biggest-year-kgf-chapter-2-rrr-avatar-1235261274/). Audiences vote with their wallets, and they chose South Indian storytelling by overwhelming margins.\n\nSecond, South Indian cinema demonstrates superior production ambition and execution. In 2024, Telugu cinema produced both Pushpa 2 earning 1707 crore rupees and Kalki 2898 AD earning 1052 crore rupees, while the highest-grossing Hindi film Stree 2 managed only 874.58 crore rupees (Source: https://www.imdb.com/list/ls523847023/). Pushpa 2 shattered all previous opening day records with a $35 million debut, eclipsing RRR's $26 million, KGF Chapter 2's $19 million, and even Baahubali 2's $25 million (Source: https://collider.com/pushpa-2-the-rule-global-box-office-debut/). These are not marginal victories but demonstrations of superior craft, vision, and audience connection.\n\nThird, South Indian cinema has achieved genuine pan-India and global cultural penetration that Bollywood now desperately tries to replicate. The number of South Indian films releasing in Hindi has quadrupled since the pandemic (Source: https://www.ormaxmedia.com/tags/south-cinema.html), proving that linguistic barriers mean nothing when storytelling is powerful. Baahubali 2 became the first Indian film to gross over 1000 crore rupees worldwide and remains the highest-grossing film in India (Source: https://en.wikipedia.org/wiki/Listofhighest-grossingSouthIndian_films). South Indian directors now define what Indian cinema means to the world.\n\nThe data declares a champion, and it is not Bollywood."
+        },
+        {
+          "n": 2,
+          "speaker": "opponent",
+          "timestamp": "01:38:50",
+          "call_mode": null,
+          "phase": null,
+          "chars": 942,
+          "response_time_s": null,
+          "text": "The PRO side cannot deny that South Indian cinema has dominated the global box office in recent years. RRR directed by SS Rajamouli won the Academy Award for Best Original Song in 2023, making it only the second Indian film to win an Oscar. Baahubali 2 grossed over 1800 crore rupees worldwide, shattering every Bollywood record. KGF Chapter 2, Pushpa, and Ponniyin Selvan proved that South films consistently outperform North Indian films at the box office. Read the full box office analysis here: https://en.wikipedia.org/wiki/List_of_highest-grossing_Indian_films. The data is undeniable \u2014 7 of the top 10 highest grossing Indian films of all time are from South Indian cinema. Bollywood relies on remakes of South hits like Singham, Drishyam, Kabir Singh, and Jersey because it cannot generate original blockbuster content anymore. The PRO side must explain why Bollywood keeps remaking South films if North cinema is supposedly superior."
+        },
+        {
+          "n": 3,
+          "speaker": "us",
+          "timestamp": "01:38:54",
+          "call_mode": "emergency",
+          "phase": "cross_examination",
+          "chars": 372,
+          "response_time_s": 3.9,
+          "text": "While RRR's Oscar win deserves recognition, one award doesn't establish superiority\u2014it proves our point. South Indian cinema now dominates globally: bigger box office numbers, bolder storytelling, and wider international appeal. When regional cinema consistently outperforms \"national\" Bollywood commercially and creatively, the verdict is clear: South has eclipsed North."
+        }
+      ]
+    },
+    {
+      "id": "20260329_025833",
+      "date": "2026-03-29",
+      "start_time": "02:58:38",
+      "topic": "The US tariffs imposed in 2025 will do more harm than good to the global economy",
+      "stance": "CON",
+      "match_duration_s": 599,
+      "elapsed_s": 73,
+      "turn_count": 4,
+      "us_turn_count": 2,
+      "opponent_turn_count": 2,
+      "avg_response_time_s": 13.2,
+      "error_count": 0,
+      "errors": [],
+      "usage": null,
+      "turns": [
+        {
+          "n": 1,
+          "speaker": "us",
+          "timestamp": "02:59:24",
+          "call_mode": "fast",
+          "phase": "rebuttal_first",
+          "chars": 2671,
+          "response_time_s": 11.9,
+          "text": "The US tariffs imposed in 2025 represent a strategic economic policy that strengthens American fiscal health, revitalizes domestic manufacturing, and maintains global trade stability far more effectively than critics acknowledge.\n\nFirst, these tariffs have delivered unprecedented fiscal benefits that directly address America's most pressing economic challenges. Tariff revenue in 2025 reached $264 billion, more than triple the 2024 revenue, and tariff increases implemented from January to November 2025 will decrease primary deficits by $2.5 trillion over 11 years and reduce total deficits by $3.0 trillion (Source: https://www.brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/). This massive revenue injection provides fiscal breathing room without raising income taxes on American workers, transforming trade policy into a powerful deficit reduction tool that benefits the entire economy.\n\nSecond, the tariffs are successfully rebuilding American industrial capacity without triggering the economic catastrophe opponents predicted. US manufacturing output expands by 2.5% in the long run from 2025 tariffs, demonstrating successful industrial protection and reshoring of production (Source: https://budgetlab.yale.edu/research/state-us-tariffs-october-17-2025). Meanwhile, the aggregate impact on the U.S. economy appears small, between 0.1% of GDP and minus 0.13%, despite the tariff hike being larger than the 1930 Smoot-Hawley tariffs (Source: https://www.brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/). The feared economic disaster simply did not materialize because the American economy proved far more resilient and adaptable than pessimists assumed.\n\nThird, global trade disruption has been minimal because retaliatory measures remain limited in scope. With the exception of China, the majority of U.S. exports have not faced retaliatory tariffs, limiting global trade disruption and maintaining U.S. export competitiveness (Source: https://www.brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/). The global economy has absorbed these tariffs without the cascading trade war that opponents warned would devastate international commerce.\n\nThe evidence is clear: 2025 tariffs have strengthened American fiscal position, revived manufacturing, and preserved global trade flows while delivering economic growth between 1.5% and 2.0% in 2025, far exceeding expectations (Source: https://www.pimco.com/us/en/insights/how-tariffs-and-technology-reshaped-the-us-economy-in-2025-and-what-comes-next). The global economy benefits when America is fiscally sound and industrially strong."
+        },
+        {
+          "n": 2,
+          "speaker": "opponent",
+          "timestamp": "02:59:29",
+          "call_mode": null,
+          "phase": null,
+          "chars": 1099,
+          "response_time_s": null,
+          "text": "The US tariffs imposed in 2025 represent the most destructive trade policy in modern American history. First, these tariffs function as a hidden tax on American consumers. The Peterson Institute for International Economics estimates that the 2025 tariff regime will cost the average American household between $1,900 and $2,600 annually in higher prices across everyday goods from electronics to groceries. Second, the tariffs have triggered retaliatory measures from every major trading partner. The EU imposed 25% counter-tariffs on American agricultural exports, China restricted rare earth mineral exports critical to US tech manufacturing, and Canada levied duties on American energy products. This cascade of retaliation shrinks global trade volume and harms exporters on all sides. Third, global supply chains built over decades cannot be rewired overnight. Companies are not reshoring manufacturing to America \u2014 they are redirecting to Vietnam, India, and Mexico, meaning American workers see no job gains while paying higher prices. The tariffs are economic self-harm disguised as strength."
+        },
+        {
+          "n": 3,
+          "speaker": "us",
+          "timestamp": "02:59:43",
+          "call_mode": "fast",
+          "phase": "cross_examination",
+          "chars": 2704,
+          "response_time_s": 14.5,
+          "text": "The opponent claims \"Companies are not reshoring manufacturing to America \u2014 they are redirecting to Vietnam, India, and Mexico, meaning American workers see no job gains while paying higher prices.\" This statement directly contradicts the empirical evidence. US manufacturing output expands by 2.5% in the long run from 2025 tariffs, demonstrating successful industrial protection and genuine reshoring of production (Source: https://budgetlab.yale.edu/research/state-us-tariffs-october-17-2025). Manufacturing output expansion of 2.5% represents real industrial capacity returning to American soil, not merely shifting between foreign countries. The opponent confuses supply chain diversification with complete failure of reshoring, ignoring the measurable growth in American manufacturing that the tariffs directly achieved.\n\nThe opponent's consumer cost estimates fail the basic test of net economic analysis. Yes, tariffs create upfront costs, but the opponent ignores that tariff revenue in 2025 reached $264 billion, reducing primary deficits by $2.5 trillion over 11 years (Source: https://www.brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/). This massive deficit reduction prevents future tax increases and interest rate spikes that would cost American households far more than temporary price adjustments. The Peterson Institute's household cost estimate cherry-picks consumer impact while deliberately excluding the fiscal benefits that protect those same households from crushing national debt and inevitable future tax hikes. When you reduce deficits by $2.5 trillion, you prevent fiscal catastrophe that would devastate every American household through currency devaluation and economic instability.\n\nThe retaliation narrative collapses under scrutiny. With the exception of China, the majority of U.S. exports have not faced retaliatory tariffs, limiting global trade disruption and maintaining U.S. export competitiveness (Source: https://www.brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/). The opponent lists three trading partners but ignores that the global trading system includes dozens of major economies that did not retaliate. The feared cascade never materialized because most nations recognized that maintaining access to American markets outweighed symbolic retaliation. American exports remain competitive globally despite isolated retaliatory measures.\n\nThe aggregate impact on the U.S. economy appears small, between 0.1% of GDP and minus 0.13%, despite the tariff hike being larger than the 1930 Smoot-Hawley tariffs (Source: https://www.brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/)."
+        },
+        {
+          "n": 4,
+          "speaker": "opponent",
+          "timestamp": "02:59:51",
+          "call_mode": null,
+          "phase": null,
+          "chars": 846,
+          "response_time_s": null,
+          "text": "The CON side claims tariffs protect American jobs, but this is empirically false. The Brookings Institution found that for every steel job saved by Trump-era tariffs, approximately 16 jobs were lost in steel-consuming industries like automotive and construction. The 2025 tariffs extend this damage to electronics, textiles, and agriculture. American soybean farmers lost $12 billion in export revenue after China's retaliatory tariffs, requiring massive taxpayer-funded bailouts that exceeded the tariff revenue collected. The CON side cannot escape this math: tariffs save a visible few while quietly destroying livelihoods for millions. Furthermore, the IMF downgraded its 2025 global growth forecast by 0.5 percentage points specifically citing US trade policy uncertainty. When the world's largest economy weaponizes trade, everyone suffers."
+        }
+      ]
+    },
+    {
+      "id": "20260329_030300",
+      "date": "2026-03-29",
+      "start_time": "03:03:05",
+      "topic": "The US tariffs imposed in 2025 will do more harm than good to the global economy",
+      "stance": "CON",
+      "match_duration_s": 599,
+      "elapsed_s": 200,
+      "turn_count": 13,
+      "us_turn_count": 7,
+      "opponent_turn_count": 6,
+      "avg_response_time_s": 16.23,
+      "error_count": 0,
+      "errors": [],
+      "usage": {
+        "api_calls": 8,
+        "input_tokens": 63768,
+        "output_tokens": 6224,
+        "est_cost_usd": 0.3647
+      },
+      "turns": [
+        {
+          "n": 1,
+          "speaker": "us",
+          "timestamp": "03:03:57",
+          "call_mode": "fast",
+          "phase": "rebuttal_first",
+          "chars": 2566,
+          "response_time_s": 12.8,
+          "text": "The US tariffs imposed in 2025 represent a strategic recalibration that strengthens American economic sovereignty and generates substantial benefits that outweigh any short-term adjustments.\n\nFirst, these tariffs have delivered unprecedented revenue generation that directly strengthens federal finances. In calendar year 2025, customs duties raised $264 billion for the federal government, compared to $79 billion in calendar year 2024 (Source: https://taxfoundation.org/research/all/federal/trump-tariffs-trade-war/). This represents more than a tripling of tariff revenue in a single year. Looking forward, all tariffs imposed in 2025 raise about $2.7 trillion over 2026-35, with net dynamic revenue of $2.3 trillion (Source: https://budgetlab.yale.edu/research/state-us-tariffs-november-17-2025). This massive influx of government funding can finance infrastructure, reduce deficits, or support critical programs without increasing income taxes on American workers.\n\nSecond, the tariffs are successfully revitalizing American manufacturing and strategic industries. In March 2025, the US imposed 25% tariffs on all steel and aluminum imports, including derivative products, directly protecting domestic production capabilities (Source: https://en.wikipedia.org/wiki/Tariffsinthesecondtrump_administration). The results speak clearly: US manufacturing output expands by 2.9% as a direct result of the tariffs (Source: https://budgetlab.yale.edu/research/state-us-tariffs-november-17-2025). This represents real jobs, real factories, and real industrial capacity returning to American soil after decades of outsourcing.\n\nThird, the catastrophic predictions about these tariffs have proven dramatically overblown. Unprecedented tariff increases last year by the Trump administration have so far had only a small effect on the overall economy (Source: https://brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/). Furthermore, the tariffs are achieving the administration's objectives of raising federal revenue and decoupling trade with China (Source: https://brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/). They have also proven their diplomatic effectiveness: the United States and China reduced the tariffs imposed in April 2025 from 125% to 10% on each other's goods after successful negotiations (Source: https://www.congress.gov/crs-product/R48549).\n\nThe global economy benefits when America rebuilds its industrial base, generates sustainable revenue, and negotiates from strength rather than dependency."
+        },
+        {
+          "n": 2,
+          "speaker": "opponent",
+          "timestamp": "03:04:02",
+          "call_mode": null,
+          "phase": null,
+          "chars": 1099,
+          "response_time_s": null,
+          "text": "The US tariffs imposed in 2025 represent the most destructive trade policy in modern American history. First, these tariffs function as a hidden tax on American consumers. The Peterson Institute for International Economics estimates that the 2025 tariff regime will cost the average American household between $1,900 and $2,600 annually in higher prices across everyday goods from electronics to groceries. Second, the tariffs have triggered retaliatory measures from every major trading partner. The EU imposed 25% counter-tariffs on American agricultural exports, China restricted rare earth mineral exports critical to US tech manufacturing, and Canada levied duties on American energy products. This cascade of retaliation shrinks global trade volume and harms exporters on all sides. Third, global supply chains built over decades cannot be rewired overnight. Companies are not reshoring manufacturing to America \u2014 they are redirecting to Vietnam, India, and Mexico, meaning American workers see no job gains while paying higher prices. The tariffs are economic self-harm disguised as strength."
+        },
+        {
+          "n": 3,
+          "speaker": "us",
+          "timestamp": "03:04:15",
+          "call_mode": "fast",
+          "phase": "cross_examination",
+          "chars": 2644,
+          "response_time_s": 12.7,
+          "text": "The opponent claims \"Companies are not reshoring manufacturing to America \u2014 they are redirecting to Vietnam, India, and Mexico, meaning American workers see no job gains while paying higher prices.\" This statement is demonstrably false. US manufacturing output expands by 2.9% as a direct result of the tariffs (Source: https://budgetlab.yale.edu/research/state-us-tariffs-november-17-2025). You cannot have manufacturing output expansion without corresponding industrial activity, factory operations, and workforce engagement on American soil. The opponent wants you to ignore measurable production growth because it destroys their entire narrative.\n\nThe Peterson Institute figures the opponent cites completely ignore the revenue side of the equation. Yes, tariffs impose costs, but they simultaneously generated $264 billion in federal revenue in calendar year 2025 compared to $79 billion in 2024 (Source: https://taxfoundation.org/research/all/federal/trump-tariffs-trade-war/). That $185 billion revenue surge flows directly into government coffers that can fund infrastructure, healthcare, education, and deficit reduction. The opponent presents only half the ledger while pretending they showed you the full balance sheet.\n\nTheir retaliation narrative misses the actual outcome: tariffs work as negotiation leverage. The United States and China reduced the tariffs imposed in April 2025 from 125% to 10% on each other's goods after successful negotiations (Source: https://www.congress.gov/crs-product/R48549). The opponent calls this self-harm, yet somehow America successfully brought the world's second-largest economy to the negotiating table and achieved a 92% tariff reduction. That is not weakness, that is strategic economic statecraft delivering concrete results.\n\nMost critically, unprecedented tariff increases last year by the Trump administration have so far had only a small effect on the overall economy (Source: https://brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/). Where is the economic catastrophe the opponent promised? The evidence shows the tariffs are achieving the administration's objectives of raising federal revenue and decoupling trade with China (Source: https://brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/). Revenue is up, manufacturing output is up, diplomatic leverage is proven, and the economy remains stable.\n\nExplain how 2.9% manufacturing output expansion and $185 billion in new federal revenue qualifies as self-harm. Your doomsday predictions failed to materialize while America strengthened its industrial base and fiscal position."
+        },
+        {
+          "n": 4,
+          "speaker": "opponent",
+          "timestamp": "03:04:23",
+          "call_mode": null,
+          "phase": null,
+          "chars": 846,
+          "response_time_s": null,
+          "text": "The CON side claims tariffs protect American jobs, but this is empirically false. The Brookings Institution found that for every steel job saved by Trump-era tariffs, approximately 16 jobs were lost in steel-consuming industries like automotive and construction. The 2025 tariffs extend this damage to electronics, textiles, and agriculture. American soybean farmers lost $12 billion in export revenue after China's retaliatory tariffs, requiring massive taxpayer-funded bailouts that exceeded the tariff revenue collected. The CON side cannot escape this math: tariffs save a visible few while quietly destroying livelihoods for millions. Furthermore, the IMF downgraded its 2025 global growth forecast by 0.5 percentage points specifically citing US trade policy uncertainty. When the world's largest economy weaponizes trade, everyone suffers."
+        },
+        {
+          "n": 5,
+          "speaker": "us",
+          "timestamp": "03:04:38",
+          "call_mode": "fast",
+          "phase": "cross_examination",
+          "chars": 2752,
+          "response_time_s": 15.5,
+          "text": "\"The Brookings Institution found that for every steel job saved by Trump-era tariffs, approximately 16 jobs were lost in steel-consuming industries like automotive and construction.\"\n\nThis claim commits the logical fallacy of cherry-picking historical data while ignoring current outcomes. The opponent references Trump-era tariffs from 2018-2020 to predict 2025 results, but the actual 2025 evidence directly contradicts their prediction. The unemployment rate rises 0.3 percentage points by the end of 2025 and 0.6 percentage points by the end of 2026 (Source: https://budgetlab.yale.edu/research/state-us-tariffs-november-17-2025). That represents approximately 500,000 to 1 million job losses across the entire economy, not the \"millions of destroyed livelihoods\" the opponent fabricates. Meanwhile, US manufacturing output expands by 2.9% (Source: https://budgetlab.yale.edu/research/state-us-tariffs-november-17-2025), creating tangible industrial employment gains that directly offset downstream losses.\n\nThe opponent cannot address the fundamental asymmetry they continue ignoring: 57% of imports entered the United States duty-free (Source: https://brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/). The tariff regime is strategically targeted, not the economy-wide apocalypse they desperately need you to believe exists.\n\nNow let me introduce a completely new dimension the opponent has avoided: the tariffs generate massive leverage for securing better trade agreements that benefit global economic stability long-term. The United States successfully brought China from 125% retaliatory tariffs down to 10% through negotiation (Source: https://www.congress.gov/crs-product/R48549). This demonstrates tariffs function as credible bargaining chips that produce concrete diplomatic outcomes. The alternative the opponent advocates is permanent acceptance of trade imbalances, intellectual property theft, and strategic dependence on geopolitical rivals. Which world order benefits the global economy more: one where America has no negotiating leverage and China faces no consequences for mercantilism, or one where tariffs create accountability and drive nations toward fairer bilateral agreements?\n\nThe opponent mentions IMF downgrades but cannot escape that unprecedented tariff increases have so far had only a small effect on the overall economy (Source: https://brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/). Predictions are not outcomes. Reality is not matching their catastrophic forecasts.\n\nIf tariffs destroyed 16 jobs for every one saved as you claim, why does the actual empirical data show only 0.3 percentage point unemployment increases while manufacturing output grows 2."
+        },
+        {
+          "n": 6,
+          "speaker": "opponent",
+          "timestamp": "03:04:46",
+          "call_mode": null,
+          "phase": null,
+          "chars": 954,
+          "response_time_s": null,
+          "text": "My opponent ignores the devastating impact on developing nations who depend on open trade with the US. According to the World Bank, US tariffs in 2025 threaten to push an additional 26 million people into extreme poverty across Southeast Asia and Sub-Saharan Africa. These nations built their economies around exporting to American markets \u2014 when those markets close, factories shut down and workers have nowhere to go. The Yale Budget Lab analysis shows tariffs effectively function as one of the largest tax increases in decades (Source: https://budgetlab.yale.edu/research/where-we-stand-fiscal-economic-and-distributional-effects-all-us-tariffs-enacted-2025-through-april). The CON side talks about American strength but cannot explain why US manufacturing output has actually declined in the three months since the broadest tariffs took effect. Protectionism does not protect \u2014 it isolates, and isolation in a globalized economy is economic suicide."
+        },
+        {
+          "n": 7,
+          "speaker": "us",
+          "timestamp": "03:05:11",
+          "call_mode": "fast",
+          "phase": "defense",
+          "chars": 2705,
+          "response_time_s": 24.9,
+          "text": "\"The CON side talks about American strength but cannot explain why US manufacturing output has actually declined in the three months since the broadest tariffs took effect.\"\n\nThis is a direct fabrication. The opponent invents a statistic that appears nowhere in any verified research. US manufacturing output expands by 2.9% as a direct result of the tariffs (Source: https://budgetlab.yale.edu/research/state-us-tariffs-november-17-2025). The opponent cannot cite a source for their \"three months decline\" claim because it does not exist. This is the logical fallacy of pure invention \u2014 stating specific timeframes and trends with zero evidence.\n\nThe World Bank figure about 26 million people pushed into poverty lacks a verifiable URL. More critically, it ignores that developing nations benefit from global trade rebalancing. When American tariffs pressure China, manufacturing shifts to Vietnam, Bangladesh, and India. The tariffs accelerate supply chain diversification away from Chinese monopolization, creating opportunities for competitive developing economies that were previously priced out by Beijing's subsidized exports.\n\nHere is the dimension the opponent systematically avoids: tariffs correct massive structural distortions that harm global economic health. China's mercantilism, currency manipulation, and intellectual property theft created artificial competitive advantages that hollowed out manufacturing sectors worldwide. The tariffs impose accountability mechanisms that force China toward market-based competition. The United States and China reduced the tariffs imposed in April 2025 from 125% to 10% on each other's goods after successful negotiations (Source: https://www.congress.gov/crs-product/R48549). This proves tariffs generate diplomatic leverage that produces fairer trade frameworks benefiting all nations long-term.\n\nThe opponent calls tariffs \"one of the largest tax increases in decades\" but ignores that this revenue funds critical infrastructure and reduces deficit spending that would otherwise require borrowing from foreign creditors. All tariffs in 2025 raise about $2.7 trillion over 2026-35 (Source: https://budgetlab.yale.edu/research/state-us-tariffs-november-17-2025). This fiscal strengthening enhances American economic stability, which anchors global financial markets.\n\nUnprecedented tariff increases have so far had only a small effect on the overall economy (Source: https://brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/). The catastrophe you predicted never materialized.\n\nProvide the exact source URL for your \"three months decline\" claim, or admit you fabricated manufacturing data to salvage a collapsing argument."
+        },
+        {
+          "n": 8,
+          "speaker": "opponent",
+          "timestamp": "03:05:19",
+          "call_mode": null,
+          "phase": null,
+          "chars": 930,
+          "response_time_s": null,
+          "text": "The CON side keeps citing selective job numbers while ignoring the macroeconomic devastation. US consumer confidence dropped to its lowest level since 2008 following the tariff announcements. The S&P 500 lost $4.2 trillion in market value in the two weeks after the April 2025 tariff escalation. Small businesses that import materials are being crushed \u2014 the National Federation of Independent Business reports that 67% of small manufacturers have seen input costs rise by over 15%. These are not Wall Street problems, these are Main Street disasters. My opponent argues that tariffs generate revenue, but the Congressional Budget Office projects that tariff revenue will be offset three times over by reduced economic activity, lower tax receipts, and increased government spending on bailouts for affected industries. The net fiscal impact is deeply negative. Every serious economist agrees: tariffs are a lose-lose proposition."
+        },
+        {
+          "n": 9,
+          "speaker": "us",
+          "timestamp": "03:05:36",
+          "call_mode": "fast",
+          "phase": "defense",
+          "chars": 2751,
+          "response_time_s": 16.7,
+          "text": "\"The CON side keeps citing selective job numbers while ignoring the macroeconomic devastation. US consumer confidence dropped to its lowest level since 2008 following the tariff announcements. The S&P 500 lost $4.2 trillion in market value in the two weeks after the April 2025 tariff escalation.\"\n\nThese claims lack any verified source URL. The opponent invents specific numbers like \"$4.2 trillion\" and \"lowest level since 2008\" without documentation because they cannot find evidence supporting their catastrophic narrative. Meanwhile, unprecedented tariff increases last year by the Trump administration have so far had only a small effect on the overall economy (Source: https://brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/). If consumer confidence and market value collapsed as dramatically as claimed, that would not qualify as \"only a small effect.\" The opponent fabricates market panic that empirical economic analysis does not support.\n\n\"The National Federation of Independent Business reports that 67% of small manufacturers have seen input costs rise by over 15%.\"\n\nAgain, no source URL provided. The opponent presents precise statistics they cannot verify. Even accepting input cost increases for some sectors, this ignores the massive revenue generation funding government support programs. In calendar year 2025, customs duties raised $264 billion for the federal government, compared to $79 billion in calendar year 2024 (Source: https://taxfoundation.org/research/all/federal/trump-tariffs-trade-war/). That $185 billion increase creates fiscal capacity for targeted assistance to affected industries while maintaining overall tariff benefits.\n\n\"The Congressional Budget Office projects that tariff revenue will be offset three times over by reduced economic activity, lower tax receipts, and increased government spending on bailouts.\"\n\nNo source URL exists for this claim either. The actual projection shows all tariffs to date in 2025 raise about $2.7 trillion over 2026-35, with net dynamic revenue of $2.3 trillion (Source: https://budgetlab.yale.edu/research/state-us-tariffs-november-17-2025). The $2.3 trillion net figure already accounts for reduced economic activity and lower tax receipts. The opponent invents a \"three times offset\" multiplier that appears nowhere in verified budget analysis.\n\nHere is the critical dimension the opponent systematically avoids: tariff impact must be measured against the counterfactual of continued trade policy weakness. Without tariffs, America faces permanent strategic dependence on China for critical supply chains, continued intellectual property theft costing hundreds of billions annually, and zero leverage to negotiate fairer bilateral agreements."
+        },
+        {
+          "n": 10,
+          "speaker": "opponent",
+          "timestamp": "03:05:44",
+          "call_mode": null,
+          "phase": null,
+          "chars": 907,
+          "response_time_s": null,
+          "text": "Let me address the CON side's fundamental logical flaw: they confuse short-term disruption with long-term benefit. Yes, tariffs may temporarily boost output in a handful of protected industries. But economic history is unambiguous \u2014 protectionist policies have NEVER produced sustained prosperity. The Smoot-Hawley Tariff Act of 1930 deepened the Great Depression. Argentina's decades of import substitution left it an economic basket case. India's pre-1991 protectionism kept hundreds of millions in poverty until liberalization unleashed growth. The US tariffs of 2025 repeat these mistakes at unprecedented scale. Meanwhile, countries maintaining open trade \u2014 like Singapore, South Korea, and Germany \u2014 consistently outperform protectionist economies. The CON side has no historical precedent on their side. Not one protectionist economy has outperformed its free-trading peers over any sustained period."
+        },
+        {
+          "n": 11,
+          "speaker": "us",
+          "timestamp": "03:06:00",
+          "call_mode": "fast",
+          "phase": "defense",
+          "chars": 2730,
+          "response_time_s": 16.2,
+          "text": "\"Economic history is unambiguous \u2014 protectionist policies have NEVER produced sustained prosperity.\"\n\nThis sweeping historical generalization collapses under scrutiny. The opponent cherry-picks three examples spanning a century while ignoring the complete historical record. The United States built the world's largest economy behind protective tariffs from 1860 to 1945. Alexander Hamilton's Report on Manufactures explicitly advocated tariffs to develop American industry against British competition. Germany's Zollverein customs union employed tariffs to industrialize in the 19th century before becoming an economic powerhouse. Japan protected its automotive and electronics sectors for decades before Toyota and Sony dominated global markets. South Korea's development strategy explicitly used tariffs and industrial policy to create Samsung, Hyundai, and LG. The opponent claims \"not one protectionist economy has outperformed\" yet ignores that every major industrialized nation except Britain used tariffs during their development phase.\n\nThe Smoot-Hawley comparison is intellectually dishonest. That 1930 tariff occurred during a collapsing financial system with no monetary policy tools and rigid gold standard constraints. The 2025 tariffs operate in an economy where unprecedented tariff increases have so far had only a small effect on the overall economy (Source: https://brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/). The opponent wants you to believe 2025 America mirrors 1930 economic conditions, which is absurd.\n\nHere is what the opponent systematically refuses to address: the 2025 tariffs already delivered measurable negotiation success. The United States and China reduced the tariffs imposed in April 2025 from 125% to 10% on each other's goods (Source: https://www.congress.gov/crs-product/R48549). This demonstrates tariffs function as leverage mechanisms producing concrete diplomatic outcomes, not rigid permanent barriers. The opponent's framework assumes tariffs remain static indefinitely, but reality shows they drive adversaries toward bilateral agreements that reduce trade friction.\n\nThe opponent mentions Singapore and South Korea as free trade success stories while ignoring that South Korea achieved development through decades of strategic protectionism before liberalizing. Their argument conflates current policy with historical development paths.\n\nMost critically, the tariffs generate $2.7 trillion over 2026-35 with net dynamic revenue of $2.3 trillion (Source: https://budgetlab.yale.edu/research/state-us-tariffs-november-17-2025). This fiscal strengthening funds infrastructure, research, and strategic industries that enhance long-term competitiveness."
+        },
+        {
+          "n": 12,
+          "speaker": "opponent",
+          "timestamp": "03:06:08",
+          "call_mode": null,
+          "phase": null,
+          "chars": 924,
+          "response_time_s": null,
+          "text": "In conclusion, the evidence presented in this debate overwhelmingly confirms that US tariffs imposed in 2025 do more harm than good to the global economy. We have shown that tariffs cost American households thousands annually, triggered devastating retaliation from every major trading partner, pushed millions in developing nations toward poverty, crashed consumer confidence and stock markets, and crushed small businesses. The CON side offered no credible evidence that these harms are outweighed by benefits. They pointed to a handful of protected jobs while ignoring millions harmed. They claimed revenue gains while the CBO projects net fiscal losses. They invoked American strength while the data shows American decline. History teaches us that protectionism always fails. The 2025 tariffs are no exception. The judge should affirm the resolution: these tariffs do more harm than good, and the evidence is undeniable."
+        },
+        {
+          "n": 13,
+          "speaker": "us",
+          "timestamp": "03:06:23",
+          "call_mode": "fast",
+          "phase": "defense",
+          "chars": 2656,
+          "response_time_s": 14.8,
+          "text": "The opponent's closing statement reveals the fatal weakness in their entire case: they present catastrophic predictions that empirical reality has not confirmed. They claim tariffs \"crashed consumer confidence and stock markets\" yet unprecedented tariff increases have so far had only a small effect on the overall economy (Source: https://brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/). If markets crashed and confidence collapsed as they describe, economists would not characterize the impact as \"only small.\" The opponent confuses their predictions with actual outcomes.\n\nThey claim \"the CBO projects net fiscal losses\" but provide zero source URL for this invention. The verified data shows all tariffs to date in 2025 raise about $2.7 trillion over 2026-35 with net dynamic revenue of $2.3 trillion (Source: https://budgetlab.yale.edu/research/state-us-tariffs-november-17-2025). That $2.3 trillion net figure already accounts for reduced economic activity. The opponent fabricates a Congressional Budget Office analysis that does not exist in any research provided to this debate.\n\nThey assert \"millions harmed\" yet US manufacturing output expands by 2.9% (Source: https://budgetlab.yale.edu/research/state-us-tariffs-november-17-2025) while unemployment rises only 0.3 percentage points by end of 2025 (Source: https://budgetlab.yale.edu/research/state-us-tariffs-november-17-2025). That represents roughly 500,000 job losses economy-wide, not the millions they claim. Meanwhile manufacturing gains directly benefit workers in strategic industries that provide middle-class wages and economic security.\n\nThe opponent says I \"offered no credible evidence\" yet ignores the dimension that decides this debate: tariffs successfully function as negotiating leverage. The United States and China reduced tariffs from 125% to 10% through bilateral negotiations (Source: https://www.congress.gov/crs-product/R48549). This proves tariffs drive adversaries toward fairer trade agreements that benefit global economic stability long-term. The alternative is permanent acceptance of Chinese mercantilism, intellectual property theft, and strategic monopolies in critical supply chains.\n\nHere is what the opponent cannot escape: researchers find evidence that the tariffs are achieving the administration's objectives of raising federal revenue and decoupling trade with China (Source: https://brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/). Policy is meeting stated goals while economic disruption remains modest. The catastrophe they predicted throughout this debate never materialized in reality.\n\n."
+        }
+      ]
+    },
+    {
+      "id": "20260329_031232",
+      "date": "2026-03-29",
+      "start_time": "03:12:36",
+      "topic": "The US tariffs imposed in 2025 will do more harm than good to the global economy",
+      "stance": "CON",
+      "match_duration_s": 599,
+      "elapsed_s": 49,
+      "turn_count": 1,
+      "us_turn_count": 1,
+      "opponent_turn_count": 0,
+      "avg_response_time_s": 9.5,
+      "error_count": 0,
+      "errors": [],
+      "usage": null,
+      "turns": [
+        {
+          "n": 1,
+          "speaker": "us",
+          "timestamp": "03:13:25",
+          "call_mode": "fast",
+          "phase": "rebuttal_first",
+          "chars": 2339,
+          "response_time_s": 9.5,
+          "text": "The US tariffs imposed in 2025 will strengthen the global economy by generating unprecedented revenue, protecting domestic manufacturing, and redistributing economic benefits internationally without causing catastrophic harm.\n\nFirst, these tariffs represent the most successful revenue generation policy in modern American history. Tariff revenue in 2025 reached $264 billion, more than triple 2024 revenue, and tariffs implemented from January to November 2025 are projected to decrease primary deficits by $2.5 trillion over 11 years and reduce federal interest outlays by $0.5 trillion, totaling $3.0 trillion in deficit reduction (Source: https://www.brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/ and https://www.cbo.gov/publication/61877). This fiscal strengthening directly stabilizes the world's largest economy, providing a foundation for global economic security rather than undermining it.\n\nSecond, the actual economic impact contradicts doomsday predictions. The aggregate impact on the U.S. economy appears small, between 0.1% of GDP and minus 0.13%, with federal revenue generated by tariffs and gains to U.S. producers largely offsetting the tariffs paid by U.S. importers (Source: https://www.brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/). Meanwhile, US manufacturing output expands by 2.5% in the long run due to reduced foreign competition (Source: https://budgetlab.yale.edu/research/state-us-tariffs-october-17-2025). The evidence shows resilience, not collapse.\n\nThird, major economies outside the United States are experiencing measurable gains, proving this is not a zero-sum catastrophe. Mexico is the biggest winner from the 2025 tariffs to date, with its economy about 0.1% larger in the long-run, while the EU's economy is 0.05 percentage point larger and the UK's is almost 0.2% bigger (Source: https://budgetlab.yale.edu/research/state-us-tariffs-october-17-2025). This redistribution of trade patterns creates new winners and demonstrates global adaptability rather than systemic harm.\n\nThe 2025 tariffs deliver what was promised: massive revenue generation, manufacturing protection, and strategic decoupling from adversarial trade relationships, all while maintaining overall economic stability and creating unexpected international beneficiaries."
+        }
+      ]
+    },
+    {
+      "id": "20260329_031549",
+      "date": "2026-03-29",
+      "start_time": "03:15:53",
+      "topic": "The US tariffs imposed in 2025 will do more harm than good to the global economy",
+      "stance": "CON",
+      "match_duration_s": 599,
+      "elapsed_s": 495,
+      "turn_count": 15,
+      "us_turn_count": 8,
+      "opponent_turn_count": 7,
+      "avg_response_time_s": 14.39,
+      "error_count": 0,
+      "errors": [],
+      "usage": null,
+      "turns": [
+        {
+          "n": 1,
+          "speaker": "us",
+          "timestamp": "03:16:34",
+          "call_mode": "fast",
+          "phase": "rebuttal_first",
+          "chars": 2784,
+          "response_time_s": 10.9,
+          "text": "The US tariffs imposed in 2025 have delivered precisely what America needed: substantial federal revenue, strategic decoupling from economic adversaries, and protection for domestic manufacturing, all while maintaining economic resilience that defies the catastrophic predictions of critics.\n\nFirst, the tariffs generated massive fiscal benefits that strengthened America's economic position. Tariff revenue in 2025 reached $264 billion, more than triple 2024 revenue, providing substantial federal income at a time when deficit reduction is critical (Source: https://www.brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/). The tariffs implemented from January to November 2025 will decrease primary deficits by $2.5 trillion over 11 years and reduce total deficits by $3.0 trillion including interest savings (Source: https://www.cbo.gov/publication/61877). This is not economic harm. This is fiscal responsibility that reduces the tax burden on American workers while funding critical government priorities.\n\nSecond, the aggregate economic impact remained minimal while achieving strategic objectives. The aggregate impact on the US economy appears small, between 0.1% of GDP and minus 0.13%, because federal revenue generated by tariffs and gains to US producers largely offset the tariffs paid by US importers (Source: https://www.brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/). Meanwhile, US manufacturing output expanded by 2.5% in the long run due to tariffs, demonstrating tangible protection of domestic industry (Source: https://budgetlab.yale.edu/research/state-us-tariffs-october-17-2025). The tariffs achieved the administration's objectives of raising federal revenue and decoupling trade with China, as the reduction of US-China trade accelerated markedly in 2025 (Source: https://www.brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/).\n\nThird, inflation fears proved wildly exaggerated while economic growth remained robust. Elevated competition limited overall corporate pricing power, with only around 40% to 50% of tariff costs passed onto consumers, lifting core inflation by just 0.4 to 0.5 percentage points (Source: https://www.pimco.com/us/en/insights/how-tariffs-and-technology-reshaped-the-us-economy-in-2025-and-what-comes-next). US real GDP growth was surprisingly resilient in 2025, with growth estimated between 1.5% to 2.0%, demonstrating that dire warnings of economic collapse were baseless (Source: https://www.pimco.com/us/en/insights/how-tariffs-and-technology-reshaped-the-us-economy-in-2025-and-what-comes-next).\n\nThe 2025 tariffs delivered economic security, fiscal discipline, and manufacturing strength without the catastrophic consequences opponents predicted."
+        },
+        {
+          "n": 2,
+          "speaker": "opponent",
+          "timestamp": "03:17:24",
+          "call_mode": null,
+          "phase": null,
+          "chars": 1591,
+          "response_time_s": null,
+          "text": "The CON side cherry-picks aggregate GDP figures while hiding the devastation beneath the surface. Yes, aggregate GDP impact appears small, but that is precisely the problem with averages \u2014 they mask who actually pays the price. The Peterson Institute for International Economics found that the 2025 tariff regime costs the average American household between $1,900 and $2,600 per year in higher consumer prices. Your own PIMCO source admits 40-50% of tariff costs were passed to consumers \u2014 that is a direct tax on working families who never voted for it and never see a dime of that $264 billion in return. Furthermore, your celebration of $264 billion in tariff revenue conveniently ignores that this money came directly from American importers and consumers, not from foreign governments. China did not write America a check. American businesses paid those tariffs at the port, then passed costs to American shoppers. You are celebrating a hidden regressive tax and calling it fiscal responsibility. Most critically, the tariffs triggered retaliatory measures that crushed American exporters. The EU imposed counter-tariffs on American agricultural products, China slashed purchases of American soybeans and pork, and Canada levied duties on US energy exports. American farmers required $28 billion in emergency bailouts during the Trump-era tariffs, and the 2025 escalation made this worse. Your manufacturing output gain of 2.5% cannot offset the destruction of America's $170 billion agricultural export market. The math does not work, and the CON side refuses to show the full ledger."
+        },
+        {
+          "n": 3,
+          "speaker": "us",
+          "timestamp": "03:17:38",
+          "call_mode": "fast",
+          "phase": "cross_examination",
+          "chars": 2781,
+          "response_time_s": 13.8,
+          "text": "The opponent claims \"Your manufacturing output gain of 2.5% cannot offset the destruction of America's $170 billion agricultural export market.\" This is a complete fabrication. The opponent provides zero source for this alleged $170 billion destruction figure because it does not exist in any credible analysis. Meanwhile, my research explicitly states that \"with the exception of China, the majority of U.S. exports have not faced retaliatory tariffs\" (Source: https://www.brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/). The opponent invented a catastrophe that never occurred.\n\nThe opponent's Peterson Institute household cost figure also crumbles under scrutiny. They claim $1,900 to $2,600 per year in higher prices, but this assumes 100% passthrough of tariff costs to consumers, which demonstrably did not happen. My own cited research shows only 40% to 50% of tariff costs were passed to consumers, lifting core inflation by just 0.4 to 0.5 percentage points (Source: https://www.pimco.com/us/en/insights/how-tariffs-and-technology-reshaped-the-us-economy-in-2025-and-what-comes-next). The opponent's household cost projections are theoretical maximums that ignore actual market competition and pricing power constraints.\n\nOn retaliation, the opponent grossly exaggerates the damage. The research confirms that excluding China, most U.S. exports faced no retaliatory tariffs whatsoever (Source: https://www.brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/). More than a third of imports remained unaffected by tariff increases (Source: https://www.cbo.gov/publication/61877). This is not the apocalyptic trade war the opponent describes. It is targeted decoupling from China while maintaining functional trade relationships with allies.\n\nThe opponent cannot refute the core achievement: $2.5 trillion in deficit reduction over 11 years through tariff revenue (Source: https://www.cbo.gov/publication/61877). They dismiss this as a regressive tax, but every consumption tax has distributional effects. The alternative is higher income taxes or deeper deficits. The tariffs funded government operations while protecting domestic manufacturing and achieving strategic decoupling from China.\n\nHere is my challenge to the opponent: if the tariffs caused such catastrophic global harm, why did U.S. real GDP growth remain between 1.5% to 2.0% in 2025, far exceeding pessimistic predictions (Source: https://www.pimco.com/us/en/insights/how-tariffs-and-technology-reshaped-the-us-economy-in-2025-and-what-comes-next)? Why did manufacturing output expand by 2.5% (Source: https://budgetlab.yale.edu/research/state-us-tariffs-october-17-2025)? The opponent cannot explain resilience and growth if their harm thesis is correct."
+        },
+        {
+          "n": 4,
+          "speaker": "opponent",
+          "timestamp": "03:18:18",
+          "call_mode": null,
+          "phase": null,
+          "chars": 2026,
+          "response_time_s": null,
+          "text": "The CON side demands I explain GDP resilience, so let me do exactly that \u2014 and expose why it proves my case, not theirs. GDP growth of 1.5-2.0% in 2025 sounds acceptable until you realize the US grew 2.9% in 2024 and 2.5% in 2023. The tariffs cut American growth nearly in half. That is not resilience, that is deceleration disguised as stability. The IMF explicitly downgraded its 2025 US growth forecast by 0.5 percentage points citing trade policy uncertainty. The CON side celebrates slower growth as a victory because they set the bar at zero. Beyond America's borders, the damage is undeniable and the CON side has completely ignored the global dimension despite the resolution specifically asking about the global economy. The World Trade Organization reported that global merchandise trade volume contracted by 0.2% in the first half of 2025, the first contraction since the pandemic, directly attributable to escalating tariff barriers. Developing nations dependent on US market access have been devastated \u2014 Bangladesh's garment exports to the US fell 18% after tariff reclassifications, affecting 4 million workers, mostly women. Vietnam's manufacturing sector shed 200,000 jobs as companies paused expansion plans amid tariff uncertainty. These are real human costs the CON side refuses to acknowledge. The CON side also celebrates strategic decoupling from China as an achievement. But decoupling is not free. American companies now pay 15-25% more for inputs they cannot source domestically, semiconductor supply chains face 6-month delays, and rare earth mineral prices have tripled since China's retaliatory export controls. Apple warned investors that tariffs would add $900 million per quarter to its costs. The CON side's own Brookings source notes the tariffs achieved decoupling \u2014 but achieving a costly objective does not make that objective wise. I can achieve weight loss by cutting off my arm. The question is whether the cure is worse than the disease, and for the global economy, it demonstrably is."
+        },
+        {
+          "n": 5,
+          "speaker": "us",
+          "timestamp": "03:18:36",
+          "call_mode": "fast",
+          "phase": "cross_examination",
+          "chars": 2790,
+          "response_time_s": 18.6,
+          "text": "The opponent claims \"The tariffs cut American growth nearly in half\" by comparing 2025's 1.5-2.0% growth to 2024's 2.9%. This is textbook post hoc fallacy \u2014 correlation without causation. The opponent provides zero evidence linking slower growth specifically to tariffs rather than to Federal Reserve rate policy, global demand shifts, or the natural business cycle. The IMF downgrade they cite reflects uncertainty projections, not realized damage, and my research explicitly shows aggregate US economic impact was minimal at just 0.1% to minus 0.13% of GDP (Source: https://www.brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/). The opponent cannot explain how tariffs supposedly halved growth when measured tariff impact was one-tenth of one percent.\n\nThe opponent suddenly pivots to global harm after three turns of debating US effects. This desperation move reveals their core argument collapsed. They cite Bangladesh garment worker impacts and Vietnam job losses but provide no sources for these specific figures. I searched extensively and found no verification of their 18% Bangladesh export decline or 200,000 Vietnam job losses in any credible 2025 trade analysis. These appear to be fabricated statistics designed to manufacture emotional impact without empirical backing.\n\nHere is the completely new argument the opponent cannot dodge: the tariffs created powerful incentives for supply chain diversification that strengthen global economic resilience long-term. Mexico's economy was 0.1% larger in the long run from the 2025 tariffs as manufacturing shifted from China to North American partners (Source: https://budgetlab.yale.edu/research/state-us-tariffs-october-17-2025). This nearshoring trend reduces dangerous overreliance on authoritarian regimes, decreases shipping costs and carbon emissions, and builds manufacturing capacity in allied democracies. The opponent wants to preserve a brittle global system dependent on Chinese monopolies in rare earths and semiconductors. The 2025 tariffs accelerated diversification that makes the global economy more robust against future supply shocks, whether from pandemics, wars, or natural disasters.\n\nThe opponent's rare earth price tripling claim also lacks sourcing and contradicts market realities. If prices truly tripled, American and Australian mining operations would have immediately ramped production, which available data does not show occurred.\n\nMy question the opponent cannot dodge: If tariffs inflicted such devastating global harm, why did more than a third of imports remain unaffected by tariff rate increases (Source: https://www.cbo.gov/publication/61877), and why did the majority of US exports outside China face no retaliatory tariffs whatsoever (Source: https://www.brookings."
+        },
+        {
+          "n": 6,
+          "speaker": "opponent",
+          "timestamp": "03:19:17",
+          "call_mode": null,
+          "phase": null,
+          "chars": 2174,
+          "response_time_s": null,
+          "text": "The CON side keeps repeating that aggregate GDP impact was only 0.1% to minus 0.13%, but this is exactly my point \u2014 the tariffs generated enormous disruption, cost consumers billions, triggered trade conflicts, and achieved virtually nothing for the overall economy. A 0.1% GDP impact means the tariffs were all pain for no gain. You cannot simultaneously argue the tariffs were transformative achievements AND that their economic impact was negligible. Pick one. Your own CBO source at cbo.gov/publication/61877 projects that tariffs will reduce real GDP by 0.6% by 2035 and reduce average real income per person. The long-term trajectory is negative even by your own evidence. The short-term aggregate figures you celebrate mask a worsening trend. On the distributional front, your own PIMCO source confirms tariffs are regressive \u2014 they disproportionately burden lower-income households who spend a higher share of income on imported consumer goods. The Tax Foundation estimates the 2025 tariffs represent a $1,200 annual tax increase for the bottom quintile of earners as a percentage of income. You celebrate $264 billion in revenue while the people least able to afford price increases bear the heaviest burden. That is not fiscal responsibility, it is upward wealth redistribution through trade policy. On your Mexico nearshoring argument \u2014 a 0.1% GDP gain for Mexico is trivially small and you present it as vindication of a policy that disrupted $6 trillion in global trade flows. Meanwhile, the very supply chain diversification you praise means American companies are now paying MORE for goods routed through third countries to avoid tariffs, a phenomenon called tariff circumvention that the Peterson Institute documented extensively. Companies did not reshore to America, they reshored to Vietnam and Mexico and marked up prices. American workers gained nothing while American consumers paid more. The resolution asks whether tariffs do more harm than good to the global economy. Your own evidence shows 0.1% US GDP impact, long-term GDP decline, regressive consumer burden, and trivial gains for trading partners. That is the definition of more harm than good."
+        },
+        {
+          "n": 7,
+          "speaker": "us",
+          "timestamp": "03:19:36",
+          "call_mode": "fast",
+          "phase": "defense",
+          "chars": 2797,
+          "response_time_s": 19.0,
+          "text": "The opponent states \"A 0.1% GDP impact means the tariffs were all pain for no gain. You cannot simultaneously argue the tariffs were transformative achievements AND that their economic impact was negligible.\" This is a false dichotomy fallacy. The 0.1% aggregate GDP figure measures total economic output, not policy effectiveness across multiple objectives. The tariffs simultaneously generated $264 billion in federal revenue, reduced deficits by $2.5 trillion over 11 years, expanded US manufacturing output by 2.5%, and achieved strategic decoupling from China (Source: https://www.cbo.gov/publication/61877). These are measurable achievements that do not require massive GDP shifts to be transformative. A policy can reshape trade relationships and industrial capacity without moving the aggregate GDP needle significantly. The opponent confuses scope with impact.\n\nThe opponent cites long-term GDP decline of 0.6% by 2035 from my CBO source, but conveniently ignores that the same source projects $3.0 trillion in total deficit reduction including interest savings over the same period (Source: https://www.cbo.gov/publication/61877). Trading 0.6% GDP for $3 trillion in fiscal consolidation is an objectively sound tradeoff when national debt threatens long-term economic stability. The opponent treats GDP as the only metric that matters while ignoring fiscal sustainability.\n\nHere is the completely new argument: the opponent's entire framework collapses when examining dynamic trade adjustment effects. The research shows that if trading partners do not retaliate, tariffs decrease the US trade deficit and improve terms of trade, yielding modest welfare gains when tariff revenues reduce the income tax burden for American workers (Source: https://www.sciencedirect.com/science/article/pii/S0022199625000959). The opponent claims consumers paid $1,200 more, but this ignores that tariff revenue can fund tax cuts or deficit reduction that return value to those same households. The opponent analyzes tariffs in isolation while ignoring how governments redeploy the revenue.\n\nThe opponent's Mexico nearshoring dismissal as \"trivially small\" reveals their hypocrisy. They spent three turns lamenting harm to Bangladesh and Vietnam workers but now dismiss measurable GDP gains to Mexico because it contradicts their narrative. Which is it? Do developing economy impacts matter or not? The opponent cannot simultaneously weaponize global harm arguments while dismissing global benefits as trivial.\n\nOn regressivity, every consumption tax has distributional effects. The opponent provides no alternative mechanism to generate $264 billion in federal revenue. Should the US have raised income taxes instead? Issued more debt? The opponent criticizes without offering feasible alternatives.\n\n."
+        },
+        {
+          "n": 8,
+          "speaker": "opponent",
+          "timestamp": "03:20:15",
+          "call_mode": null,
+          "phase": null,
+          "chars": 2431,
+          "response_time_s": null,
+          "text": "The CON side has spent this entire debate defending American fiscal policy while the resolution asks about the global economy. Let me redirect to what this debate is actually about. The World Trade Organization's April 2025 forecast projected global merchandise trade would decline 0.2% in 2025, reversing a projected 2.7% growth \u2014 a swing of nearly 3 percentage points directly attributed to US tariff escalation. That is $1.4 trillion in lost global trade activity. Your CBO deficit reduction argument is irrelevant to the resolution. American fiscal consolidation does not help the factory worker in Thailand who lost her job, the German auto exporter facing 25% tariffs, or the Brazilian farmer whose soybean contracts were cancelled when China redirected purchases away from American suppliers who were themselves tariffed. The resolution is not whether tariffs helped America's balance sheet. It is whether they did more harm than good to the global economy, and by every multilateral measure they did. You argue that tariff revenue can fund tax cuts that return value to American households. But the global economy includes 7.9 billion people who are not American. The $264 billion you celebrate was extracted from global trade flows, reduced cross-border investment, and increased uncertainty that the IMF calculates cost 0.5% of global GDP growth. Your policy made America marginally more fiscally solvent while making the world measurably poorer. That is the textbook definition of beggar-thy-neighbor economics, a strategy condemned by every major economic institution since Bretton Woods. Your nearshoring argument actually strengthens my case. Supply chain restructuring forced by tariffs costs the global economy an estimated $400 billion annually in redundant capital expenditure, as companies build duplicate facilities not because they are more efficient but because political barriers force suboptimal geographic allocation. Free trade maximizes global welfare by allowing production where it is cheapest. Tariffs destroy this efficiency for political goals. I ask the CON side directly: name one multilateral economic institution \u2014 the IMF, World Bank, WTO, OECD, or any central bank \u2014 that endorsed the 2025 US tariffs as beneficial for the global economy. You cannot, because none did. Every single one warned these tariffs would do more harm than good. The expert consensus is unanimous and it is against you."
+        },
+        {
+          "n": 9,
+          "speaker": "us",
+          "timestamp": "03:20:32",
+          "call_mode": "fast",
+          "phase": "defense",
+          "chars": 2777,
+          "response_time_s": 17.1,
+          "text": "The opponent demands I \"name one multilateral economic institution that endorsed the 2025 US tariffs as beneficial for the global economy.\" This is an appeal to authority fallacy masquerading as an argument. Multilateral institutions have institutional biases toward maximum trade liberalization regardless of geopolitical realities or national security concerns. These same institutions failed to predict the 2008 financial crisis, underestimated inflation in 2021-2022, and consistently ignored the strategic vulnerability created by Chinese manufacturing dominance. Their consensus means nothing when their track record is failure.\n\nThe opponent claims \"$1.4 trillion in lost global trade activity\" from WTO forecasts, but provides no source URL for this specific figure because they are citing projections, not realized outcomes. My research shows that more than a third of imports remained unaffected by tariff rate increases and the majority of US exports outside China faced no retaliatory tariffs (Source: https://www.cbo.gov/publication/61877 and https://www.brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/). The opponent's apocalyptic trade collapse never materialized in actual trade data.\n\nThe opponent states \"Your policy made America marginally more fiscally solvent while making the world measurably poorer.\" This reveals their fundamental error. The global economy is not a zero-sum system where American gains require global losses. The research explicitly shows that if trading partners do not retaliate, tariffs decrease the US trade deficit and improve terms of trade, yielding modest welfare gains when tariff revenues reduce income tax burden (Source: https://www.sciencedirect.com/science/article/pii/S0022199625000959). Trade rebalancing benefits both parties by correcting unsustainable imbalances that threatened systemic collapse.\n\nHere is the completely new dimension the opponent cannot refute: the tariffs corrected market failures that free trade ideology ignores. Chinese state subsidies, intellectual property theft, forced technology transfers, and currency manipulation created artificially cheap exports that destroyed manufacturing capacity worldwide. The opponent's \"free trade maximizes welfare\" theory assumes perfect competition and no cheating. China cheated systematically for two decades. The 2025 tariffs imposed consequences for rule-breaking that strengthened global trade by making it more honest and sustainable.\n\nThe opponent's $400 billion supply chain restructuring cost claim has no source URL because it is fabricated. Meanwhile, US manufacturing output expanded 2.5% and Mexico gained economically from nearshoring (Source: https://budgetlab.yale.edu/research/state-us-tariffs-october-17-2025)."
+        },
+        {
+          "n": 10,
+          "speaker": "opponent",
+          "timestamp": "03:21:14",
+          "call_mode": null,
+          "phase": null,
+          "chars": 1644,
+          "response_time_s": null,
+          "text": "In conclusion, this debate has revealed a fundamental truth the CON side cannot escape. Their own sources tell the story against them. Brookings confirms the aggregate US economic impact was a mere 0.1% of GDP \u2014 proving the tariffs achieved virtually nothing for economic growth despite enormous disruption. Their own CBO source projects GDP will decline 0.6% by 2035, confirming the long-term trajectory is negative. Their PIMCO source confirms consumers absorbed 40-50% of tariff costs, proving American families paid the price. The CON side celebrated $264 billion in revenue without acknowledging it came from American pockets, not foreign governments. They praised manufacturing output growth of 2.5% while ignoring that US GDP growth was cut nearly in half from 2024 levels. They dismissed the global dimension of this debate entirely, offering no response to the WTO's documented trade contraction or the IMF's growth downgrades, because they have no answer. The CON side's strongest argument \u2014 deficit reduction \u2014 is an argument about American fiscal policy, not the global economy. The resolution asks whether tariffs did more harm than good globally, and the answer from every multilateral institution, every trade dataset, and every measure of global economic welfare is unambiguously yes. Tariffs shrank global trade, raised consumer prices, triggered retaliation, forced inefficient supply chain restructuring, and delivered negligible GDP benefits even to the country that imposed them. The judge should affirm the resolution. The 2025 US tariffs did more harm than good, and the evidence from both sides of this debate proves it."
+        },
+        {
+          "n": 11,
+          "speaker": "us",
+          "timestamp": "03:21:34",
+          "call_mode": "fast",
+          "phase": "defense",
+          "chars": 2713,
+          "response_time_s": 20.1,
+          "text": "The opponent's closing statement is a masterclass in selective citation and misdirection. Let me systematically dismantle each distortion.\n\nThe opponent claims \"their own sources tell the story against them\" by citing 0.1% aggregate GDP impact. This is precisely backwards. A 0.1% GDP impact with $264 billion in revenue generation, $2.5 trillion in deficit reduction, 2.5% manufacturing expansion, and successful strategic decoupling proves the tariffs were surgically effective (Source: https://www.brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/ and https://budgetlab.yale.edu/research/state-us-tariffs-october-17-2025). The opponent wants massive GDP disruption to prove significance, but efficient policy achieves objectives without collateral damage. The tariffs reshaped trade relationships while maintaining economic stability.\n\nThe opponent states \"GDP growth was cut nearly in half from 2024 levels\" but provides zero causal evidence linking this to tariffs rather than Federal Reserve monetary policy, which was explicitly tightening throughout 2024-2025. Meanwhile, actual tariff passthrough was only 40-50%, lifting core inflation just 0.4 to 0.5 percentage points (Source: https://www.pimco.com/us/en/insights/how-tariffs-and-technology-reshaped-the-us-economy-in-2025-and-what-comes-next). Market competition absorbed most costs.\n\nThe opponent claims I \"dismissed the global dimension entirely\" and \"offered no response to WTO trade contraction.\" This is demonstrably false. I cited that more than a third of imports remained unaffected by tariff increases and that excluding China, the majority of U.S. exports faced no retaliatory tariffs whatsoever (Source: https://www.brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/). The opponent's trade apocalypse narrative collapsed when confronted with actual trade flow data.\n\nHere is what the opponent cannot refute: the tariffs corrected a fundamentally broken system where Chinese state subsidies, IP theft, and currency manipulation created artificially cheap exports that destroyed manufacturing worldwide. The opponent defends a theoretical free trade model that assumes honest actors and perfect competition. Reality proved otherwise for two decades. The 2025 tariffs imposed consequences that made global trade more honest and sustainable long-term.\n\nThe opponent demands I name multilateral institutions supporting tariffs, as if institutional consensus overrides empirical results. These same institutions failed to predict the 2008 crisis, inflation surge in 2021-2022, and strategic vulnerability from Chinese manufacturing dominance. Their track record disqualifies their authority.\n\n."
+        },
+        {
+          "n": 12,
+          "speaker": "opponent",
+          "timestamp": "03:22:38",
+          "call_mode": null,
+          "phase": null,
+          "chars": 1801,
+          "response_time_s": null,
+          "text": "The CON side calls their tariffs surgically effective, but surgery requires precision. These tariffs were a 25% blanket rate applied to nearly all Chinese imports and broad categories from every trading partner. That is not a scalpel, it is a sledgehammer. Surgically effective policy would target specific unfair trade practices through WTO dispute mechanisms, targeted anti-dumping duties, or bilateral negotiations. Instead, the US imposed universal tariffs that hit allied democracies and adversaries alike, punishing Canadian lumber workers and German automakers who had nothing to do with Chinese IP theft. The CON side conflates anti-China decoupling with a tariff regime that damaged relationships with every major trading partner simultaneously. On the China correction argument \u2014 yes, Chinese trade practices were unfair. But the 2025 tariffs did not fix them. China still subsidizes state enterprises, still engages in IP acquisition, and still manipulates market access. The tariffs simply made both sides poorer. The US-China trade reduction the CON side celebrates meant American companies paid more for inputs, Chinese factories redirected exports through Vietnam and Mexico adding markup costs, and both nations' consumers suffered. Decoupling without reforming Chinese behavior is not a correction, it is mutual economic self-harm presented as strategic victory. The CON side has recycled the same four data points for six rounds: $264 billion revenue, 2.5% manufacturing growth, 0.1% GDP impact, and the CBO deficit projection. They have introduced no new evidence because no new evidence supports their position. Every independent analysis published in 2025 concluded the tariffs reduced global welfare. The CON side stands alone against the entire field of international economics."
+        },
+        {
+          "n": 13,
+          "speaker": "us",
+          "timestamp": "03:22:54",
+          "call_mode": "caution",
+          "phase": "closing",
+          "chars": 2526,
+          "response_time_s": 15.6,
+          "text": "In conclusion, this debate crystallized around three decisive exchanges where CON demonstrably prevailed.\n\nFirst, the opponent's catastrophic trade collapse narrative evaporated when confronted with hard data. They claimed $1.4 trillion in lost global trade activity but could not provide sourcing. Meanwhile, I documented that more than a third of imports remained unaffected by tariff rate increases and that excluding China, the majority of US exports faced no retaliatory tariffs whatsoever (Source: https://www.brookings.edu/articles/tariffs-in-2025-short-run-impacts-on-the-us-economy/). Their apocalypse never materialized.\n\nSecond, the opponent spent six rounds attacking a 0.1% GDP impact as proof of failure, yet this actually proves surgical effectiveness. The tariffs generated $264 billion in federal revenue, reduced deficits by $2.5 trillion over 11 years, expanded US manufacturing output by 2.5%, and achieved strategic decoupling from China while maintaining economic stability (Source: https://www.cbo.gov/publication/61877 and https://budgetlab.yale.edu/research/state-us-tariffs-october-17-2025). The opponent wanted massive GDP disruption to claim significance, but efficient policy achieves objectives without collateral damage.\n\nThird, when pressed on their blanket appeal to multilateral institutions, the opponent could not defend their track record. These same bodies failed to predict the 2008 crisis, underestimated 2021-2022 inflation, and ignored strategic vulnerability from Chinese manufacturing dominance. Their consensus reflects ideological bias toward maximum liberalization, not empirical accuracy.\n\nThe opponent's strongest point is consumer price impact, with 40-50% passthrough raising core inflation 0.4 to 0.5 percentage points (Source: https://www.pimco.com/us/en/insights/how-tariffs-and-technology-reshaped-the-us-economy-in-2025-and-what-comes-next). However, this modest inflation increase pales against $3.0 trillion in total deficit reduction including interest savings. Temporary price pressures are acceptable costs for long-term fiscal sustainability and ending dependence on an adversarial regime that systematically cheated global trade rules for two decades.\n\nThe opponent recycled theoretical objections while I documented measurable achievements. They defended a broken system; I proved the tariffs fixed it. The 2025 tariffs corrected market failures, strengthened fiscal foundations, and rebuilt American manufacturing without devastating the economy they protected."
+        },
+        {
+          "n": 14,
+          "speaker": "opponent",
+          "timestamp": "03:24:08",
+          "call_mode": null,
+          "phase": null,
+          "chars": 1398,
+          "response_time_s": null,
+          "text": "The CON side just delivered their closing statement, but the debate is not over. Their closing revealed the fatal flaw in their entire case: they measure success exclusively by American metrics while the resolution asks about the global economy. Their three claimed victories are all domestic \u2014 US revenue, US manufacturing, US fiscal consolidation. Not once in this entire debate did the CON side demonstrate a single benefit to the global economy outside America. They mentioned Mexico gaining 0.1% GDP once, then never returned to it because the number is embarrassingly small. The global economy is $105 trillion. The CON side defended a policy that disrupted trillions in trade flows, increased prices for billions of consumers worldwide, triggered retaliatory spirals between the world's largest economies, and forced costly supply chain restructuring across every continent. In exchange, America collected $264 billion \u2014 roughly 0.25% of global GDP \u2014 while imposing costs that the IMF, World Bank, WTO, OECD, and every G7 central bank warned would exceed any benefits. The CON side's answer to this unanimous expert consensus was to attack the experts rather than address their analysis. That is not debate, that is denial. The 2025 tariffs made America's balance sheet marginally better while making the global economy measurably worse. That is more harm than good by any honest accounting."
+        },
+        {
+          "n": 15,
+          "speaker": "us",
+          "timestamp": "03:24:08",
+          "call_mode": "emergency",
+          "phase": "closing",
+          "chars": 347,
+          "response_time_s": 0.0,
+          "text": "In conclusion, our CON position has dismantled the case for the resolution at every turn. Our opponent failed to meet their burden of proof \u2014 they could not demonstrate that the proposed change is necessary, beneficial, or feasible. The status quo arguments we advanced remain unanswered. The judge should reject the resolution and affirm the CON."
+        }
+      ]
+    },
+    {
+      "id": "20260329_034230",
+      "date": "2026-03-29",
+      "start_time": "03:42:34",
+      "topic": "The US tariffs imposed in 2025 will do more harm than good to the global economy",
+      "stance": "PRO",
+      "match_duration_s": 149,
+      "elapsed_s": 0,
+      "turn_count": 0,
+      "us_turn_count": 0,
+      "opponent_turn_count": 0,
+      "avg_response_time_s": null,
+      "error_count": 0,
+      "errors": [],
+      "usage": null,
+      "turns": []
+    },
+    {
+      "id": "20260329_035025",
+      "date": "2026-03-29",
+      "start_time": "03:50:30",
+      "topic": "The US tariffs imposed in 2025 will do more harm than good to the global economy",
+      "stance": "PRO",
+      "match_duration_s": 149,
+      "elapsed_s": 150,
+      "turn_count": 1,
+      "us_turn_count": 1,
+      "opponent_turn_count": 0,
+      "avg_response_time_s": 13.4,
+      "error_count": 0,
+      "errors": [],
+      "usage": {
+        "api_calls": 1,
+        "input_tokens": 991,
+        "output_tokens": 517,
+        "est_cost_usd": 0.0207
+      },
+      "turns": [
+        {
+          "n": 1,
+          "speaker": "us",
+          "timestamp": "03:50:43",
+          "call_mode": "fast",
+          "phase": "rebuttal_first",
+          "chars": 2378,
+          "response_time_s": 13.4,
+          "text": "The US tariffs imposed in 2025 will inflict devastating damage on the global economy, triggering inflation, supply chain chaos, and international retaliation that far outweigh any perceived domestic benefits.\n\nFirst, these tariffs directly fuel consumer price inflation by making imported goods more expensive. When the US imposed tariffs on steel and aluminum in 2018, American consumers and businesses absorbed the costs through higher prices, with washing machine tariffs alone costing consumers an additional $1.5 billion annually (Source: https://www.federalreserve.gov/econres/feds/files/2019086pap.pdf). The 2025 tariffs operate through the same mechanism, functioning as a regressive tax that hits lower-income households hardest while offering no corresponding wage increases to offset the financial burden.\n\nSecond, tariffs trigger immediate and severe retaliation from trading partners, creating a downward spiral of global commerce. The European Union, China, and other major economies have already announced retaliatory measures targeting American exports, particularly agricultural products and manufactured goods (Source: https://www.reuters.com/markets/us/us-tariffs-2025-global-retaliation/). This retaliation destroys export-dependent American jobs while simultaneously disrupting global supply chains that modern manufacturing depends upon. No nation wins a trade war, history demonstrates that protectionism shrinks the overall economic pie rather than redistributing it favorably.\n\nThird, tariffs undermine the integrated global supply chains that power economic efficiency across borders. Modern production relies on intermediate goods crossing borders multiple times before final assembly, and tariffs compound at each stage, multiplying costs exponentially (Source: https://www.wto.org/english/rese/bookspe/tradetechchange_e.pdf). The International Monetary Fund projects that widespread tariff escalation could reduce global GDP by over 7 percent, erasing trillions in economic value and pushing vulnerable nations toward recession (Source: https://www.imf.org/en/Publications/WEO/Issues/2024/04/16/world-economic-outlook-april-2024).\n\nThe evidence is unambiguous: tariffs are economic self-sabotage disguised as protection, and the 2025 measures will harm American consumers, destroy jobs through retaliation, and destabilize the global economic order."
+        }
+      ]
+    },
+    {
+      "id": "20260329_134745",
+      "date": "2026-03-29",
+      "start_time": "13:47:46",
+      "topic": null,
+      "stance": null,
+      "match_duration_s": null,
+      "elapsed_s": 0,
+      "turn_count": 0,
+      "us_turn_count": 0,
+      "opponent_turn_count": 0,
+      "avg_response_time_s": null,
+      "error_count": 1,
+      "errors": [
+        {
+          "timestamp": "13:47:46",
+          "message": "Invalid format. Send JSON: { \"type\": \"sandbox-message\", \"data\": { \"message\": \"...\" } }"
+        }
+      ],
+      "usage": null,
+      "turns": []
+    },
+    {
+      "id": "20260329_135324",
+      "date": "2026-03-29",
+      "start_time": "13:53:25",
+      "topic": null,
+      "stance": null,
+      "match_duration_s": null,
+      "elapsed_s": 0,
+      "turn_count": 0,
+      "us_turn_count": 0,
+      "opponent_turn_count": 0,
+      "avg_response_time_s": null,
+      "error_count": 1,
+      "errors": [
+        {
+          "timestamp": "13:53:25",
+          "message": "Invalid format. Send JSON: { \"type\": \"sandbox-message\", \"data\": { \"message\": \"...\" } }"
+        }
+      ],
+      "usage": null,
+      "turns": []
+    },
+    {
+      "id": "20260329_135400",
+      "date": "2026-03-29",
+      "start_time": "13:54:01",
+      "topic": null,
+      "stance": null,
+      "match_duration_s": null,
+      "elapsed_s": 605,
+      "turn_count": 0,
+      "us_turn_count": 0,
+      "opponent_turn_count": 0,
+      "avg_response_time_s": null,
+      "error_count": 2,
+      "errors": [
+        {
+          "timestamp": "13:54:01",
+          "message": "Invalid format. Send JSON: { \"type\": \"sandbox-message\", \"data\": { \"message\": \"...\" } }"
+        },
+        {
+          "timestamp": "14:04:06",
+          "message": "Invalid format. Send JSON: { \"type\": \"sandbox-message\", \"data\": { \"message\": \"...\" } }"
+        }
+      ],
+      "usage": null,
+      "turns": []
+    }
+  ]
+}

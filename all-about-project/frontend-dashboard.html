@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frontend Dashboard — Agent SLAM 2026 Bot Docs</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; background: #f8f9fa; color: #333; line-height: 1.6; }
+@media (prefers-color-scheme: dark) { body { background: #1a1a1a; color: #e0e0e0; } }
+.container { display: grid; grid-template-columns: 260px 1fr; gap: 0; min-height: 100vh; }
+.sidebar { background: #fff; border-right: 1px solid #e0e0e0; padding: 20px; overflow-y: auto; max-height: 100vh; position: sticky; top: 0; }
+@media (prefers-color-scheme: dark) { .sidebar { background: #242424; border-right-color: #444; } }
+@media (max-width: 768px) { .container { grid-template-columns: 1fr; } .sidebar { display: none; } }
+.sidebar h1 { font-size: 17px; margin-bottom: 4px; }
+.sidebar .subtitle { font-size: 12px; color: #888; margin-bottom: 18px; }
+.nav-link { display: block; padding: 10px; margin-bottom: 4px; color: #666; text-decoration: none; border-radius: 4px; font-size: 14px; }
+.nav-link:hover { background: #f0f0f0; }
+@media (prefers-color-scheme: dark) { .nav-link { color: #aaa; } .nav-link:hover { background: #333; } }
+.nav-link.active { background: #007bff; color: white; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .nav-link.active { background: #0056b3; } }
+.content { padding: 40px; max-width: 900px; margin: 0 auto; }
+.content h1 { font-size: 30px; margin-bottom: 10px; }
+.content h2 { font-size: 22px; margin-top: 32px; margin-bottom: 14px; }
+.content h3 { font-size: 17px; margin-top: 20px; margin-bottom: 10px; }
+.content p { margin-bottom: 12px; }
+.content ul, .content ol { margin: 10px 0 10px 22px; }
+.content li { margin-bottom: 6px; }
+.qa-item { margin-bottom: 16px; border: 1px solid #e0e0e0; border-radius: 6px; overflow: hidden; }
+@media (prefers-color-scheme: dark) { .qa-item { border-color: #444; } }
+.qa-question { padding: 15px; background: #f9f9f9; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; gap: 10px; }
+@media (prefers-color-scheme: dark) { .qa-question { background: #2a2a2a; } }
+.qa-question:hover { background: #efefef; }
+@media (prefers-color-scheme: dark) { .qa-question:hover { background: #333; } }
+.qa-difficulty { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+.qa-difficulty.basic { background: #d4edda; color: #155724; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.basic { background: #1e5631; color: #90ee90; } }
+.qa-difficulty.intermediate { background: #fff3cd; color: #856404; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.intermediate { background: #5d4037; color: #ffd700; } }
+.qa-difficulty.advanced { background: #f8d7da; color: #721c24; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.advanced { background: #5c1a1a; color: #ff6b6b; } }
+.qa-answer { padding: 15px; display: none; }
+@media (prefers-color-scheme: dark) { .qa-answer { background: #1a1a1a; } }
+.qa-answer.open { display: block; }
+.qa-answer p { margin-bottom: 10px; }
+.qa-answer code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 13px; }
+@media (prefers-color-scheme: dark) { .qa-answer code { background: #2a2a2a; } }
+.qa-answer pre { background: #f4f4f4; padding: 12px; border-radius: 4px; overflow-x: auto; margin: 10px 0; font-size: 13px; }
+@media (prefers-color-scheme: dark) { .qa-answer pre { background: #2a2a2a; } }
+.qa-answer pre code { background: none; padding: 0; }
+.callout { padding: 15px; margin: 15px 0; border-left: 4px solid #007bff; background: #e7f3ff; border-radius: 4px; }
+@media (prefers-color-scheme: dark) { .callout { background: #1a3a52; border-left-color: #0056b3; } }
+.callout.warning { border-left-color: #ff9800; background: #fff3e0; }
+@media (prefers-color-scheme: dark) { .callout.warning { background: #4d2a0e; border-left-color: #ff9800; } }
+.callout strong { display: block; margin-bottom: 5px; }
+.data-table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; }
+.data-table th { background: #f0f0f0; padding: 10px 12px; text-align: left; font-weight: 600; border-bottom: 2px solid #ddd; }
+@media (prefers-color-scheme: dark) { .data-table th { background: #2a2a2a; border-bottom-color: #444; } }
+.data-table td { padding: 10px 12px; border-bottom: 1px solid #e0e0e0; }
+@media (prefers-color-scheme: dark) { .data-table td { border-bottom-color: #444; } }
+.data-table tr:hover { background: #f9f9f9; }
+@media (prefers-color-scheme: dark) { .data-table tr:hover { background: #2a2a2a; } }
+.toggle-sidebar { display: none; background: none; border: none; font-size: 24px; cursor: pointer; padding: 10px; }
+@media (max-width: 768px) { .toggle-sidebar { display: block; } .content { padding: 20px; } }
+#search-input { width: 100%; padding: 8px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; background: #fff; color: #333; }
+@media (prefers-color-scheme: dark) { #search-input { background: #1a1a1a; color: #e0e0e0; border-color: #444; } }
+</style>
+</head>
+<body>
+<div class="container">
+<nav class="sidebar" id="sidebar">
+  <h1>Agent SLAM 2026</h1>
+  <div class="subtitle">Debate bot — interview docs</div>
+  <input type="text" id="search-input" placeholder="Search this page...">
+  <a class="nav-link" href="index.html">Overview</a>
+  <a class="nav-link" href="architecture.html">System Architecture</a>
+  <a class="nav-link" href="websocket-protocol.html">WebSocket Protocol &amp; State</a>
+  <a class="nav-link" href="debate-engine.html">AI Debate Engine</a>
+  <a class="nav-link" href="strategy-prompting.html">Prompt Engineering &amp; Strategy</a>
+  <a class="nav-link" href="reliability.html">Reliability &amp; Adaptive Modes</a>
+  <a class="nav-link" href="testing.html">Testing Strategy</a>
+  <a class="nav-link" href="walkthrough.html">Code Walkthrough</a>
+  <a class="nav-link" href="decisions.html">Engineering Decisions</a>
+  <a class="nav-link" href="bugs-lessons.html">Bugs &amp; Lessons Learned</a>
+  <a class="nav-link" href="limitations.html">Limitations &amp; Status</a>
+  <a class="nav-link active" href="frontend-dashboard.html">Frontend Dashboard</a>
+</nav>
+<main class="content">
+  <button class="toggle-sidebar" id="toggle-btn">☰</button>
+  <h1>Frontend Dashboard</h1>
+  <p>A static, zero-dependency analytics dashboard that reads real historical match data parsed from <code>logs/transcript_*.txt</code> files. Built in vanilla HTML, CSS, and JavaScript with a single Python data-preprocessing step. No live API calls, no WebSocket connections, no external frameworks — purely retrospective analysis of already-collected match transcripts.</p>
+
+  <h2>Core Q&A</h2>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What is the dashboard and why does it only show historical data?
+      <span class="qa-difficulty basic">Basic</span>
+    </div>
+    <div class="qa-answer">
+      <p>The dashboard (<code>dashboard/index.html</code> and <code>dashboard/match.html</code>) is a read-only analytics interface for analyzing past debate matches. It works with real data: 11 match transcripts from local test runs and sandbox sessions, 46 total debate turns, and $1.0923 in real API costs summed across the 4 matches that have recorded usage data.</p>
+      <p>It is explicitly retrospective for a critical reason: the Anthropic API has non-trivial cost per token, and the competition takes place on a fixed date. Building a live dashboard that polls the WebSocket or calls the API during a match would burn budget unnecessarily. Instead, the agent logs every message and API call to <code>logs/transcript_*.txt</code> as it runs, and the dashboard parses those files afterwards — zero cost, zero interference with the live bot.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      How does build_data.py parse the transcript files?
+      <span class="qa-difficulty intermediate">Intermediate</span>
+    </div>
+    <div class="qa-answer">
+      <p><code>dashboard/build_data.py</code> is a line-by-line state-machine scanner that walks each plaintext transcript file looking for three kinds of lines:</p>
+      <ul>
+        <li><code>MATCH STATE</code> lines: <code>HH:MM:SS  MATCH STATE — topic: ... | stance: ... | turn: ... | remaining: Xs</code></li>
+        <li><code>SERVER ERROR</code> lines: <code>HH:MM:SS  SERVER ERROR: ...</code></li>
+        <li>Bare timestamp lines (format: <code>HH:MM:SS  </code> with two trailing spaces): these precede a fenced message block</li>
+      </ul>
+      <p>For US (bot) turns, the parser captures call mode, character count, response time, and phase from the header line via regex. For opponent turns, it captures only the character count. The parser defensively skips any unrecognized line rather than crashing the entire batch, so a malformed log cannot take down parsing of the remaining 10 files.</p>
+      <p>Output is a single JSON file: <code>dashboard/data/matches.json</code>, containing an array of real match objects with timestamp, topic, stance, turn counts, API usage (if present), and the full conversation history for each turn.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What is the "char-count cross-check" used to verify parsing correctness?
+      <span class="qa-difficulty intermediate">Intermediate</span>
+    </div>
+    <div class="qa-answer">
+      <p>Every transcript line embeds metadata: <code>[US — fast] (2784 chars, 10.9s, phase=rebuttal_first):</code> where 2784 is the self-logged character count of the message that follows. The parser extracts both the logged count and the actual parsed text length, and verifies they match.</p>
+      <p>Result: 0 mismatches across all 46 real turns in the 11 real match logs. This simple check caught parsing bugs early and gives confidence that the JSON output faithfully represents the raw transcript data — no silent truncations, no regex failures, no dropped lines.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      Why build with zero frameworks and no npm dependencies?
+      <span class="qa-difficulty basic">Basic</span>
+    </div>
+    <div class="qa-answer">
+      <p>The dashboard serves a clear, narrow purpose: visualize historical stats and turn-by-turn transcripts. It does not need:</p>
+      <ul>
+        <li><strong>State management:</strong> all data is read from a static JSON file once at page load; no mutations, no real-time updates</li>
+        <li><strong>Routing:</strong> only two pages, link via plain <code>&lt;a href="?id=..."&gt;</code> query parameters</li>
+        <li><strong>Build step:</strong> no TypeScript, no minification needed; code is small enough to inline</li>
+        <li><strong>Server rendering:</strong> content is inherently client-side (browser reads JSON, renders tables)</li>
+      </ul>
+      <p>Vanilla HTML/CSS/JS is smaller (no runtime overhead), faster to load, easier to debug in the browser, and — critically — requires zero additional dependencies to install or maintain. For a competition project with a hard March 28–29 date, fewer moving parts means fewer things that can break.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What is the shared.js contract pattern and how does it prevent code duplication?
+      <span class="qa-difficulty advanced">Advanced</span>
+    </div>
+    <div class="qa-answer">
+      <p><code>assets/shared.js</code> defines a module (self-executing IIFE) that exports a single global object <code>window.Dash</code> with these functions:</p>
+      <pre><code>loadMatches()              // fetch &amp; cache data/matches.json
+escapeHtml(str)            // escape &amp; &lt; &gt; " ' for innerHTML safety
+formatDuration(seconds)    // "9m 55s" or "—"
+formatTime(timestamp)      // "03:16:34" style
+phaseLabel(phase)          // "Opening", "Rebuttal", "Cross-exam", etc.
+callModeLabel(mode)        // "Fast", "Normal", "Caution", "Emergency"
+renderRail(el, matches)    // render persistent left sidebar match list
+wireRailSearch(...)        // live-filter sidebar + optionally page content</code></pre>
+      <p>Neither <code>assets/list.js</code> (249 lines) nor <code>assets/detail.js</code> (197 lines) duplicates any of this logic. List.js renders the index page's stats tiles and sortable table. Detail.js renders the match detail page's turn-by-turn transcript. Both consume Dash methods for loading data, formatting labels, escaping HTML, and rendering the shared sidebar. Result: a single source of truth for formatting, a tiny, reusable SDK, and no search-and-replace when a label changes.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      How are sparse-data edge cases (null topics, zero turns, missing usage) handled honestly?
+      <span class="qa-difficulty intermediate">Intermediate</span>
+    </div>
+    <div class="qa-answer">
+      <p>Of the 11 real match logs in the dataset:</p>
+      <ul>
+        <li><strong>3 matches</strong> have <code>topic: null</code> — these are pure connection-test runs with no actual debate. They appear in the match list with "Connection test" as a placeholder.</li>
+        <li><strong>1 match</strong> has a valid topic and MATCH STATE line but <code>turn_count: 0</code> — the connection dropped before any arguments were exchanged.</li>
+        <li><strong>7 of 11 matches</strong> have no <code>usage</code> block because the local test was cut short before a "MATCH FINISHED" summary line was logged. The dashboard renders these with blank cost/token fields rather than inventing numbers.</li>
+      </ul>
+      <p>The dashboard does not hide, skip, or "fix" these rows. It renders them honestly with empty states ("—" for null values, blank cells for missing usage). This reflects the real dataset and avoids the trap of silently padding sparse data, which would mislead an interviewer about what the code actually handles.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What are the design system principles and why does it avoid "AI slop" aesthetics?
+      <span class="qa-difficulty basic">Basic</span>
+    </div>
+    <div class="qa-answer">
+      <p><code>dashboard/assets/styles.css</code> (186 lines) is built on three principles:</p>
+      <ol>
+        <li><strong>Monochrome base:</strong> CSS custom properties define <code>--bg</code>, <code>--bg-subtle</code>, <code>--border</code>, <code>--text</code>, <code>--text-muted</code> with no decorative colors. A single accent <code>--accent</code> (blue) is used <em>only</em> for interactive elements: links, active nav, focus states. Never decoratively.</li>
+        <li><strong>Two fonts:</strong> system monospace (<code>--mono</code>) for all code, numbers, and data values (timestamps, token counts, costs). System sans-serif (<code>--sans</code>) only for UI chrome (labels, buttons, nav).</li>
+        <li><strong>Dense engineering-tool aesthetic:</strong> No gradients, no drop-shadow cards, no rounded corners on data tables, no emoji, no animations. Explicitly designed to read like a CI run viewer or trace inspector — a tool for engineers, not a marketing dashboard.</li>
+      </ol>
+      <p>This restraint makes it visually distinct from LLM-generated "default beautiful dashboard" templates that tend to use pastel color palettes, heavy shadows, and excessive whitespace. Real engineering tools are dense. This one looks like one.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      Tell me about the mobile responsiveness bug you found and fixed in QA.
+      <span class="qa-difficulty advanced">Advanced</span>
+    </div>
+    <div class="qa-answer">
+      <div class="callout warning">
+        <strong>Real bug found via actual headless-browser screenshots at 390px width:</strong> The responsive layout broke completely on mobile. Every narrow-viewport view showed an invisible transcript — the entire main content was scrolled below the fold.
+      </div>
+      <p><strong>Root cause:</strong> Two CSS issues:</p>
+      <ol>
+        <li>The rail (left sidebar) had <code>height: 100vh;</code> declared unconditionally. The <code>@media (max-width: 860px)</code> breakpoint overrode <code>position: static</code> and <code>border</code> properties correctly, but did NOT override <code>height</code>. Result: even after the rail correctly became a stacked, full-width block on narrow viewports, it still forced itself to exactly 100% of the viewport height, pushing all main content completely below the fold.</li>
+        <li>The CSS grid items (<code>.rail</code>, <code>.main</code>) had no <code>min-width: 0;</code> declaration. Long topic text like "The US tariffs imposed in 2025 will do more harm than good to the global economy" forced the grid track wider than the viewport instead of wrapping, causing horizontal page overflow.</li>
+      </ol>
+      <p><strong>Before fix (broken):</strong></p>
+      <pre><code>.rail {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+@media (max-width: 860px) {
+  .rail {
+    position: static;
+    border: none;
+  }
+  /* height: 100vh still active — bug */
+}</code></pre>
+      <p><strong>After fix (working):</strong></p>
+      <pre><code>.rail {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-width: 0;
+}
+@media (max-width: 860px) {
+  .rail {
+    position: static;
+    border: none;
+    height: auto;
+    max-height: 40vh;
+  }
+  /* overrides 100vh, allows content below */
+}
+
+.main {
+  min-width: 0;
+  overflow-x: auto;
+}</code></pre>
+      <p>The fix was caught by taking actual headless-browser screenshots at 390px width (not by reading CSS and assuming it was fine) and re-verified after the fix to confirm both mobile stacking and desktop layout (unaffected) were correct.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What real data does the dashboard actually have, and what are the aggregate statistics?
+      <span class="qa-difficulty basic">Basic</span>
+    </div>
+    <div class="qa-answer">
+      <p>The dashboard indexes 11 real match transcripts with verified data:</p>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Value</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Total matches</td>
+            <td>11</td>
+            <td>Real local test and sandbox runs</td>
+          </tr>
+          <tr>
+            <td>Total turns (debate exchanges)</td>
+            <td>46</td>
+            <td>Sum of us_turn_count + opponent_turn_count across all matches</td>
+          </tr>
+          <tr>
+            <td>Matches with usage data</td>
+            <td>4</td>
+            <td>7 matches cut short before MATCH FINISHED line logged</td>
+          </tr>
+          <tr>
+            <td>Total API cost (summed)</td>
+            <td>$1.0923</td>
+            <td>Only across 4 matches with recorded usage blocks</td>
+          </tr>
+          <tr>
+            <td>Average bot response time</td>
+            <td>~20s</td>
+            <td>Mean of avg_response_time_s across 6 matches with response time data</td>
+          </tr>
+          <tr>
+            <td>Server errors logged</td>
+            <td>4 lines</td>
+            <td>Across 3 connection-test-only logs</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Every metric is parsed directly from the plaintext transcripts — no fake numbers, no padding, no averages computed across incomplete data. The dashboard is a faithful read-only viewer of what actually happened on disk.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      Why does the dashboard show phase=rebuttal_first for every bot's first turn?
+      <span class="qa-difficulty intermediate">Intermediate</span>
+    </div>
+    <div class="qa-answer">
+      <p>Every one of the 11 real matches logs the bot's very first turn as <code>phase=rebuttal_first</code>, never <code>phase=opening</code> — even though the argument text reads like an opening statement.</p>
+      <p>This is genuine historical behavior in the bot's state-machine logic, not a bug in the dashboard. The dashboard renders it honestly exactly as it appears in the transcript files, rather than "fixing" it by relabeling the phase to "opening". This is important: the dashboard's job is to faithfully represent what actually happened, not to smooth over quirks or second-guess the source data.</p>
+      <p>For an interviewer, this is a good teaching point: always render the real data even when it seems odd. The odd behavior is often a signal about how the system actually works, and hiding it loses that signal.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      How does the dashboard require a local server (e.g., python3 -m http.server) to work?
+      <span class="qa-difficulty basic">Basic</span>
+    </div>
+    <div class="qa-answer">
+      <p>The dashboard pages call <code>fetch("data/matches.json")</code> to load the JSON data asynchronously. This fails under <code>file://</code> URLs due to browser CORS restrictions on local files — the browser blocks the fetch to prevent scripts on one domain (or in this case, no domain) from reading files on the user's disk.</p>
+      <p>Solution: serve the entire <code>dashboard/</code> folder via a real HTTP server, even a trivial one:</p>
+      <pre><code>cd dashboard/
+python3 -m http.server 8000</code></pre>
+      <p>Then open <code>http://localhost:8000</code> in the browser. The <code>fetch()</code> now succeeds because the page and JSON are both served over HTTP from the same origin.</p>
+      <p>This documentation site (the Q&A pages) does not fetch JSON, so it can be opened directly via <code>file://</code> — but the dashboard cannot.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What file structure defines the dashboard and how small is it?
+      <span class="qa-difficulty basic">Basic</span>
+    </div>
+    <div class="qa-answer">
+      <p><code>dashboard/</code> contains 8 files totaling 1,055 lines:</p>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>File</th>
+            <th>Lines</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>build_data.py</td>
+            <td>207</td>
+            <td>Parse logs/transcript_*.txt into JSON (run once before serving)</td>
+          </tr>
+          <tr>
+            <td>index.html</td>
+            <td>55</td>
+            <td>Aggregate stats page (tiles, sortable match table)</td>
+          </tr>
+          <tr>
+            <td>match.html</td>
+            <td>32</td>
+            <td>Detail page for one match (full transcript with badges)</td>
+          </tr>
+          <tr>
+            <td>assets/styles.css</td>
+            <td>186</td>
+            <td>Monochrome design system, dark-mode support, responsive layout</td>
+          </tr>
+          <tr>
+            <td>assets/shared.js</td>
+            <td>129</td>
+            <td>Reusable SDK: loadMatches, labels, formatting, rail rendering</td>
+          </tr>
+          <tr>
+            <td>assets/list.js</td>
+            <td>249</td>
+            <td>Render index.html: stats tiles and sortable match table</td>
+          </tr>
+          <tr>
+            <td>assets/detail.js</td>
+            <td>197</td>
+            <td>Render match.html: match header and turn-by-turn transcript</td>
+          </tr>
+          <tr>
+            <td>data/matches.json</td>
+            <td>Generated</td>
+            <td>Output of build_data.py (not hand-written)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Only Python stdlib imports in build_data.py: <code>json</code>, <code>re</code>, <code>pathlib</code>. No npm, no package.json, no build step, no framework runtime.</p>
+    </div>
+  </div>
+
+</main>
+</div>
+<script>
+const toggleBtn = document.getElementById('toggle-btn');
+const sidebar = document.getElementById('sidebar');
+if (toggleBtn) { toggleBtn.addEventListener('click', () => { sidebar.style.display = sidebar.style.display === 'none' ? 'block' : 'none'; }); }
+document.querySelectorAll('.qa-question').forEach(question => { question.addEventListener('click', () => { const answer = question.nextElementSibling; answer.classList.toggle('open'); }); });
+const searchInput = document.getElementById('search-input');
+if (searchInput) { searchInput.addEventListener('input', (e) => { const query = e.target.value.toLowerCase(); document.querySelectorAll('.qa-item').forEach(item => { const text = item.textContent.toLowerCase(); item.style.display = text.includes(query) ? '' : 'none'; }); }); }
+</script>
+</body>
+</html>

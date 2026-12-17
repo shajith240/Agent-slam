@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Debate Engine — Agent SLAM 2026 Bot Docs</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; background: #f8f9fa; color: #333; line-height: 1.6; }
+@media (prefers-color-scheme: dark) { body { background: #1a1a1a; color: #e0e0e0; } }
+.container { display: grid; grid-template-columns: 260px 1fr; gap: 0; min-height: 100vh; }
+.sidebar { background: #fff; border-right: 1px solid #e0e0e0; padding: 20px; overflow-y: auto; max-height: 100vh; position: sticky; top: 0; }
+@media (prefers-color-scheme: dark) { .sidebar { background: #242424; border-right-color: #444; } }
+@media (max-width: 768px) { .container { grid-template-columns: 1fr; } .sidebar { display: none; } }
+.sidebar h1 { font-size: 17px; margin-bottom: 4px; }
+.sidebar .subtitle { font-size: 12px; color: #888; margin-bottom: 18px; }
+.nav-link { display: block; padding: 10px; margin-bottom: 4px; color: #666; text-decoration: none; border-radius: 4px; font-size: 14px; }
+.nav-link:hover { background: #f0f0f0; }
+@media (prefers-color-scheme: dark) { .nav-link { color: #aaa; } .nav-link:hover { background: #333; } }
+.nav-link.active { background: #007bff; color: white; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .nav-link.active { background: #0056b3; } }
+.content { padding: 40px; max-width: 900px; margin: 0 auto; }
+.content h1 { font-size: 30px; margin-bottom: 10px; }
+.content h2 { font-size: 22px; margin-top: 32px; margin-bottom: 14px; }
+.content h3 { font-size: 17px; margin-top: 20px; margin-bottom: 10px; }
+.content p { margin-bottom: 12px; }
+.content ul, .content ol { margin: 10px 0 10px 22px; }
+.content li { margin-bottom: 6px; }
+.qa-item { margin-bottom: 16px; border: 1px solid #e0e0e0; border-radius: 6px; overflow: hidden; }
+@media (prefers-color-scheme: dark) { .qa-item { border-color: #444; } }
+.qa-question { padding: 15px; background: #f9f9f9; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; gap: 10px; }
+@media (prefers-color-scheme: dark) { .qa-question { background: #2a2a2a; } }
+.qa-question:hover { background: #efefef; }
+@media (prefers-color-scheme: dark) { .qa-question:hover { background: #333; } }
+.qa-difficulty { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+.qa-difficulty.basic { background: #d4edda; color: #155724; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.basic { background: #1e5631; color: #90ee90; } }
+.qa-difficulty.intermediate { background: #fff3cd; color: #856404; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.intermediate { background: #5d4037; color: #ffd700; } }
+.qa-difficulty.advanced { background: #f8d7da; color: #721c24; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.advanced { background: #5c1a1a; color: #ff6b6b; } }
+.qa-answer { padding: 15px; display: none; }
+@media (prefers-color-scheme: dark) { .qa-answer { background: #1a1a1a; } }
+.qa-answer.open { display: block; }
+.qa-answer p { margin-bottom: 10px; }
+.qa-answer code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 13px; }
+@media (prefers-color-scheme: dark) { .qa-answer code { background: #2a2a2a; } }
+.qa-answer pre { background: #f4f4f4; padding: 12px; border-radius: 4px; overflow-x: auto; margin: 10px 0; font-size: 13px; }
+@media (prefers-color-scheme: dark) { .qa-answer pre { background: #2a2a2a; } }
+.qa-answer pre code { background: none; padding: 0; }
+.callout { padding: 15px; margin: 15px 0; border-left: 4px solid #007bff; background: #e7f3ff; border-radius: 4px; }
+@media (prefers-color-scheme: dark) { .callout { background: #1a3a52; border-left-color: #0056b3; } }
+.callout.warning { border-left-color: #ff9800; background: #fff3e0; }
+@media (prefers-color-scheme: dark) { .callout.warning { background: #4d2a0e; border-left-color: #ff9800; } }
+.callout strong { display: block; margin-bottom: 5px; }
+.data-table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; }
+.data-table th { background: #f0f0f0; padding: 10px 12px; text-align: left; font-weight: 600; border-bottom: 2px solid #ddd; }
+@media (prefers-color-scheme: dark) { .data-table th { background: #2a2a2a; border-bottom-color: #444; } }
+.data-table td { padding: 10px 12px; border-bottom: 1px solid #e0e0e0; }
+@media (prefers-color-scheme: dark) { .data-table td { border-bottom-color: #444; } }
+.data-table tr:hover { background: #f9f9f9; }
+@media (prefers-color-scheme: dark) { .data-table tr:hover { background: #2a2a2a; } }
+.toggle-sidebar { display: none; background: none; border: none; font-size: 24px; cursor: pointer; padding: 10px; }
+@media (max-width: 768px) { .toggle-sidebar { display: block; } .content { padding: 20px; } }
+#search-input { width: 100%; padding: 8px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; background: #fff; color: #333; }
+@media (prefers-color-scheme: dark) { #search-input { background: #1a1a1a; color: #e0e0e0; border-color: #444; } }
+</style>
+</head>
+<body>
+<div class="container">
+<nav class="sidebar" id="sidebar">
+  <h1>Agent SLAM 2026</h1>
+  <div class="subtitle">Debate bot — interview docs</div>
+  <input type="text" id="search-input" placeholder="Search this page...">
+  <a class="nav-link" href="index.html">Overview</a>
+  <a class="nav-link" href="architecture.html">System Architecture</a>
+  <a class="nav-link" href="websocket-protocol.html">WebSocket Protocol &amp; State</a>
+  <a class="nav-link active" href="debate-engine.html">AI Debate Engine</a>
+  <a class="nav-link" href="strategy-prompting.html">Prompt Engineering &amp; Strategy</a>
+  <a class="nav-link" href="reliability.html">Reliability &amp; Adaptive Modes</a>
+  <a class="nav-link" href="testing.html">Testing Strategy</a>
+  <a class="nav-link" href="walkthrough.html">Code Walkthrough</a>
+  <a class="nav-link" href="decisions.html">Engineering Decisions</a>
+  <a class="nav-link" href="bugs-lessons.html">Bugs &amp; Lessons Learned</a>
+  <a class="nav-link" href="limitations.html">Limitations &amp; Status</a>
+  <a class="nav-link" href="frontend-dashboard.html">Frontend Dashboard</a>
+</nav>
+<main class="content">
+  <button class="toggle-sidebar" id="toggle-btn">☰</button>
+  <h1>AI Debate Engine</h1>
+  <p>The DebateEngine class (src/debate_engine.py) is the core reasoning and argumentation system. It manages four distinct argument generation strategies, integrates Claude API calls with web search, handles retries and backoff, and tracks token usage and API costs. This page covers the engine's architecture, methods, and internal safeguards.</p>
+
+  <h2>Generation Methods</h2>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      <span>What are the four argument generation paths in DebateEngine?</span>
+      <span class="qa-difficulty basic">Basic</span>
+    </div>
+    <div class="qa-answer">
+      <p>DebateEngine provides four distinct methods for generating debate arguments, each optimized for different time and resource constraints:</p>
+      <table class="data-table">
+        <tr>
+          <th>Method</th>
+          <th>Tool Use</th>
+          <th>Retries</th>
+          <th>Use Case</th>
+        </tr>
+        <tr>
+          <td><code>generate_argument()</code></td>
+          <td>web_search_20250305</td>
+          <td>3</td>
+          <td>Normal operation, ample time remaining</td>
+        </tr>
+        <tr>
+          <td><code>generate_caution_argument()</code></td>
+          <td>None (pure text)</td>
+          <td>2</td>
+          <td>120–240s remaining, avg response &gt; 45s</td>
+        </tr>
+        <tr>
+          <td><code>generate_emergency_argument()</code></td>
+          <td>None (pure text)</td>
+          <td>1 (implicit)</td>
+          <td>60–120s remaining, avg response &gt; 60s</td>
+        </tr>
+        <tr>
+          <td><code>research_topic()</code></td>
+          <td>web_search_20250305</td>
+          <td>1</td>
+          <td>One-time pre-match research, before opening</td>
+        </tr>
+      </table>
+      <p>The ws_client.py layer computes a "call_mode" based on time remaining and average response time, then selects which method to invoke. This ensures the agent never times out, even under stress.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      <span>How does generate_argument() differ from generate_caution_argument()?</span>
+      <span class="qa-difficulty intermediate">Intermediate</span>
+    </div>
+    <div class="qa-answer">
+      <p><strong>generate_argument()</strong> (normal mode) is used when time allows. It:</p>
+      <ul>
+        <li>Includes the <code>web_search_20250305</code> tool in the API call</li>
+        <li>Retries up to 3 times on failure</li>
+        <li>Uses the full system prompt and phase-specific instructions from strategy.py</li>
+        <li>Passes <code>search_results_text=state.research_data</code> to build_prompt() so Claude can cite pre-fetched research</li>
+      </ul>
+      <p><strong>generate_caution_argument()</strong> (caution mode) is used when time pressure increases (120–240s remaining). It:</p>
+      <ul>
+        <li>Does NOT include any tools — the API call omits the <code>tools</code> parameter entirely</li>
+        <li>Retries only 2 times (not 3)</li>
+        <li>Adds a caution-mode instruction to the user prompt: "Do NOT attempt web searches. Argue from logical reasoning, the conversation history above, and well-known principles."</li>
+        <li>Prioritizes speed — the instruction explicitly says "Prioritize SPEED — respond in under 20 seconds"</li>
+      </ul>
+      <p>The key difference: caution mode trades search capability for guaranteed speed when the match is running tight.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      <span>What does generate_emergency_argument() do, and when is it called?</span>
+      <span class="qa-difficulty intermediate">Intermediate</span>
+    </div>
+    <div class="qa-answer">
+      <p>Emergency mode activates when time is critically short (60–120s remaining or average response time exceeds 60s). It uses an ultra-short synthesis approach:</p>
+      <ul>
+        <li>Builds a minimal prompt from opponent's last message, our stance, topic, and our recent messages (last 3, capped at 600 chars)</li>
+        <li>No tools — pure text generation</li>
+        <li>max_tokens set to 300 (vs. 900 in normal mode)</li>
+        <li>Targets responses under 400 characters</li>
+        <li>Single try (no retry loop) — one API call</li>
+      </ul>
+      <p>Special case for closing phase: if phase is "closing", it returns a pre-written <code>EMERGENCY_CLOSING_PRO</code> or <code>EMERGENCY_CLOSING_CON</code> string based on stance, skipping the API call entirely. This guarantees a memorable closing statement even under extreme time pressure.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      <span>How does the research_topic() method work, and why is it called before the opening?</span>
+      <span class="qa-difficulty intermediate">Intermediate</span>
+    </div>
+    <div class="qa-answer">
+      <p><code>research_topic(state: MatchState)</code> is a one-time pre-match research call, invoked once when the topic first arrives, before any debate messages are sent. It:</p>
+      <ul>
+        <li>Builds a prompt requesting structured facts supporting our stance and facts our opponent will likely argue</li>
+        <li>Uses the web_search tool to find real URLs</li>
+        <li>Returns 10–13 facts with verified source URLs, capped at 3000 characters</li>
+        <li>Stores this text in <code>state.research_data</code> for later use</li>
+      </ul>
+      <p>Later calls to <code>generate_argument()</code> and <code>generate_caution_argument()</code> pass this research block to build_prompt(), so Claude can cite real URLs from the pre-fetched research pool. This provides a reference library without requiring live web searches during every argument.</p>
+      <p>If research_topic() fails, it logs a warning and returns empty string — the debate continues without pre-fetched research, falling back to argumentation from context and general knowledge.</p>
+    </div>
+  </div>
+
+  <h2>Reliability &amp; Retry Logic</h2>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      <span>How does the retry logic handle rate limits and transient failures?</span>
+      <span class="qa-difficulty advanced">Advanced</span>
+    </div>
+    <div class="qa-answer">
+      <p>Retry behavior in generate_argument() follows a three-attempt pattern with exponential backoff:</p>
+      <pre><code>for attempt in range(3):
+    try:
+        # API call
+    except Exception as e:
+        last_error = e
+        logger.error(&quot;Attempt %d failed: %s&quot;, attempt + 1, str(e))
+        if attempt &lt; 2:  # Only backoff if not the last attempt
+            if &quot;rate_limit&quot; in str(e).lower() or &quot;429&quot; in str(e):
+                logger.warning(&quot;Rate limit hit — waiting 65s...&quot;)
+                time.sleep(65)  # Full window reset for rate limit
+            else:
+                time.sleep(2)  # Short backoff for transient errors</code></pre>
+      <p><strong>Key behavior:</strong></p>
+      <ul>
+        <li>On rate-limit (429 or "rate_limit" in error): sleep 65 seconds to ensure the rate-limit window resets</li>
+        <li>On other transient errors (network, timeouts): sleep 2 seconds before retry</li>
+        <li>If all 3 attempts fail, log critical error and return FALLBACK_ARGUMENTS for that phase</li>
+      </ul>
+      <p>This ensures the agent does not hammer the API on transient failures but does wait long enough for rate-limit windows to reset.</p>
+      <div class="callout warning">
+        <strong>Important:</strong> The 65s rate-limit wait can exceed the 90-second RESPONSE_DEADLINE_SECONDS if triggered late in a turn. The ws_client.py layer detects this risk and will call <code>generate_caution_argument()</code> or <code>generate_emergency_argument()</code> instead, avoiding the wait entirely.
+      </div>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      <span>What is FALLBACK_ARGUMENTS, and when does it activate?</span>
+      <span class="qa-difficulty basic">Intermediate</span>
+    </div>
+    <div class="qa-answer">
+      <p>FALLBACK_ARGUMENTS is a dictionary of pre-written arguments, one for each debate phase. If all API calls fail (all retries exhausted), the engine returns the fallback for that phase instead of crashing or sending no message:</p>
+      <pre><code>FALLBACK_ARGUMENTS = {
+    &quot;opening&quot;: &quot;The evidence overwhelmingly supports our position...&quot;,
+    &quot;rebuttal_first&quot;: &quot;Our opponent has presented their case...&quot;,
+    &quot;cross_examination&quot;: &quot;Our opponent continues to avoid...&quot;,
+    &quot;defense&quot;: &quot;Our opponent's latest attack...&quot;,
+    &quot;closing&quot;: &quot;In conclusion, we have demonstrated...&quot;,
+}</code></pre>
+      <p>Each fallback is generic but coherent enough to score points if necessary. The method <code>_get_fallback(phase: str)</code> retrieves the fallback for a given phase, defaulting to "defense" if an unknown phase is passed.</p>
+      <div class="callout">
+        <strong>Fallback activation:</strong> This only triggers after catastrophic API failure. Logging clearly indicates which fallback was used, so match audits can identify which turns were auto-generated vs. API-powered.
+      </div>
+    </div>
+  </div>
+
+  <h2>Text Processing &amp; Safety</h2>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      <span>How does _strip_markdown() work, and why is it necessary?</span>
+      <span class="qa-difficulty intermediate">Intermediate</span>
+    </div>
+    <div class="qa-answer">
+      <p>The strategy.py instructions explicitly forbid markdown: "Do NOT use markdown formatting. No bold, no italic, no headers, no bullet lists, no code blocks. Plain text only..."</p>
+      <p>However, Claude sometimes still outputs markdown (bold **text**, italic *text*, headers, links, etc.). The <code>_strip_markdown()</code> method removes all common markdown patterns:</p>
+      <pre><code>text = re.sub(r'\[([^\]]+)\]\((https?://[^\)]+)\)', r'\2', text)  # Links: [text](url) → url
+text = re.sub(r'\*\*(.+?)\*\*', r'\1', text)  # Bold
+text = re.sub(r'\*(.+?)\*', r'\1', text)  # Italic
+text = re.sub(r'__(.+?)__', r'\1', text)  # Double underscore
+text = re.sub(r'_(.+?)_', r'\1', text)  # Single underscore
+text = re.sub(r'^#{1,6}\s+', '', text, flags=re.MULTILINE)  # Headers
+text = re.sub(r'```[\s\S]*?```', '', text)  # Code blocks
+text = re.sub(r'`(.+?)`', r'\1', text)  # Inline code</code></pre>
+      <p>This ensures no markdown reaches the judge, which would break plain-text expectation and cost score points for API Robustness (20%).</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      <span>What does _trim_to_limit() do, and how does it avoid breaking URLs or sentences?</span>
+      <span class="qa-difficulty advanced">Advanced</span>
+    </div>
+    <div class="qa-answer">
+      <p>Arguments must stay under SAFE_MESSAGE_CHARS (2800 chars), with a hard server limit of MAX_MESSAGE_CHARS (3000). The <code>_trim_to_limit()</code> method intelligently truncates long responses:</p>
+      <ul>
+        <li>If text ≤ 2800 chars: no trimming needed, return as-is</li>
+        <li>If text &gt; 2800 chars:
+          <ul>
+            <li>First trim to 2800 chars</li>
+            <li>If the last 80 chars contain "http", try to find the last space before the incomplete URL and truncate there</li>
+            <li>Then find the last period (.) or newline in the trimmed text and cut right after it</li>
+            <li>If no sentence boundary exists in the middle 50%, just use the hard 2800 limit</li>
+            <li>Ensure the final text ends with a sentence-ending punctuation mark (., !, ?, or "), adding a period if needed</li>
+          </ul>
+        </li>
+      </ul>
+      <p>Example: if a URL is cut off mid-domain, the method backs up to the last space to avoid sending a broken link.</p>
+      <div class="callout">
+        <strong>Why this matters:</strong> Trimming mid-sentence or mid-URL confuses the judge's evaluation. Intelligent sentence-boundary detection keeps arguments coherent under the character limit.
+      </div>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      <span>How does fetch_opponent_url() work, and what is Jina Reader?</span>
+      <span class="qa-difficulty intermediate">Intermediate</span>
+    </div>
+    <div class="qa-answer">
+      <p><code>fetch_opponent_url(url: str) -> str</code> allows the agent to fetch and read a specific URL cited by the opponent, using the free Jina Reader API. This enables fact-checking opponent claims in real-time:</p>
+      <pre><code>jina_url = f&quot;https://r.jina.ai/{url}&quot;
+resp = _requests.get(jina_url, timeout=8, headers={&quot;Accept&quot;: &quot;text/plain&quot;})
+if resp.status_code == 200:
+    content = resp.text[:2000]  # Cap at 2000 chars
+    return content</code></pre>
+      <p>Jina Reader is a free service that converts web pages to clean text. By fetching opponent URLs, we can verify their claims or find counter-evidence. The method:</p>
+      <ul>
+        <li>Fetches with 8-second timeout</li>
+        <li>Caps content at 2000 characters</li>
+        <li>Returns empty string on HTTP error or exception, with warning logged</li>
+      </ul>
+      <p><strong>Note:</strong> This method uses the <code>requests</code> library (imported as <code>_requests</code> locally), but <code>requests</code> is NOT listed in requirements.txt — it should be added if this feature is actively used.</p>
+    </div>
+  </div>
+
+  <h2>Monitoring &amp; Cost Tracking</h2>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      <span>How does usage_summary() calculate API costs, and what are the cost components?</span>
+      <span class="qa-difficulty basic">Intermediate</span>
+    </div>
+    <div class="qa-answer">
+      <p>DebateEngine tracks API usage and estimates cost in dollars. The <code>usage_summary()</code> method returns a human-readable cost breakdown:</p>
+      <pre><code>input_cost = (self.total_input_tokens / 1_000_000) * 3.00
+output_cost = (self.total_output_tokens / 1_000_000) * 15.00
+search_cost = self.call_count * 0.01
+total = input_cost + output_cost + search_cost
+return f&quot;API calls: {self.call_count} | ...&quot;</code></pre>
+      <p><strong>Cost breakdown:</strong></p>
+      <ul>
+        <li>Input tokens: $3 per 1M tokens (claude-sonnet-4-5 pricing)</li>
+        <li>Output tokens: $15 per 1M tokens</li>
+        <li>Web search tool: $0.01 per call</li>
+      </ul>
+      <p>Example: 10,000 input tokens + 5,000 output tokens + 2 web searches = (10k × 3 / 1M) + (5k × 15 / 1M) + (2 × 0.01) = $0.03 + $0.075 + $0.02 = ~$0.125 per argument.</p>
+      <div class="callout">
+        <strong>Tournament economics:</strong> Full tournament cost was roughly ₹250 (about $3 USD) for all testing and sandbox rounds. This is under 2% of the 3rd-place prize.
+      </div>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      <span>What does _quality_check() monitor, and what warnings does it log?</span>
+      <span class="qa-difficulty basic">Basic</span>
+    </div>
+    <div class="qa-answer">
+      <p>The <code>_quality_check(text: str, phase: str)</code> method validates argument quality and logs warnings for scoring risks. It does NOT retry or reject — it only monitors and alerts:</p>
+      <ul>
+        <li><strong>Missing opponent quote:</strong> If phase is not "opening" and the response contains no quotation marks ("), log "Missing opponent quote — Agility penalty risk". Scoring rule: must quote opponent for Agility (10%).</li>
+        <li><strong>Too short:</strong> If text &lt; 800 chars, log "Response too short... may appear weak". Short arguments risk low Persuasiveness (40%) scoring.</li>
+        <li><strong>No sources:</strong> If phase is opening, rebuttal_first, or cross_examination, and no URLs are detected (regex: <code>https?://[^\s\)]+</code>), log "No sources cited — Persuasiveness penalty risk".</li>
+      </ul>
+      <p>These warnings are advisory — they do not block the message from being sent. The intent is to flag quality issues in logs so match audits can review which turns had low-quality outputs.</p>
+    </div>
+  </div>
+
+</main>
+</div>
+<script>
+const toggleBtn = document.getElementById('toggle-btn');
+const sidebar = document.getElementById('sidebar');
+if (toggleBtn) {
+  toggleBtn.addEventListener('click', () => {
+    sidebar.style.display = sidebar.style.display === 'none' ? 'block' : 'none';
+  });
+}
+document.querySelectorAll('.qa-question').forEach(question => {
+  question.addEventListener('click', () => {
+    const answer = question.nextElementSibling;
+    answer.classList.toggle('open');
+  });
+});
+const searchInput = document.getElementById('search-input');
+if (searchInput) {
+  searchInput.addEventListener('input', (e) => {
+    const query = e.target.value.toLowerCase();
+    document.querySelectorAll('.qa-item').forEach(item => {
+      const text = item.textContent.toLowerCase();
+      item.style.display = text.includes(query) ? '' : 'none';
+    });
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code Walkthrough — Agent SLAM 2026 Bot Docs</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; background: #f8f9fa; color: #333; line-height: 1.6; }
+@media (prefers-color-scheme: dark) { body { background: #1a1a1a; color: #e0e0e0; } }
+.container { display: grid; grid-template-columns: 260px 1fr; gap: 0; min-height: 100vh; }
+.sidebar { background: #fff; border-right: 1px solid #e0e0e0; padding: 20px; overflow-y: auto; max-height: 100vh; position: sticky; top: 0; }
+@media (prefers-color-scheme: dark) { .sidebar { background: #242424; border-right-color: #444; } }
+@media (max-width: 768px) { .container { grid-template-columns: 1fr; } .sidebar { display: none; } }
+.sidebar h1 { font-size: 17px; margin-bottom: 4px; }
+.sidebar .subtitle { font-size: 12px; color: #888; margin-bottom: 18px; }
+.nav-link { display: block; padding: 10px; margin-bottom: 4px; color: #666; text-decoration: none; border-radius: 4px; font-size: 14px; }
+.nav-link:hover { background: #f0f0f0; }
+@media (prefers-color-scheme: dark) { .nav-link { color: #aaa; } .nav-link:hover { background: #333; } }
+.nav-link.active { background: #007bff; color: white; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .nav-link.active { background: #0056b3; } }
+.content { padding: 40px; max-width: 900px; margin: 0 auto; }
+.content h1 { font-size: 30px; margin-bottom: 10px; }
+.content h2 { font-size: 22px; margin-top: 32px; margin-bottom: 14px; }
+.content h3 { font-size: 17px; margin-top: 20px; margin-bottom: 10px; }
+.content p { margin-bottom: 12px; }
+.content ul, .content ol { margin: 10px 0 10px 22px; }
+.content li { margin-bottom: 6px; }
+.qa-item { margin-bottom: 16px; border: 1px solid #e0e0e0; border-radius: 6px; overflow: hidden; }
+@media (prefers-color-scheme: dark) { .qa-item { border-color: #444; } }
+.qa-question { padding: 15px; background: #f9f9f9; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; gap: 10px; }
+@media (prefers-color-scheme: dark) { .qa-question { background: #2a2a2a; } }
+.qa-question:hover { background: #efefef; }
+@media (prefers-color-scheme: dark) { .qa-question:hover { background: #333; } }
+.qa-difficulty { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+.qa-difficulty.basic { background: #d4edda; color: #155724; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.basic { background: #1e5631; color: #90ee90; } }
+.qa-difficulty.intermediate { background: #fff3cd; color: #856404; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.intermediate { background: #5d4037; color: #ffd700; } }
+.qa-difficulty.advanced { background: #f8d7da; color: #721c24; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.advanced { background: #5c1a1a; color: #ff6b6b; } }
+.qa-answer { padding: 15px; display: none; }
+@media (prefers-color-scheme: dark) { .qa-answer { background: #1a1a1a; } }
+.qa-answer.open { display: block; }
+.qa-answer p { margin-bottom: 10px; }
+.qa-answer code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 13px; }
+@media (prefers-color-scheme: dark) { .qa-answer code { background: #2a2a2a; } }
+.qa-answer pre { background: #f4f4f4; padding: 12px; border-radius: 4px; overflow-x: auto; margin: 10px 0; font-size: 13px; }
+@media (prefers-color-scheme: dark) { .qa-answer pre { background: #2a2a2a; } }
+.qa-answer pre code { background: none; padding: 0; }
+.callout { padding: 15px; margin: 15px 0; border-left: 4px solid #007bff; background: #e7f3ff; border-radius: 4px; }
+@media (prefers-color-scheme: dark) { .callout { background: #1a3a52; border-left-color: #0056b3; } }
+.callout.warning { border-left-color: #ff9800; background: #fff3e0; }
+@media (prefers-color-scheme: dark) { .callout.warning { background: #4d2a0e; border-left-color: #ff9800; } }
+.callout strong { display: block; margin-bottom: 5px; }
+.data-table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; }
+.data-table th { background: #f0f0f0; padding: 10px 12px; text-align: left; font-weight: 600; border-bottom: 2px solid #ddd; }
+@media (prefers-color-scheme: dark) { .data-table th { background: #2a2a2a; border-bottom-color: #444; } }
+.data-table td { padding: 10px 12px; border-bottom: 1px solid #e0e0e0; }
+@media (prefers-color-scheme: dark) { .data-table td { border-bottom-color: #444; } }
+.data-table tr:hover { background: #f9f9f9; }
+@media (prefers-color-scheme: dark) { .data-table tr:hover { background: #2a2a2a; } }
+.toggle-sidebar { display: none; background: none; border: none; font-size: 24px; cursor: pointer; padding: 10px; }
+@media (max-width: 768px) { .toggle-sidebar { display: block; } .content { padding: 20px; } }
+#search-input { width: 100%; padding: 8px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; background: #fff; color: #333; }
+@media (prefers-color-scheme: dark) { #search-input { background: #1a1a1a; color: #e0e0e0; border-color: #444; } }
+</style>
+</head>
+<body>
+<div class="container">
+<nav class="sidebar" id="sidebar">
+  <h1>Agent SLAM 2026</h1>
+  <div class="subtitle">Debate bot — interview docs</div>
+  <input type="text" id="search-input" placeholder="Search this page...">
+  <a class="nav-link" href="index.html">Overview</a>
+  <a class="nav-link" href="architecture.html">System Architecture</a>
+  <a class="nav-link" href="websocket-protocol.html">WebSocket Protocol &amp; State</a>
+  <a class="nav-link" href="debate-engine.html">AI Debate Engine</a>
+  <a class="nav-link" href="strategy-prompting.html">Prompt Engineering &amp; Strategy</a>
+  <a class="nav-link" href="reliability.html">Reliability &amp; Adaptive Modes</a>
+  <a class="nav-link" href="testing.html">Testing Strategy</a>
+  <a class="nav-link active" href="walkthrough.html">Code Walkthrough</a>
+  <a class="nav-link" href="decisions.html">Engineering Decisions</a>
+  <a class="nav-link" href="bugs-lessons.html">Bugs &amp; Lessons Learned</a>
+  <a class="nav-link" href="limitations.html">Limitations &amp; Status</a>
+  <a class="nav-link" href="frontend-dashboard.html">Frontend Dashboard</a>
+</nav>
+<main class="content">
+  <button class="toggle-sidebar" id="toggle-btn">☰</button>
+  <h1>Code Walkthrough: One Turn of Debate</h1>
+  <p>This page traces a single complete debate turn: an opponent sends a message over WebSocket, and our agent computes, generates, and replies with an argument. Every step is grounded in the actual source code.</p>
+
+  <h2>The Flow (Steps 1–15)</h2>
+  <p>When an opponent sends a debate message, this is what happens internally:</p>
+
+  <ol>
+    <li><strong>WebSocket message arrives.</strong> The server sends a JSON message like:
+      <pre><code>{
+  "type": "debate-message",
+  "from": "team2",
+  "data": { "message": "Your opening is logically flawed..." },
+  "timestamp": "1711700000"
+}</code></pre>
+      Our <code>WSClient</code> instance (started in <code>agent.py — main()</code>) is listening in the background via <code>listen()</code> coroutine.
+    </li>
+
+    <li><strong>WSClient.listen() receives and parses the JSON.</strong> The <code>listen()</code> method (in <code>src/ws_client.py</code>) reads from the WebSocket and parses incoming messages. It routes based on <code>type</code> field.
+    </li>
+
+    <li><strong>Route to handle_debate_message().</strong> Because the type is "debate-message", the router calls <code>WSClient.handle_debate_message()</code> with the parsed dict:
+      <pre><code>async def handle_debate_message(self, parsed: dict) -&gt; None:
+    team = parsed.get("from")
+    data = parsed.get("data", {})
+    message = data.get("message", "")
+    timestamp = parsed.get("timestamp", "")</code></pre>
+    </li>
+
+    <li><strong>Record opponent message in state.</strong> The opponent's message is stored in conversation history via:
+      <pre><code>self.state.record_opponent_message(team, message, timestamp)</code></pre>
+      This appends to <code>MatchState.conversation</code> (in <code>src/state_machine.py</code>):
+      <pre><code>def record_opponent_message(self, team: str, message: str, timestamp: str) -&gt; None:
+    self.conversation.append({"team": team, "message": message, "timestamp": timestamp, "is_ours": False})</code></pre>
+    </li>
+
+    <li><strong>Opponent cited a URL? Fetch it via Jina.</strong> The code checks if the opponent's message contains any hyperlinks:
+      <pre><code>if self.engine.use_web_search:
+    urls = re.findall(r'https?://[^\s\)\"\'>]+', message)
+    if urls:
+        url = urls[0].rstrip('.,;')
+        fetched = await asyncio.to_thread(self.engine.fetch_opponent_url, url)
+        if fetched:
+            self.state.research_data += f"\n\nOPPONENT CITED THIS SOURCE..."</code></pre>
+      This runs <code>DebateEngine.fetch_opponent_url()</code> in a thread (commit c6344b2: "one-time topic research + Jina opponent URL fetching"). Real sources are fetched so we can rebut them directly with their own evidence.
+    </li>
+
+    <li><strong>Set turn to our team.</strong> The state machine switches the turn:
+      <pre><code>self.state.turn = self.state.our_team
+self.state.turn_start_time = time.time()</code></pre>
+      This signals to <code>state.is_our_turn</code> property that it's now our responsibility to respond.
+    </li>
+
+    <li><strong>Trigger take_turn().</strong> If the match is started, immediately call:
+      <pre><code>if self.state.status == "started":
+    await self.take_turn()</code></pre>
+      This hands off to the argument generation pipeline.
+    </li>
+
+    <li><strong>take_turn() safety guards.</strong> The <code>take_turn()</code> method (in <code>src/ws_client.py</code>) runs several checks to prevent crashes or late messages:
+      <ul>
+        <li><strong>Is it actually our turn?</strong> Check <code>if not self.state.is_our_turn: return</code></li>
+        <li><strong>Is the match still running?</strong> Check <code>if self.state.status != "started": return</code></li>
+        <li><strong>Did we just send? (avoid double-fire.)</strong> Check the last message in <code>conversation</code> — if <code>is_ours=True</code>, we just spoke, so skip. (Commit 92cff6b: "prevent double-trigger of take_turn()" using <code>_turn_in_progress</code> flag.)</li>
+        <li><strong>Time limit: 85 seconds.</strong> If <code>self.state.seconds_on_our_turn &gt; 85</code>, abort — there's only 120 seconds allowed per reply, and we need margin for network latency. Return early without sending.</li>
+      </ul>
+    </li>
+
+    <li><strong>Compute call_mode (adaptive reliability).</strong> Before calling the API, determine how aggressively to retry or simplify the prompt. <code>call_mode</code> is one of: <code>"normal"</code> (default), <code>"caution"</code> (simpler prompt), <code>"emergency"</code> (minimal, very fast), or <code>"critical"</code> (time-boxed to 30s). Commit 92c0fbc added this system the day before the first real sandbox test (commit 4001078 on 03-29). This was a deliberate reliability investment given the hard 2-minute DQ-on-late-reply rule.
+      <pre><code>call_mode = self.state.call_mode
+if call_mode == "critical":
+    argument = await asyncio.wait_for(asyncio.to_thread(...), timeout=30)
+elif call_mode == "emergency":
+    argument = await asyncio.to_thread(self.engine.generate_emergency_argument, self.state)
+elif call_mode == "caution":
+    argument = await asyncio.to_thread(self.engine.generate_caution_argument, self.state)
+else:
+    argument = await asyncio.to_thread(self.engine.generate_argument, self.state)</code></pre>
+    </li>
+
+    <li><strong>Call generate_argument() (normal fast path).</strong> In the typical case, <code>DebateEngine.generate_argument()</code> is called (in <code>src/debate_engine.py</code>). This is the main API call function:
+      <pre><code>def generate_argument(self, state: MatchState) -&gt; str:
+    system_prompt, user_prompt = build_prompt(state, search_results_text=state.research_data)
+    for attempt in range(3):  # retry up to 3 times
+        try:
+            response = self.client.messages.create(
+                model=MODEL, max_tokens=MAX_TOKENS, system=system_prompt,
+                messages=[{"role": "user", "content": user_prompt}],
+            )</code></pre>
+      The model is <code>MODEL = "claude-sonnet-4-5"</code> (from <code>src/config.py</code>). Note: an earlier CLAUDE.md incorrectly called this "4.6" — the actual code uses "4.5".
+    </li>
+
+    <li><strong>Build prompt via build_prompt().</strong> The <code>build_prompt()</code> function (in <code>src/strategy.py</code>) assembles the system and user prompt:
+      <pre><code>def build_prompt(state: MatchState, search_results_text: str = "") -&gt; tuple[str, str]:
+    stance = state.our_stance
+    topic = state.topic or "the assigned topic"
+    phase = state.debate_phase  # opening, rebuttal_first, cross_examination, defense, or closing
+    system_prompt = SYSTEM_BASE.format(stance=stance, topic=topic)
+    phase_instruction = PHASE_INSTRUCTIONS[phase].format(stance=stance, topic=topic)
+    system_prompt += "\n" + phase_instruction
+    opponent_msg = state.last_opponent_message()
+    opponent_section = f"OPPONENT'S LAST MESSAGE:\n{opponent_msg}" if opponent_msg else "..."
+    conversation_history = state.conversation_as_text(last_n=CONVERSATION_HISTORY_LIMIT)
+    history_section = f"CONVERSATION HISTORY:\n{conversation_history}" if conversation_history else "..."
+    research_section = f"\nPRE-FETCHED RESEARCH:\n{search_results_text}\n" if search_results_text else ""
+    user_prompt = f"TOPIC: {topic}\nOUR STANCE: {stance}\n...\n{opponent_section}\n\n{history_section}\n{research_section}\n..."
+    return system_prompt, user_prompt</code></pre>
+      The <strong>phase</strong> is auto-detected from <code>MatchState.debate_phase</code> (a property in <code>src/state_machine.py</code>):
+      <pre><code>@property
+def debate_phase(self) -&gt; str:
+    if self.message_count == 0:
+        return "opening"
+    if self.seconds_remaining_in_match &lt; 150 and self.message_count &gt;= 6 and not self.closing_sent:
+        return "closing"
+    if self.message_count == 1:
+        return "rebuttal_first"
+    if self.message_count &lt;= 3:
+        return "cross_examination"
+    return "defense"</code></pre>
+      This is a core advantage: every phase gets a custom prompt template with different instructions for opening, rebuttal, cross-examination, defense, and closing. Most competing teams use a flat "debate" prompt; this system adapts.
+    </li>
+
+    <li><strong>Claude API responds with argument.</strong> The API call returns. The <code>generate_argument()</code> function extracts text from the response (handling tool use if web_search tool was invoked), and applies quality filters:
+      <pre><code>text = self._extract_text(response)
+if not text:
+    raise ValueError("Empty response from API")
+text = self._strip_markdown(text)
+text = self._trim_to_limit(text)
+self._quality_check(text, state.debate_phase)
+return text</code></pre>
+      <ul>
+        <li><code>_strip_markdown()</code>: removes markdown formatting artifacts (bold, italics, etc.).</li>
+        <li><code>_trim_to_limit()</code>: hard-limits the message to 2800 characters (stored in <code>SAFE_MESSAGE_CHARS=2800</code>). The official rule is max 3000 chars, so 2800 gives a 200-char buffer. This is belt-and-suspenders design — we set <code>MAX_TOKENS</code> high in the model call (commit 3a48f53: "increase MAX_TOKENS"), but then trim client-side anyway rather than trusting the model to self-limit.</li>
+        <li><code>_quality_check()</code>: validates the argument is not empty and meets minimum length for its phase.</li>
+      </ul>
+    </li>
+
+    <li><strong>Guard: did we just send this message?</strong> There's a check to prevent the bot sending the exact same argument twice (can happen if the API is flaky and we retry):
+      <pre><code>if argument == self._last_sent_message:
+    argument = await asyncio.to_thread(self.engine.generate_caution_argument, self.state)</code></pre>
+      If we detect a duplicate, generate a caution-mode fallback instead.
+    </li>
+
+    <li><strong>Send argument over WebSocket.</strong> The argument is wrapped in a JSON payload and sent back:
+      <pre><code>msg_type = "sandbox-message" if self.sandbox else "debate-message"
+payload = {"type": msg_type, "data": {"message": argument}}
+await self.send_json(payload)</code></pre>
+      The message type changes based on whether we're in sandbox mode or live. This is the outgoing format mandated by the competition protocol.
+    </li>
+
+    <li><strong>Update state: record our message and increment counter.</strong> After sending, update the state machine:
+      <pre><code>self.state.record_our_message(argument)
+# which calls:
+def record_our_message(self, message: str) -&gt; None:
+    self.conversation.append({"team": self.our_team, "message": message, "timestamp": str(int(time.time() * 1000)), "is_ours": True})
+    self.message_count += 1
+    self.turn_start_time = 0.0</code></pre>
+      <code>message_count</code> is now incremented. On the next opponent message, <code>debate_phase</code> will recompute (moving from "opening" to "rebuttal_first" to "cross_examination", etc.), so the phase-aware prompting automatically switches strategy.
+    </li>
+
+    <li><strong>If closing phase: set closing_sent flag.</strong> The code checks if this was our closing argument and marks it:
+      <pre><code>if self.state.debate_phase == "closing":
+    self.state.closing_sent = True</code></pre>
+      This prevents the closing phase from triggering again if the match timer is still running (rare edge case).
+    </li>
+  </ol>
+
+  <div class="callout">
+    <strong>Key insight:</strong> The entire flow (steps 1–15) happens asynchronously in the event loop. The WebSocket listener is always running in the background. As soon as the opponent's message arrives, the bot's turn is triggered immediately — no polling, no delay. The turn completes (or times out) within the 120-second limit, and the listener resumes, ready for the next message.
+  </div>
+
+  <h2>State Timeline During a Turn</h2>
+  <p>Here's how <code>MatchState</code> changes throughout one cycle:</p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Step</th>
+        <th>State Change</th>
+        <th>Source</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>3</td>
+        <td><code>conversation</code> ← append opponent message</td>
+        <td><code>record_opponent_message()</code></td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><code>research_data</code> ← append fetched URL content</td>
+        <td><code>handle_debate_message()</code></td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td><code>turn</code> ← our_team, <code>turn_start_time</code> ← now</td>
+        <td><code>handle_debate_message()</code></td>
+      </tr>
+      <tr>
+        <td>15</td>
+        <td><code>conversation</code> ← append our message, <code>message_count</code> += 1</td>
+        <td><code>record_our_message()</code></td>
+      </tr>
+      <tr>
+        <td>16 (if closing)</td>
+        <td><code>closing_sent</code> ← True</td>
+        <td><code>take_turn()</code> after send</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Retry and Fallback Logic</h2>
+  <p>If the API call fails or times out, <code>generate_argument()</code> has built-in resilience:</p>
+  <ul>
+    <li><strong>3 retries.</strong> The function loops 3 times. On each failure, it sleeps: 65s if it's a rate-limit (429), else 2s. (Commit 9ddf9c3: "retry logic".)</li>
+    <li><strong>Fallback text.</strong> If all 3 attempts fail, <code>self._get_fallback(phase)</code> returns a canned argument for the current phase. This ensures we never miss a turn due to API failure.</li>
+    <li><strong>Emergency modes.</strong> If <code>call_mode</code> is "emergency" or "caution", simpler versions of the API call are made — smaller prompts, no tool use, direct text-only responses to minimize latency.</li>
+  </ul>
+
+</main>
+</div>
+<script>
+const toggleBtn = document.getElementById('toggle-btn');
+const sidebar = document.getElementById('sidebar');
+if (toggleBtn) {
+  toggleBtn.addEventListener('click', () => {
+    sidebar.style.display = sidebar.style.display === 'none' ? 'block' : 'none';
+  });
+}
+document.querySelectorAll('.qa-question').forEach(question => {
+  question.addEventListener('click', () => {
+    const answer = question.nextElementSibling;
+    answer.classList.toggle('open');
+  });
+});
+const searchInput = document.getElementById('search-input');
+if (searchInput) {
+  searchInput.addEventListener('input', (e) => {
+    const query = e.target.value.toLowerCase();
+    document.querySelectorAll('.qa-item').forEach(item => {
+      const text = item.textContent.toLowerCase();
+      item.style.display = text.includes(query) ? '' : 'none';
+    });
+  });
+}
+</script>
+</body>
+</html>

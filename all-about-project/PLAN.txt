@@ -1,0 +1,43 @@
+Agent SLAM 2026 Bot — Interview Documentation Plan
+====================================================
+Built: 2026-09-24. Ground-truthed against actual repo state (git log, wc -l, direct
+file reads of every src/*.py, agent.py, tests/*.py, 00_Project Guide/*.md).
+
+This is a small, single-purpose Python project (2,084 LOC across 9 files): a
+WebSocket client that connects to a live AI debate tournament server and argues
+autonomously using the Claude API. No database, no frontend framework, no
+payments, no auth beyond a simple email/password handshake, no admin panel.
+The generic 18-topic doc template was cut down to what's actually here.
+
+Pages (all under all-about-project/, sharing one locked template):
+
+1. index.html                — Overview + general FAQs + nav hub
+2. architecture.html         — System architecture: agent.py entry point, src/
+                                module breakdown, data flow per turn
+3. websocket-protocol.html   — WS message protocol, MatchState dataclass,
+                                turn detection, team-name auto-mapping
+4. debate-engine.html        — DebateEngine class: Claude API calls, web_search
+                                tool, Jina opponent-URL fetch, retries, trimming
+5. strategy-prompting.html   — 5-phase prompt system (strategy.py): SYSTEM_BASE,
+                                PHASE_INSTRUCTIONS, scoring-driven prompt rules
+6. reliability.html          — 5-zone adaptive call_mode (fast/normal/caution/
+                                emergency/critical), reconnection backoff,
+                                turn-guard race condition fix, 85s cutoff
+7. testing.html               — tests/test_server.py (interactive human opponent)
+                                and tests/full_test.py (scripted 10-min auto test)
+8. walkthrough.html          — End-to-end trace of one full turn: debate-message
+                                received -> take_turn() -> generate_argument() ->
+                                send_json()
+9. decisions.html            — Key engineering decisions & trade-offs, grounded
+                                in commit history and improvements.md
+10. bugs-lessons.html        — Real bugs fixed (from git log + improvements.md),
+                                explicitly marked fixed vs. still-relevant
+11. limitations.html         — What's NOT implemented / removed, stale docs
+                                flagged, cost model, current known-issues
+12. frontend-dashboard.html  — (added 2026-09-24, after dashboard/ was built)
+                                dashboard/ parsing pipeline (build_data.py), the
+                                shared.js contract, design-system principles, a
+                                real mobile CSS bug found and fixed during QA
+
+Ground truth numbers (see STATUS.md for the full block) were computed once by
+the orchestrator and handed identically to every content-writing subagent.

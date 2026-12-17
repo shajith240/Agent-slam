@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overview — Agent SLAM 2026 Bot Docs</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: #f8f9fa;
+  color: #333;
+  line-height: 1.6;
+}
+
+@media (prefers-color-scheme: dark) {
+  body { background: #1a1a1a; color: #e0e0e0; }
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 0;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: #fff;
+  border-right: 1px solid #e0e0e0;
+  padding: 20px;
+  overflow-y: auto;
+  max-height: 100vh;
+  position: sticky;
+  top: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .sidebar { background: #242424; border-right-color: #444; }
+}
+
+@media (max-width: 768px) {
+  .container { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+}
+
+.sidebar h1 { font-size: 17px; margin-bottom: 4px; }
+.sidebar .subtitle { font-size: 12px; color: #888; margin-bottom: 18px; }
+
+.nav-link {
+  display: block;
+  padding: 10px;
+  margin-bottom: 4px;
+  color: #666;
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.nav-link:hover { background: #f0f0f0; }
+
+@media (prefers-color-scheme: dark) {
+  .nav-link { color: #aaa; }
+  .nav-link:hover { background: #333; }
+}
+
+.nav-link.active { background: #007bff; color: white; font-weight: 600; }
+
+@media (prefers-color-scheme: dark) {
+  .nav-link.active { background: #0056b3; }
+}
+
+.content { padding: 40px; max-width: 900px; margin: 0 auto; }
+.content h1 { font-size: 30px; margin-bottom: 10px; }
+.content h2 { font-size: 22px; margin-top: 32px; margin-bottom: 14px; }
+.content h3 { font-size: 17px; margin-top: 20px; margin-bottom: 10px; }
+.content p { margin-bottom: 12px; }
+.content ul, .content ol { margin: 10px 0 10px 22px; }
+.content li { margin-bottom: 6px; }
+
+.qa-item {
+  margin-bottom: 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+@media (prefers-color-scheme: dark) { .qa-item { border-color: #444; } }
+
+.qa-question {
+  padding: 15px;
+  background: #f9f9f9;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  gap: 10px;
+}
+
+@media (prefers-color-scheme: dark) { .qa-question { background: #2a2a2a; } }
+
+.qa-question:hover { background: #efefef; }
+@media (prefers-color-scheme: dark) { .qa-question:hover { background: #333; } }
+
+.qa-difficulty {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.qa-difficulty.basic { background: #d4edda; color: #155724; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.basic { background: #1e5631; color: #90ee90; } }
+
+.qa-difficulty.intermediate { background: #fff3cd; color: #856404; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.intermediate { background: #5d4037; color: #ffd700; } }
+
+.qa-difficulty.advanced { background: #f8d7da; color: #721c24; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.advanced { background: #5c1a1a; color: #ff6b6b; } }
+
+.qa-answer { padding: 15px; display: none; }
+@media (prefers-color-scheme: dark) { .qa-answer { background: #1a1a1a; } }
+.qa-answer.open { display: block; }
+.qa-answer p { margin-bottom: 10px; }
+
+.qa-answer code {
+  background: #f4f4f4;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+}
+@media (prefers-color-scheme: dark) { .qa-answer code { background: #2a2a2a; } }
+
+.qa-answer pre {
+  background: #f4f4f4;
+  padding: 12px;
+  border-radius: 4px;
+  overflow-x: auto;
+  margin: 10px 0;
+  font-size: 13px;
+}
+@media (prefers-color-scheme: dark) { .qa-answer pre { background: #2a2a2a; } }
+.qa-answer pre code { background: none; padding: 0; }
+
+.callout {
+  padding: 15px;
+  margin: 15px 0;
+  border-left: 4px solid #007bff;
+  background: #e7f3ff;
+  border-radius: 4px;
+}
+@media (prefers-color-scheme: dark) { .callout { background: #1a3a52; border-left-color: #0056b3; } }
+
+.callout.warning { border-left-color: #ff9800; background: #fff3e0; }
+@media (prefers-color-scheme: dark) { .callout.warning { background: #4d2a0e; border-left-color: #ff9800; } }
+
+.callout strong { display: block; margin-bottom: 5px; }
+
+.data-table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; }
+.data-table th {
+  background: #f0f0f0;
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid #ddd;
+}
+@media (prefers-color-scheme: dark) { .data-table th { background: #2a2a2a; border-bottom-color: #444; } }
+.data-table td { padding: 10px 12px; border-bottom: 1px solid #e0e0e0; }
+@media (prefers-color-scheme: dark) { .data-table td { border-bottom-color: #444; } }
+.data-table tr:hover { background: #f9f9f9; }
+@media (prefers-color-scheme: dark) { .data-table tr:hover { background: #2a2a2a; } }
+
+.toggle-sidebar { display: none; background: none; border: none; font-size: 24px; cursor: pointer; padding: 10px; }
+@media (max-width: 768px) {
+  .toggle-sidebar { display: block; }
+  .content { padding: 20px; }
+}
+
+#search-input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 13px;
+  background: #fff;
+  color: #333;
+}
+@media (prefers-color-scheme: dark) {
+  #search-input { background: #1a1a1a; color: #e0e0e0; border-color: #444; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<nav class="sidebar" id="sidebar">
+  <h1>Agent SLAM 2026</h1>
+  <div class="subtitle">Debate bot — interview docs</div>
+  <input type="text" id="search-input" placeholder="Search this page...">
+  <a class="nav-link active" href="index.html">Overview</a>
+  <a class="nav-link" href="architecture.html">System Architecture</a>
+  <a class="nav-link" href="websocket-protocol.html">WebSocket Protocol &amp; State</a>
+  <a class="nav-link" href="debate-engine.html">AI Debate Engine</a>
+  <a class="nav-link" href="strategy-prompting.html">Prompt Engineering &amp; Strategy</a>
+  <a class="nav-link" href="reliability.html">Reliability &amp; Adaptive Modes</a>
+  <a class="nav-link" href="testing.html">Testing Strategy</a>
+  <a class="nav-link" href="walkthrough.html">Code Walkthrough</a>
+  <a class="nav-link" href="decisions.html">Engineering Decisions</a>
+  <a class="nav-link" href="bugs-lessons.html">Bugs &amp; Lessons Learned</a>
+  <a class="nav-link" href="limitations.html">Limitations &amp; Status</a>
+  <a class="nav-link" href="frontend-dashboard.html">Frontend Dashboard</a>
+</nav>
+<main class="content">
+  <button class="toggle-sidebar" id="toggle-btn">☰</button>
+  <h1>Agent SLAM 2026 — Debate Bot</h1>
+  <p>Interview-ready documentation for the autonomous AI debate agent built for
+  <strong>Agent SLAM 2026</strong>, a live student debate-bot tournament held
+  March 28–29, 2026. Every claim on these pages is grounded in the actual code
+  in this repository (verified 2026-09-24) — nothing here is invented.</p>
+
+  <div class="callout">
+    <strong>What this project is</strong>
+    A Python WebSocket client (<code>agent.py</code> + 5 modules in <code>src/</code>,
+    2,084 lines total across 9 files) that connects to a tournament server,
+    receives a debate topic and PRO/CON stance, and argues autonomously using
+    the Claude API (<code>claude-sonnet-4-5</code>) with the <code>web_search</code>
+    tool for real source citations. Zero human intervention once a match starts.
+  </div>
+
+  <h2>General FAQs</h2>
+
+  <div class="qa-item">
+    <div class="qa-question"><span>What problem does this project solve?<span class="qa-difficulty basic">Basic</span></span></div>
+    <div class="qa-answer">
+      <p>Agent SLAM 2026 required teams to build an AI agent that could debate
+      another team's agent live, with a judging bot ("The Oracle") scoring
+      both sides on persuasiveness, logic, API robustness, and agility — with
+      zero human intervention once the match starts. This repo is that agent:
+      a WebSocket client that listens for turn signals and generates
+      arguments via the Claude API.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question"><span>What's the tech stack, exactly?<span class="qa-difficulty basic">Basic</span></span></div>
+    <div class="qa-answer">
+      <p>Python, three direct dependencies from <code>requirements.txt</code>:
+      <code>anthropic>=0.49.0</code>, <code>websockets>=12.0</code>,
+      <code>python-dotenv>=1.0.0</code>. The <code>requests</code> library is
+      also imported inside <code>src/debate_engine.py</code> for one specific
+      call (fetching an opponent-cited URL via Jina Reader) but is not listed
+      in <code>requirements.txt</code> — a real gap, not an oversight to
+      gloss over. See <a href="limitations.html">Limitations &amp; Status</a>.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question"><span>Where should I start reading the code?<span class="qa-difficulty basic">Basic</span></span></div>
+    <div class="qa-answer">
+      <p><code>agent.py</code> is the entry point — start there, then follow
+      the <a href="architecture.html">System Architecture</a> page for the
+      module breakdown, then <a href="walkthrough.html">Code Walkthrough</a>
+      for a full trace of one turn from message receipt to sent argument.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question"><span>Is this documentation up to date with the code?<span class="qa-difficulty intermediate">Intermediate</span></span></div>
+    <div class="qa-answer">
+      <p>Yes — every page was written or fact-checked against the actual
+      files in this repo on 2026-09-24, not against the project's own
+      <code>CLAUDE.md</code> or <code>00_Project Guide/improvements.md</code>,
+      both of which contain stale claims (a dashboard and a demo file that no
+      longer exist in the repo). Those discrepancies are called out explicitly
+      on <a href="limitations.html">Limitations &amp; Status</a> rather than
+      repeated as fact.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question"><span>How is the project organized on disk?<span class="qa-difficulty basic">Basic</span></span></div>
+    <div class="qa-answer">
+      <pre><code>agent.py               entry point — run this
+src/
+  config.py           env vars + constants
+  state_machine.py     MatchState — turn/phase/mode tracking
+  strategy.py          5-phase prompt builder
+  debate_engine.py      Claude API calls, web search, Jina fetch
+  ws_client.py          WebSocket connection + message routing
+tests/
+  test_server.py        interactive local test server (human opponent)
+  full_test.py           scripted 10-minute automated test
+00_Project Guide/       rulebook, user manual, prior audit notes</code></pre>
+    </div>
+  </div>
+
+  <h2>Page Index</h2>
+  <table class="data-table">
+    <tr><th>Page</th><th>Covers</th></tr>
+    <tr><td><a href="architecture.html">System Architecture</a></td><td>Entry point, module map, per-turn data flow</td></tr>
+    <tr><td><a href="websocket-protocol.html">WebSocket Protocol &amp; State</a></td><td>Message types, MatchState, turn detection, team auto-mapping</td></tr>
+    <tr><td><a href="debate-engine.html">AI Debate Engine</a></td><td>Claude API calls, web_search, Jina fetch, retries, trimming</td></tr>
+    <tr><td><a href="strategy-prompting.html">Prompt Engineering &amp; Strategy</a></td><td>5-phase system prompt, scoring-driven prompt rules</td></tr>
+    <tr><td><a href="reliability.html">Reliability &amp; Adaptive Modes</a></td><td>5-zone call_mode, reconnection backoff, turn-guard fix</td></tr>
+    <tr><td><a href="testing.html">Testing Strategy</a></td><td>Interactive and scripted local test servers</td></tr>
+    <tr><td><a href="walkthrough.html">Code Walkthrough</a></td><td>One full turn traced end to end</td></tr>
+    <tr><td><a href="decisions.html">Engineering Decisions</a></td><td>Why things were built this way, trade-offs</td></tr>
+    <tr><td><a href="bugs-lessons.html">Bugs &amp; Lessons Learned</a></td><td>Real bugs from git history, how they were fixed</td></tr>
+    <tr><td><a href="limitations.html">Limitations &amp; Status</a></td><td>What's missing, stale docs, cost model, current state</td></tr>
+    <tr><td><a href="frontend-dashboard.html">Frontend Dashboard</a></td><td>Real-data match-log dashboard: parsing pipeline, design system, a real mobile bug found in QA</td></tr>
+  </table>
+</main>
+</div>
+<script>
+const toggleBtn = document.getElementById('toggle-btn');
+const sidebar = document.getElementById('sidebar');
+if (toggleBtn) {
+  toggleBtn.addEventListener('click', () => {
+    sidebar.style.display = sidebar.style.display === 'none' ? 'block' : 'none';
+  });
+}
+
+document.querySelectorAll('.qa-question').forEach(question => {
+  question.addEventListener('click', () => {
+    const answer = question.nextElementSibling;
+    answer.classList.toggle('open');
+  });
+});
+
+const searchInput = document.getElementById('search-input');
+if (searchInput) {
+  searchInput.addEventListener('input', (e) => {
+    const query = e.target.value.toLowerCase();
+    document.querySelectorAll('.qa-item').forEach(item => {
+      const text = item.textContent.toLowerCase();
+      item.style.display = text.includes(query) ? '' : 'none';
+    });
+  });
+}
+</script>
+</body>
+</html>

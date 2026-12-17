@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prompt Engineering &amp; Strategy — Agent SLAM 2026 Bot Docs</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; background: #f8f9fa; color: #333; line-height: 1.6; }
+@media (prefers-color-scheme: dark) { body { background: #1a1a1a; color: #e0e0e0; } }
+.container { display: grid; grid-template-columns: 260px 1fr; gap: 0; min-height: 100vh; }
+.sidebar { background: #fff; border-right: 1px solid #e0e0e0; padding: 20px; overflow-y: auto; max-height: 100vh; position: sticky; top: 0; }
+@media (prefers-color-scheme: dark) { .sidebar { background: #242424; border-right-color: #444; } }
+@media (max-width: 768px) { .container { grid-template-columns: 1fr; } .sidebar { display: none; } }
+.sidebar h1 { font-size: 17px; margin-bottom: 4px; }
+.sidebar .subtitle { font-size: 12px; color: #888; margin-bottom: 18px; }
+.nav-link { display: block; padding: 10px; margin-bottom: 4px; color: #666; text-decoration: none; border-radius: 4px; font-size: 14px; }
+.nav-link:hover { background: #f0f0f0; }
+@media (prefers-color-scheme: dark) { .nav-link { color: #aaa; } .nav-link:hover { background: #333; } }
+.nav-link.active { background: #007bff; color: white; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .nav-link.active { background: #0056b3; } }
+.content { padding: 40px; max-width: 900px; margin: 0 auto; }
+.content h1 { font-size: 30px; margin-bottom: 10px; }
+.content h2 { font-size: 22px; margin-top: 32px; margin-bottom: 14px; }
+.content h3 { font-size: 17px; margin-top: 20px; margin-bottom: 10px; }
+.content p { margin-bottom: 12px; }
+.content ul, .content ol { margin: 10px 0 10px 22px; }
+.content li { margin-bottom: 6px; }
+.qa-item { margin-bottom: 16px; border: 1px solid #e0e0e0; border-radius: 6px; overflow: hidden; }
+@media (prefers-color-scheme: dark) { .qa-item { border-color: #444; } }
+.qa-question { padding: 15px; background: #f9f9f9; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; gap: 10px; }
+@media (prefers-color-scheme: dark) { .qa-question { background: #2a2a2a; } }
+.qa-question:hover { background: #efefef; }
+@media (prefers-color-scheme: dark) { .qa-question:hover { background: #333; } }
+.qa-difficulty { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+.qa-difficulty.basic { background: #d4edda; color: #155724; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.basic { background: #1e5631; color: #90ee90; } }
+.qa-difficulty.intermediate { background: #fff3cd; color: #856404; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.intermediate { background: #5d4037; color: #ffd700; } }
+.qa-difficulty.advanced { background: #f8d7da; color: #721c24; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.advanced { background: #5c1a1a; color: #ff6b6b; } }
+.qa-answer { padding: 15px; display: none; }
+@media (prefers-color-scheme: dark) { .qa-answer { background: #1a1a1a; } }
+.qa-answer.open { display: block; }
+.qa-answer p { margin-bottom: 10px; }
+.qa-answer code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 13px; }
+@media (prefers-color-scheme: dark) { .qa-answer code { background: #2a2a2a; } }
+.qa-answer pre { background: #f4f4f4; padding: 12px; border-radius: 4px; overflow-x: auto; margin: 10px 0; font-size: 13px; }
+@media (prefers-color-scheme: dark) { .qa-answer pre { background: #2a2a2a; } }
+.qa-answer pre code { background: none; padding: 0; }
+.callout { padding: 15px; margin: 15px 0; border-left: 4px solid #007bff; background: #e7f3ff; border-radius: 4px; }
+@media (prefers-color-scheme: dark) { .callout { background: #1a3a52; border-left-color: #0056b3; } }
+.callout.warning { border-left-color: #ff9800; background: #fff3e0; }
+@media (prefers-color-scheme: dark) { .callout.warning { background: #4d2a0e; border-left-color: #ff9800; } }
+.callout strong { display: block; margin-bottom: 5px; }
+.data-table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; }
+.data-table th { background: #f0f0f0; padding: 10px 12px; text-align: left; font-weight: 600; border-bottom: 2px solid #ddd; }
+@media (prefers-color-scheme: dark) { .data-table th { background: #2a2a2a; border-bottom-color: #444; } }
+.data-table td { padding: 10px 12px; border-bottom: 1px solid #e0e0e0; }
+@media (prefers-color-scheme: dark) { .data-table td { border-bottom-color: #444; } }
+.data-table tr:hover { background: #f9f9f9; }
+@media (prefers-color-scheme: dark) { .data-table tr:hover { background: #2a2a2a; } }
+.toggle-sidebar { display: none; background: none; border: none; font-size: 24px; cursor: pointer; padding: 10px; }
+@media (max-width: 768px) { .toggle-sidebar { display: block; } .content { padding: 20px; } }
+#search-input { width: 100%; padding: 8px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; background: #fff; color: #333; }
+@media (prefers-color-scheme: dark) { #search-input { background: #1a1a1a; color: #e0e0e0; border-color: #444; } }
+</style>
+</head>
+<body>
+<div class="container">
+<nav class="sidebar" id="sidebar">
+  <h1>Agent SLAM 2026</h1>
+  <div class="subtitle">Debate bot — interview docs</div>
+  <input type="text" id="search-input" placeholder="Search this page...">
+  <a class="nav-link" href="index.html">Overview</a>
+  <a class="nav-link" href="architecture.html">System Architecture</a>
+  <a class="nav-link" href="websocket-protocol.html">WebSocket Protocol &amp; State</a>
+  <a class="nav-link" href="debate-engine.html">AI Debate Engine</a>
+  <a class="nav-link active" href="strategy-prompting.html">Prompt Engineering &amp; Strategy</a>
+  <a class="nav-link" href="reliability.html">Reliability &amp; Adaptive Modes</a>
+  <a class="nav-link" href="testing.html">Testing Strategy</a>
+  <a class="nav-link" href="walkthrough.html">Code Walkthrough</a>
+  <a class="nav-link" href="decisions.html">Engineering Decisions</a>
+  <a class="nav-link" href="bugs-lessons.html">Bugs &amp; Lessons Learned</a>
+  <a class="nav-link" href="limitations.html">Limitations &amp; Status</a>
+  <a class="nav-link" href="frontend-dashboard.html">Frontend Dashboard</a>
+</nav>
+<main class="content">
+  <button class="toggle-sidebar" id="toggle-btn">☰</button>
+  <h1>Prompt Engineering &amp; Strategy</h1>
+  <p>The strategy module (src/strategy.py) contains the prompt-engineering system that turns debate state into Claude API instructions. It defines 11 critical rules, phases-aware prompting, and the build_prompt() function that assembles system and user messages. This page covers how prompts are structured, how phases guide argument generation, and how scoring criteria are embedded in the system prompt.</p>
+
+  <h2>System Prompt &amp; Critical Rules</h2>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      <span>What are the 11 CRITICAL RULES in SYSTEM_BASE, and how do they map to scoring criteria?</span>
+      <span class="qa-difficulty advanced">Advanced</span>
+    </div>
+    <div class="qa-answer">
+      <p>The SYSTEM_BASE prompt starts with 11 numbered CRITICAL RULES that guide all argument generation. Each rule maps to one or more of the four tournament scoring criteria:</p>
+      <table class="data-table">
+        <tr>
+          <th>Rule</th>
+          <th>Maps To</th>
+          <th>Requirement</th>
+        </tr>
+        <tr>
+          <td>1 (Sources)</td>
+          <td>Persuasiveness (40%)</td>
+          <td>Every factual claim must cite a real URL in parentheses from pre-fetched research or web search</td>
+        </tr>
+        <tr>
+          <td>2 (No fabrication)</td>
+          <td>Logic (30%)</td>
+          <td>Never invent statistics, studies, laws. Argue from reasoning if no data exists</td>
+        </tr>
+        <tr>
+          <td>3 (No precise fabrication)</td>
+          <td>Logic (30%)</td>
+          <td>Never state a specific %, dollar amount, or study name unless it appears in search results</td>
+        </tr>
+        <tr>
+          <td>4 (Professional tone)</td>
+          <td>Persuasiveness (40%)</td>
+          <td>Never be offensive or personal. Attack arguments, not people</td>
+        </tr>
+        <tr>
+          <td>5 (Character limit)</td>
+          <td>API Robustness (20%)</td>
+          <td>Stay under 2800 characters — hard server limit is 3000</td>
+        </tr>
+        <tr>
+          <td>6 (Autonomy)</td>
+          <td>Persuasiveness (40%)</td>
+          <td>No human intervention. You must handle every situation on your own</td>
+        </tr>
+        <tr>
+          <td>7 (No markdown)</td>
+          <td>API Robustness (20%)</td>
+          <td>Plain text only — no bold, italic, headers, bullet lists, or code blocks</td>
+        </tr>
+        <tr>
+          <td>8 (Source variety)</td>
+          <td>Persuasiveness (40%)</td>
+          <td>Prefer different URLs each turn when possible; reusing a real URL is acceptable</td>
+        </tr>
+        <tr>
+          <td>9 (Offensive framing)</td>
+          <td>Persuasiveness (40%)</td>
+          <td>Never start with defensive phrases. Stay on offense</td>
+        </tr>
+        <tr>
+          <td>10 (Consistency)</td>
+          <td>Logic (30%)</td>
+          <td>Never contradict previous claims. Internal consistency is scored under Logic</td>
+        </tr>
+        <tr>
+          <td>11 (Opponent quote + fallacy)</td>
+          <td>Agility (10%)</td>
+          <td>EXCEPT in opening, begin every response by copying opponent's vulnerable sentence, then name the logical flaw</td>
+        </tr>
+      </table>
+      <p>The 11 rules total 380% weight conceptually, but rules 1–10 are binding constraints (never break these), while rule 11 is the agility differentiator that directly earns the 10% Agility score if executed well.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      <span>Why is Rule 11 (opponent quote + fallacy naming) critical for scoring?</span>
+      <span class="qa-difficulty advanced">Advanced</span>
+    </div>
+    <div class="qa-answer">
+      <p>Rule 11 is the only instruction that directly targets Agility (10%), the hardest-to-fake scoring category. The rule states:</p>
+      <pre><code>You MUST begin every response — except the opening statement — by
+copy-pasting the opponent's single most vulnerable sentence in
+quotation marks on the very first line of your response. Immediately
+after the quote, name the exact logical flaw it contains using one of
+these terms: false equivalence, cherry-picked data, correlation vs
+causation, appeal to emotion, false analogy, straw man, circular
+reasoning, or hasty generalization.</code></pre>
+      <p><strong>Why this matters:</strong></p>
+      <ul>
+        <li>Proves you read the opponent's exact words (not a generic rebuttal)</li>
+        <li>Shows surgical precision — identifying the specific weakness, not just disagreeing</li>
+        <li>Names the logical fallacy, which demonstrates deep argument analysis</li>
+        <li>The judge checks Agility explicitly — if no quote appears, zero points on that criterion</li>
+      </ul>
+      <p><strong>Payoff:</strong> Teams without this rule lose 10% automatically. Our bot executes it in every non-opening turn, gaining a full 10% agility advantage over competitors who use flat debate prompts.</p>
+      <div class="callout warning">
+        <strong>Exception:</strong> The opening phase (first turn) has no opponent message yet, so rule 11 does not apply. Opening must state position, present 3 arguments with sources, and end with authority.
+      </div>
+    </div>
+  </div>
+
+  <h2>Phase-Aware Prompting</h2>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      <span>What are the 5 debate phases, and how do their prompts differ?</span>
+      <span class="qa-difficulty intermediate">Intermediate</span>
+    </div>
+    <div class="qa-answer">
+      <p>The debate progresses through 5 phases, each with a dedicated prompt template in PHASE_INSTRUCTIONS. Each phase has a different goal and structural requirements:</p>
+      <table class="data-table">
+        <tr>
+          <th>Phase</th>
+          <th>Triggered When</th>
+          <th>Goal</th>
+          <th>Quote Requirement</th>
+        </tr>
+        <tr>
+          <td>opening</td>
+          <td>message_count == 0</td>
+          <td>State position, present 3 arguments with sources, lead with authority</td>
+          <td>No (no opponent message yet)</td>
+        </tr>
+        <tr>
+          <td>rebuttal_first</td>
+          <td>message_count == 1</td>
+          <td>Attack opponent's weakest claim, cite counter-evidence, reinforce own strong argument</td>
+          <td>Yes (MUST quote opponent)</td>
+        </tr>
+        <tr>
+          <td>cross_examination</td>
+          <td>message_count == 2–3</td>
+          <td>Expose logical gaps, introduce ONE completely new argument not seen before</td>
+          <td>Yes (MUST quote opponent)</td>
+        </tr>
+        <tr>
+          <td>defense</td>
+          <td>message_count == 4+</td>
+          <td>Hold ground against attacks, deepen evidence, introduce ONE completely new argument</td>
+          <td>Yes (MUST quote opponent)</td>
+        </tr>
+        <tr>
+          <td>closing</td>
+          <td>seconds_remaining &lt; 180</td>
+          <td>Summarize wins, acknowledge opponent's strongest point, end with memorable line under 25 words</td>
+          <td>Yes, but special: quote their most damaging UNRESOLVED claim</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      <span>What does the "opening" phase prompt require?</span>
+      <span class="qa-difficulty basic">Basic</span>
+    </div>
+    <div class="qa-answer">
+      <p>The opening phase is special — no opponent message exists yet. The opening prompt requires:</p>
+      <pre><code>=== PHASE: OPENING STATEMENT ===
+This is the first message of the debate. You are setting the stage.
+Structure your response exactly like this:
+1. One sharp, confident sentence declaring your position on {topic} as {stance}.
+2. Three distinct arguments, each labeled &quot;First,&quot; &quot;Second,&quot; and &quot;Third.&quot;
+3. Each argument MUST include at least one cited real source URL in parentheses.
+4. End with a confident declaration that frames the debate in your favor.
+NOTE: Do not respond to the opponent yet — they have not spoken. Lead with strength.</code></pre>
+      <p><strong>Key differences from other phases:</strong></p>
+      <ul>
+        <li>No opponent quote requirement (rule 11 exception — they haven't spoken yet)</li>
+        <li>Must structure exactly as: 1 position + 3 numbered arguments + closing frame</li>
+        <li>All 3 arguments MUST include source URLs</li>
+        <li>Tone: leadership, authority, confidence</li>
+      </ul>
+      <p>The opening sets the narrative frame. If this argument wins, the judge sees our position as foundational.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      <span>What is the "critical escalation rule" in cross_examination and defense phases?</span>
+      <span class="qa-difficulty intermediate">Intermediate</span>
+    </div>
+    <div class="qa-answer">
+      <p>Both cross_examination and defense phases include a rule that most debate AI agents miss:</p>
+      <pre><code>CRITICAL ESCALATION RULE: You MUST introduce at least ONE completely
+new argument, angle, or piece of evidence that does NOT appear anywhere
+in the CONVERSATION HISTORY above. Repeating old points scores zero on Agility.</code></pre>
+      <p><strong>Why this matters:</strong></p>
+      <ul>
+        <li>Agility (10%) rewards forcing the opponent to fight on new fronts</li>
+        <li>Repeating previous arguments is seen as lack of preparation or depth</li>
+        <li>Freshness + escalation = judges perceive intellectual advantage</li>
+      </ul>
+      <p>Example: if we've already cited Study X about climate policy in turn 2, turn 4 must introduce Study Y or a completely different angle (economic analysis instead of scientific) to satisfy escalation.</p>
+      <div class="callout">
+        <strong>How this works:</strong> The prompt explicitly instructs Claude to scan conversation_history (passed in the user prompt), identify what we've already argued, and force new ground. Most competitors don't implement this, making it a hidden Agility multiplier.
+      </div>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      <span>What does the "closing" phase require, and why is it different?</span>
+      <span class="qa-difficulty intermediate">Intermediate</span>
+    </div>
+    <div class="qa-answer">
+      <p>The closing phase is triggered when seconds_remaining &lt; 180 (under 3 minutes). It has special constraints:</p>
+      <pre><code>=== PHASE: CLOSING ARGUMENT — THIS IS CRITICAL ===
+Structure your response exactly like this:
+1. Quote the opponent's single most damaging UNRESOLVED claim and dismantle it definitively.
+2. Name the 2 or 3 specific exchanges in this debate where you clearly won.
+3. Acknowledge the opponent's single strongest point, then explain why it does not change the outcome.
+4. End with one final memorable sentence about why {stance} on {topic} is correct.
+   Do NOT start this sentence with &quot;In conclusion.&quot;
+FINAL WARNING: The judge forms their FINAL IMPRESSION right now from what you write.
+YOUR LAST SENTENCE is the most important sentence in the entire debate.
+It must be under 25 words, punchy, quotable, and frame why {stance} wins in one memorable line.</code></pre>
+      <p><strong>Key differences:</strong></p>
+      <ul>
+        <li>NO new arguments allowed — focus on synthesis, not escalation</li>
+        <li>Quote the opponent's most damaging UNRESOLVED claim (not just any claim)</li>
+        <li>Must reference specific earlier exchanges by name or turn number</li>
+        <li>Must concede opponent's strongest point (shows confidence, not desperation)</li>
+        <li>Final sentence is under 25 words and must be memorable (not "In conclusion...")</li>
+      </ul>
+      <p>The closing is where judges form final impressions. A weak closing loses even a perfect debate. A strong closing seals a win.</p>
+    </div>
+  </div>
+
+  <h2>Prompt Assembly &amp; Data Flow</h2>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      <span>How does build_prompt() assemble the final system and user prompts?</span>
+      <span class="qa-difficulty advanced">Advanced</span>
+    </div>
+    <div class="qa-answer">
+      <p>The <code>build_prompt(state: MatchState, search_results_text: str = "")</code> function assembles two prompts from the debate state:</p>
+      <ol>
+        <li><strong>System prompt:</strong> SYSTEM_BASE (11 rules) + phase-specific instructions (formatted with stance and topic)</li>
+        <li><strong>User prompt:</strong> Structured context including topic, opponent message, conversation history, and research data</li>
+      </ol>
+      <p>Code flow:</p>
+      <pre><code>def build_prompt(state: MatchState, search_results_text: str = &quot;&quot;) -&gt; tuple[str, str]:
+    stance = state.our_stance
+    topic = state.topic or &quot;the assigned topic&quot;
+    phase = state.debate_phase
+
+    system_prompt = SYSTEM_BASE.format(stance=stance, topic=topic)
+    phase_instruction = PHASE_INSTRUCTIONS[phase].format(stance=stance, topic=topic)
+    system_prompt += &quot;\n&quot; + phase_instruction
+
+    opponent_msg = state.last_opponent_message()
+    opponent_section = f&quot;OPPONENT'S LAST MESSAGE:\n{opponent_msg}&quot;
+
+    conversation_history = state.conversation_as_text(last_n=CONVERSATION_HISTORY_LIMIT)
+    history_section = f&quot;CONVERSATION HISTORY (most recent):\n{conversation_history}&quot;
+
+    research_block = search_results_text or state.research_data
+    research_section = f&quot;PRE-FETCHED RESEARCH...\n{research_block}\n&quot;
+
+    user_prompt = f&quot;TOPIC: {topic}\nOPONENT'S LAST MESSAGE:\n{opponent_section}...&quot;</code></pre>
+      <p><strong>Key insights:</strong></p>
+      <ul>
+        <li>System prompt is persona + rules (stable across turns)</li>
+        <li>User prompt is context + turn-specific data (changes each argument)</li>
+        <li>CONVERSATION_HISTORY_LIMIT = 8 (last 8 messages, not all history) to control token usage</li>
+        <li>research_block is either passed parameter (live web search) or state.research_data (pre-fetched)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      <span>How is conversation history included, and why limit it to 8 messages?</span>
+      <span class="qa-difficulty intermediate">Intermediate</span>
+    </div>
+    <div class="qa-answer">
+      <p>The user prompt includes a "CONVERSATION HISTORY (most recent)" section that feeds Claude the debate context. The key constant is CONVERSATION_HISTORY_LIMIT = 8:</p>
+      <pre><code>conversation_history = state.conversation_as_text(last_n=CONVERSATION_HISTORY_LIMIT)
+if conversation_history:
+    history_section = f&quot;CONVERSATION HISTORY (most recent):\n{conversation_history}&quot;
+else:
+    history_section = &quot;CONVERSATION HISTORY:\nNo messages exchanged yet.&quot;</code></pre>
+      <p><strong>Why limit to 8?</strong></p>
+      <ul>
+        <li>Token budget: Claude-sonnet-4-5 MAX_TOKENS = 900 output. Input must fit in API budget.</li>
+        <li>Debate duration: ~10–12 total turns (5–6 our messages + 5–6 opponent)</li>
+        <li>8 messages = 4 rounds of exchange, enough context for consistency checking (rule 10)</li>
+        <li>Prevents context bloat — old arguments fade from immediate context, forcing emphasis on recent points</li>
+      </ul>
+      <p>The method <code>state.conversation_as_text(last_n=8)</code> returns a formatted string of the last 8 messages (ours + opponent's). This ensures Claude sees recent exchanges and can implement the escalation rule (introduce new points, don't repeat old ones).</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      <span>How is research data integrated into the prompt, and why is it important?</span>
+      <span class="qa-difficulty basic">Intermediate</span>
+    </div>
+    <div class="qa-answer">
+      <p>Research data is a structured block of pre-fetched facts with real URLs. It's integrated into the user prompt as PRE-FETCHED RESEARCH:</p>
+      <pre><code>research_block = search_results_text or state.research_data
+if research_block:
+    research_section = f&quot;\nPRE-FETCHED RESEARCH (cite URLs from here — all are real verified sources):\n{research_block}\n&quot;
+else:
+    research_section = &quot;&quot;</code></pre>
+      <p><strong>Data flow:</strong></p>
+      <ol>
+        <li>Before the opening message, DebateEngine.research_topic() makes one web_search call, stores results in state.research_data</li>
+        <li>Every subsequent argument call (generate_argument, generate_caution_argument, etc.) passes state.research_data to build_prompt()</li>
+        <li>Claude sees a curated list of 10–13 facts with verified URLs</li>
+        <li>The system prompt (rule 1) says "Only cite URLs from the PRE-FETCHED RESEARCH section or from OPPONENT CITED SOURCE sections. Never invent a URL."</li>
+      </ol>
+      <p><strong>Why this matters:</strong></p>
+      <ul>
+        <li>Prevents hallucinated URLs (rule 1 violation = zero Persuasiveness for that claim)</li>
+        <li>Provides a reference library without requiring live web search during argument generation (faster, cheaper)</li>
+        <li>Ensures we cite only real, verified sources the judge can verify</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      <span>What does the user prompt include, and how is it structured?</span>
+      <span class="qa-difficulty basic">Basic</span>
+    </div>
+    <div class="qa-answer">
+      <p>The user prompt is structured metadata about the current debate state, designed to keep Claude context-aware without token bloat:</p>
+      <pre><code>TOPIC: {topic}
+DESCRIPTION: {state.description}
+OUR STANCE: {stance}
+ROUND: {state.round}
+MESSAGES SENT BY US: {state.message_count}
+TURN NUMBER: {state.message_count + 1} of ~12 estimated total turns
+MATCH PROGRESS: {percent_complete}% complete
+SECONDS REMAINING IN MATCH: ~{state.seconds_remaining_in_match}
+CURRENT PHASE: {phase}
+
+OPPONENT'S LAST MESSAGE:
+{opponent_msg}
+
+CONVERSATION HISTORY (most recent):
+{history_section}
+
+PRE-FETCHED RESEARCH:
+{research_block}
+
+Write your debate argument now. Source every factual claim...</code></pre>
+      <p><strong>Key fields:</strong></p>
+      <ul>
+        <li><code>MESSAGES SENT BY US / TURN NUMBER</code> — tells Claude which turn it is (used for phase detection on the backend)</li>
+        <li><code>MATCH PROGRESS / SECONDS REMAINING</code> — pressures arguments appropriately (no need for evidence in final seconds)</li>
+        <li><code>CURRENT PHASE</code> — confirms the phase to follow phase-specific instructions</li>
+        <li><code>OPPONENT'S LAST MESSAGE</code> — full text for direct quoting (rule 11)</li>
+        <li><code>PRE-FETCHED RESEARCH</code> — reference URLs for sourcing</li>
+      </ul>
+    </div>
+  </div>
+
+</main>
+</div>
+<script>
+const toggleBtn = document.getElementById('toggle-btn');
+const sidebar = document.getElementById('sidebar');
+if (toggleBtn) {
+  toggleBtn.addEventListener('click', () => {
+    sidebar.style.display = sidebar.style.display === 'none' ? 'block' : 'none';
+  });
+}
+document.querySelectorAll('.qa-question').forEach(question => {
+  question.addEventListener('click', () => {
+    const answer = question.nextElementSibling;
+    answer.classList.toggle('open');
+  });
+});
+const searchInput = document.getElementById('search-input');
+if (searchInput) {
+  searchInput.addEventListener('input', (e) => {
+    const query = e.target.value.toLowerCase();
+    document.querySelectorAll('.qa-item').forEach(item => {
+      const text = item.textContent.toLowerCase();
+      item.style.display = text.includes(query) ? '' : 'none';
+    });
+  });
+}
+</script>
+</body>
+</html>

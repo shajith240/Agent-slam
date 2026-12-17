@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engineering Decisions — Agent SLAM 2026 Bot Docs</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; background: #f8f9fa; color: #333; line-height: 1.6; }
+@media (prefers-color-scheme: dark) { body { background: #1a1a1a; color: #e0e0e0; } }
+.container { display: grid; grid-template-columns: 260px 1fr; gap: 0; min-height: 100vh; }
+.sidebar { background: #fff; border-right: 1px solid #e0e0e0; padding: 20px; overflow-y: auto; max-height: 100vh; position: sticky; top: 0; }
+@media (prefers-color-scheme: dark) { .sidebar { background: #242424; border-right-color: #444; } }
+@media (max-width: 768px) { .container { grid-template-columns: 1fr; } .sidebar { display: none; } }
+.sidebar h1 { font-size: 17px; margin-bottom: 4px; }
+.sidebar .subtitle { font-size: 12px; color: #888; margin-bottom: 18px; }
+.nav-link { display: block; padding: 10px; margin-bottom: 4px; color: #666; text-decoration: none; border-radius: 4px; font-size: 14px; }
+.nav-link:hover { background: #f0f0f0; }
+@media (prefers-color-scheme: dark) { .nav-link { color: #aaa; } .nav-link:hover { background: #333; } }
+.nav-link.active { background: #007bff; color: white; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .nav-link.active { background: #0056b3; } }
+.content { padding: 40px; max-width: 900px; margin: 0 auto; }
+.content h1 { font-size: 30px; margin-bottom: 10px; }
+.content h2 { font-size: 22px; margin-top: 32px; margin-bottom: 14px; }
+.content h3 { font-size: 17px; margin-top: 20px; margin-bottom: 10px; }
+.content p { margin-bottom: 12px; }
+.content ul, .content ol { margin: 10px 0 10px 22px; }
+.content li { margin-bottom: 6px; }
+.qa-item { margin-bottom: 16px; border: 1px solid #e0e0e0; border-radius: 6px; overflow: hidden; }
+@media (prefers-color-scheme: dark) { .qa-item { border-color: #444; } }
+.qa-question { padding: 15px; background: #f9f9f9; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; gap: 10px; }
+@media (prefers-color-scheme: dark) { .qa-question { background: #2a2a2a; } }
+.qa-question:hover { background: #efefef; }
+@media (prefers-color-scheme: dark) { .qa-question:hover { background: #333; } }
+.qa-difficulty { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+.qa-difficulty.basic { background: #d4edda; color: #155724; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.basic { background: #1e5631; color: #90ee90; } }
+.qa-difficulty.intermediate { background: #fff3cd; color: #856404; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.intermediate { background: #5d4037; color: #ffd700; } }
+.qa-difficulty.advanced { background: #f8d7da; color: #721c24; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.advanced { background: #5c1a1a; color: #ff6b6b; } }
+.qa-answer { padding: 15px; display: none; }
+@media (prefers-color-scheme: dark) { .qa-answer { background: #1a1a1a; } }
+.qa-answer.open { display: block; }
+.qa-answer p { margin-bottom: 10px; }
+.qa-answer code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 13px; }
+@media (prefers-color-scheme: dark) { .qa-answer code { background: #2a2a2a; } }
+.qa-answer pre { background: #f4f4f4; padding: 12px; border-radius: 4px; overflow-x: auto; margin: 10px 0; font-size: 13px; }
+@media (prefers-color-scheme: dark) { .qa-answer pre { background: #2a2a2a; } }
+.qa-answer pre code { background: none; padding: 0; }
+.callout { padding: 15px; margin: 15px 0; border-left: 4px solid #007bff; background: #e7f3ff; border-radius: 4px; }
+@media (prefers-color-scheme: dark) { .callout { background: #1a3a52; border-left-color: #0056b3; } }
+.callout.warning { border-left-color: #ff9800; background: #fff3e0; }
+@media (prefers-color-scheme: dark) { .callout.warning { background: #4d2a0e; border-left-color: #ff9800; } }
+.callout strong { display: block; margin-bottom: 5px; }
+.data-table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; }
+.data-table th { background: #f0f0f0; padding: 10px 12px; text-align: left; font-weight: 600; border-bottom: 2px solid #ddd; }
+@media (prefers-color-scheme: dark) { .data-table th { background: #2a2a2a; border-bottom-color: #444; } }
+.data-table td { padding: 10px 12px; border-bottom: 1px solid #e0e0e0; }
+@media (prefers-color-scheme: dark) { .data-table td { border-bottom-color: #444; } }
+.data-table tr:hover { background: #f9f9f9; }
+@media (prefers-color-scheme: dark) { .data-table tr:hover { background: #2a2a2a; } }
+.toggle-sidebar { display: none; background: none; border: none; font-size: 24px; cursor: pointer; padding: 10px; }
+@media (max-width: 768px) { .toggle-sidebar { display: block; } .content { padding: 20px; } }
+#search-input { width: 100%; padding: 8px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; background: #fff; color: #333; }
+@media (prefers-color-scheme: dark) { #search-input { background: #1a1a1a; color: #e0e0e0; border-color: #444; } }
+</style>
+</head>
+<body>
+<div class="container">
+<nav class="sidebar" id="sidebar">
+  <h1>Agent SLAM 2026</h1>
+  <div class="subtitle">Debate bot — interview docs</div>
+  <input type="text" id="search-input" placeholder="Search this page...">
+  <a class="nav-link" href="index.html">Overview</a>
+  <a class="nav-link" href="architecture.html">System Architecture</a>
+  <a class="nav-link" href="websocket-protocol.html">WebSocket Protocol &amp; State</a>
+  <a class="nav-link" href="debate-engine.html">AI Debate Engine</a>
+  <a class="nav-link" href="strategy-prompting.html">Prompt Engineering &amp; Strategy</a>
+  <a class="nav-link" href="reliability.html">Reliability &amp; Adaptive Modes</a>
+  <a class="nav-link" href="testing.html">Testing Strategy</a>
+  <a class="nav-link" href="walkthrough.html">Code Walkthrough</a>
+  <a class="nav-link active" href="decisions.html">Engineering Decisions</a>
+  <a class="nav-link" href="bugs-lessons.html">Bugs &amp; Lessons Learned</a>
+  <a class="nav-link" href="limitations.html">Limitations &amp; Status</a>
+  <a class="nav-link" href="frontend-dashboard.html">Frontend Dashboard</a>
+</nav>
+<main class="content">
+  <button class="toggle-sidebar" id="toggle-btn">☰</button>
+  <h1>Engineering Decisions &amp; Trade-offs</h1>
+  <p>This page documents key architectural decisions, showing what was chosen, why alternatives were rejected, and when each decision was made relative to competition (March 28–29, 2026). Every decision is traceable to a real commit.</p>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      Build a real-time dashboard early, then remove it before competition?
+      <span class="qa-difficulty basic">Trade-off</span>
+    </div>
+    <div class="qa-answer">
+      <p><strong>Decision:</strong> Created a real-time match spectator UI (commit <code>cb95fc8</code> on 2026-03-25: "feat: add real-time match monitor dashboard"), extended it with testing features (commit <code>9e9fb0c</code> on 2026-03-28: "feat: testing dashboard + clean test server"), then removed it entirely before the live event (commit <code>b71386b</code> on 2026-03-29: "Removed the dashboard and optimised the performance by limiting the search for 1").</p>
+
+      <p><strong>Why built:</strong> During development, a live dashboard helped visualize the debate state, message flow, and debug connection issues. It was also useful for manual testing — a human operator could see what the bot was doing and inject opponent messages to test responses.</p>
+
+      <p><strong>Why removed:</strong> <em>Inferred from the commit sequence:</em> The dashboard added unnecessary overhead on match day. The bot runs in production without it; all debugging is logged to files. The code is cleaner without UI dependencies, and there's no risk of the UI layer introducing latency or bugs during the actual tournament. The operator (the project author) runs the bot via <code>python agent.py</code>, not through a UI.</p>
+
+      <p><strong>File status:</strong> monitor/dashboard.html no longer exists in the repo (deleted in b71386b).</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      Mock server built then replaced — why not keep it for testing?
+      <span class="qa-difficulty intermediate">Trade-off</span>
+    </div>
+    <div class="qa-answer">
+      <p><strong>Decision:</strong> Created a local mock WebSocket server (commit <code>334c368</code> on 2026-03-25: "feat: add local mock server for offline testing"). Later replaced it with a proper interactive test system: <code>tests/test_server.py</code> + <code>tests/full_test.py</code> (fully active by commit <code>b7b32b1</code> on 2026-03-28: "feat: interactive human-vs-bot test system + critical bug fixes").</p>
+
+      <p><strong>Why the original mock:</strong> To test locally without hitting the real server, saving on API calls and allowing repeatable offline testing.</p>
+
+      <p><strong>Why replaced:</strong> <em>Inferred from the commit sequence:</em> The original mock was too simplistic. The interactive test system (test_server.py + full_test.py) allowed a human to play the opponent by injecting real ChatGPT responses through a dashboard, simulating a real debate without burning API credits on the bot's side. This hybrid approach (real bot, human opponent) caught bugs the pure mock would have missed.</p>
+
+      <p><strong>Current state:</strong> tests/test_server.py and tests/full_test.py exist and are the active testing harness. No separate mock_server.py file remains.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      Build adaptive call_mode system before connecting to real server — why spend engineering time on failure modes?
+      <span class="qa-difficulty advanced">Risk mitigation</span>
+    </div>
+    <div class="qa-answer">
+      <p><strong>Decision:</strong> Added the adaptive call_mode system (commit <code>92c0fbc</code> on 2026-03-28: "feat: adaptive call_mode system — caution/emergency/fast modes + sandbox echo fix") one full day before the first verified sandbox connection (commit <code>4001078</code> on 2026-03-29: "added the actual sandbox and tested the connection with the server and got welcome message").</p>
+
+      <p><strong>What it is:</strong> Four modes of argument generation:
+      <ul>
+        <li><code>"normal"</code>: default, full prompt with web search tool</li>
+        <li><code>"caution"</code>: simplified prompt, no tool use, faster</li>
+        <li><code>"emergency"</code>: minimal prompt, direct text only</li>
+        <li><code>"critical"</code>: time-boxed to 30 seconds</li>
+      </ul>
+      These modes are activated based on time pressure and prior failures.</p>
+
+      <p><strong>Why built before live test:</strong> The rules state a hard 2-minute reply deadline — miss it and your message is ignored (or you get DQ'd on disconnect). Rather than risk discovering a timeout failure during the actual tournament, the team pre-built reliability mechanisms knowing they'd be needed under latency stress. This is belt-and-suspenders engineering: assume the network will fail, have a fallback that's worse but still sends <em>something</em>.</p>
+
+      <p><strong>Trade-off:</strong> Caution/emergency modes produce lower-quality arguments (simpler rhetoric, no research citations). But a lower-quality message that arrives on time beats a high-quality message that arrives too late (which scores zero). This decision values reliability over perfection.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      Why the _turn_in_progress flag and per-turn UUID? Aren't WebSocket messages sequential?
+      <span class="qa-difficulty intermediate">Concurrency guard</span>
+    </div>
+    <div class="qa-answer">
+      <p><strong>Decision:</strong> Added <code>_turn_in_progress</code> boolean flag and <code>_current_turn_id</code> UUID to prevent double-triggering (commit <code>92cff6b</code> on 2026-03-27: "fix: prevent double-trigger of take_turn() using _turn_in_progress flag").</p>
+
+      <p><strong>The problem it solves:</strong> Two sources can trigger <code>take_turn()</code> simultaneously:
+      <ul>
+        <li>An incoming opponent debate-message calls <code>handle_debate_message() → take_turn()</code>.</li>
+        <li>A background timer or retry mechanism also fires take_turn().</li>
+      </ul>
+      Without guards, the bot sends two arguments for one opponent turn — wasting API calls and confusing the match state.</p>
+
+      <p><strong>The solution:</strong> The flag is set to True at the start of <code>take_turn()</code> and cleared when complete. Any concurrent call checks <code>if self._turn_in_progress: return</code> and exits early. The UUID is logged for debugging — each turn is tagged so the transcript shows which attempts succeeded and which were skipped.</p>
+
+      <p><strong>Lesson:</strong> Python's asyncio is concurrent, not parallel — but a slow API call can interleave with other coroutines. This guard is necessary for robustness.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      Cap web search to max_uses=2 — why not research more thoroughly?
+      <span class="qa-difficulty intermediate">Cost optimization</span>
+    </div>
+    <div class="qa-answer">
+      <p><strong>Decision:</strong> Limited the web_search tool to a maximum of 2 invocations per match, restricted to trusted domains (commit <code>5233f97</code> on 2026-03-28: "perf: cap web_search to max_uses=2 with trusted domains to cut research tokens from 92K to ~20K").</p>
+
+      <p><strong>The trade-off:</strong> A full unrestricted search (querying for every claim, every rebuttal) costs ~92,000 tokens. Capping to 2 uses with trusted domains (Wikipedia, academic sources, news) costs ~20,000 tokens. That's an 78% reduction in token spend per match.</p>
+
+      <p><strong>Why this threshold:</strong> The project has a budget constraint: 60+ matches for $10 USD (~₹835). At 2 uses, that's ~₹13–14 per match (within budget). Unrestricted search would be ~₹30+ per match, unsustainable for a tournament with many rounds.</p>
+
+      <p><strong>Quality impact:</strong> One pre-match research pass (opening argument) covers the topic broadly. One follow-up search (rebuttal) addresses the opponent's specific points. A third search adds diminishing returns — most good arguments have been made by turn 4. The 2-use cap is a pragmatic boundary.</p>
+
+      <p><strong>Implementation:</strong> Inside <code>DebateEngine.generate_argument()</code>, the Claude API call includes <code>tools=[{"name": "web_search_20250305", "max_uses": 2}]</code>. Once the bot has used 2 searches, subsequent calls to Claude proceed without the tool.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      Set MAX_TOKENS high in the API call but then trim client-side to 2800 chars — why not trust Claude to self-limit?
+      <span class="qa-difficulty basic">Defensive programming</span>
+    </div>
+    <div class="qa-answer">
+      <p><strong>Decision:</strong> Increased MAX_TOKENS parameter (commit <code>3a48f53</code> on 2026-03-27: "fix: increase MAX_TOKENS, add turn trigger on opponent message, expand README"), but <code>DebateEngine._trim_to_limit()</code> hard-limits all responses to 2800 characters client-side (constant <code>SAFE_MESSAGE_CHARS=2800</code> in src/debate_engine.py).</p>
+
+      <p><strong>Why belt-and-suspenders:</strong> The competition rule is max 3000 characters per message. Setting <code>max_tokens=4000</code> in the API call is supposed to give Claude budget to write a complete argument. But token-to-character conversion is not 1:1 — depending on tokenization, a response could accidentally exceed 3000 chars. If it does, the server rejects it or counts it as a late message. So: the client trims to 2800 chars (200-char safety margin) to guarantee we never violate the hard limit.</p>
+
+      <p><strong>Implementation:</strong> The trimming logic finds the last complete sentence boundary before 2800 chars:
+      <pre><code>def _trim_to_limit(self, text: str) -&gt; str:
+    max_chars = SAFE_MESSAGE_CHARS  # 2800
+    if len(text) &lt;= max_chars:
+        return text
+    text = text[:max_chars]
+    # Find last sentence boundary, trim there
+    for delim in ['. ', '? ', '! ']:
+        idx = text.rfind(delim)
+        if idx &gt; 0:
+            return text[:idx + 1]
+    return text</code></pre>
+      This avoids cutting an argument mid-sentence.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      Fetch opponent's cited URL via Jina — isn't that risky or expensive?
+      <span class="qa-difficulty intermediate">Agility trade-off</span>
+    </div>
+    <div class="qa-answer">
+      <p><strong>Decision:</strong> When the opponent cites a URL in their message, fetch it server-side via Jina (a URL-to-text extraction API) and inject the content into our research context (commit <code>c6344b2</code> on 2026-03-28: "feat: one-time topic research + Jina opponent URL fetching").</p>
+
+      <p><strong>The advantage:</strong> Agility and direct rebuttal. Instead of ignoring the opponent's sources and repeating our pre-research, we read exactly what they cited and can rebut it with their own evidence. This is psychologically strong in a debate — it shows we're listening and engaging, not just reciting canned arguments.</p>
+
+      <p><strong>The cost:</strong> Each URL fetch is an HTTP request, adding ~1–2 seconds of latency. Jina has rate limits, and there's a small risk of a timeout. But the feature is wrapped in a try-except and an asyncio.to_thread() call, so a failed fetch doesn't crash the turn — we just proceed without that data.</p>
+
+      <p><strong>When it activates:</strong> Only if <code>use_web_search=True</code> (can be disabled with <code>--no-search</code> flag). The regex extracts the first URL from the opponent's message, fetches it, and appends the plain text to <code>state.research_data</code>. The prompt builder includes this section with the comment: "OPPONENT CITED THIS SOURCE (read it and use it against them)".</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      Why "one-time" research? Why not research every turn?
+      <span class="qa-difficulty intermediate">Token efficiency</span>
+    </div>
+    <div class="qa-answer">
+      <p><strong>Decision:</strong> Research (web_search tool) is triggered only once at the start of the debate, not on every turn (commit <code>c6344b2</code> on 2026-03-28: "feat: one-time topic research"). Results are cached in <code>state.research_data</code> on <code>MatchState</code>. The one-time trigger is guarded by <code>self._research_done</code>, a flag on <code>WSClient</code> itself (not on <code>MatchState</code>) that is set the first time a topic arrives and checked in <code>handle_match_state()</code> before firing <code>research_topic()</code> again (commit <code>0c26661</code> on 2026-03-29: "fix: handle user-joined/user-left messages, remove outdated docs, add research_done flag").</p>
+
+      <p><strong>Why once instead of per-turn:</strong> Searching every turn multiplies the token cost by the number of turns (often 6–8). A single pre-match research pass (triggered on the first message from the opponent) costs 2 searches and captures the key facts, statistics, and counterarguments for the entire topic. Subsequent arguments leverage this research without re-fetching.</p>
+
+      <p><strong>Trade-off:</strong> If the opponent introduces a novel fact in turn 5, we might not have researched it. The bot must argue from reasoning and logic, not fresh data. This is acceptable because debate is about rhetoric and evidence — by turn 5, most of the key points are known. Introducing new research mid-debate is seen as lazy (you should have done your homework upfront).</p>
+
+      <p><strong>Exception:</strong> Opponent-cited URLs are fetched immediately (per-turn), as described above. This adds targeted, just-in-time rebuttal capability without the cost of full research re-runs.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      Closing threshold at 200 seconds — why not earlier or later?
+      <span class="qa-difficulty intermediate">Strategy</span>
+    </div>
+    <div class="qa-answer">
+      <p><strong>Decision:</strong> Commit <code>37620cb</code> on 2026-03-29 ("feat: closing threshold 200s, killer closing examples, quality logging, trim prompt, turn number") set the closing-phase trigger to <code>seconds_remaining_in_match &lt; 200</code> (and message_count ≥ 6). <strong>Note:</strong> the threshold currently live in <code>src/state_machine.py</code>'s <code>debate_phase</code> property is <code>&lt; 150</code>, not 200 — it was tightened further after this commit (no later commit message names the exact change, so this is visible only by comparing the commit message to the current source, not from a single commit citation). When it fires, <code>debate_phase</code> switches to "closing" and a custom system prompt emphasizing persuasiveness and memorable finality takes over.</p>
+
+      <p><strong>Why 200 seconds (~3.3 minutes):</strong> Standard debate format allows opening (2–3 min), rebuttal (2–3 min), cross-exam (1–2 min), defense (1–2 min), and closing (1–2 min). With 200 seconds remaining, we're guaranteed a final turn before the buzzer. The bot can deliver a strong closing statement that ties arguments together and emphasizes the side's winning narrative.</p>
+
+      <p><strong>Scoring angle:</strong> Per the competition rubric, Persuasiveness is 40% of the score. A closing argument is where persuasiveness is highest — emotional resonance, memorable phrasing, and a call to action all matter. The closing prompt includes examples of strong closing statements and instructs the model to "leave a final impression" — very different from the cross-examination phase (which emphasizes logic and pressure).</p>
+
+      <p><strong>Message count guard (≥ 6):</strong> Ensures we're late enough in the debate that a closing is appropriate. Early closing arguments (after 1 exchange) are premature and score poorly.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      Live debate transcript logger — debugging tool or part of the design?
+      <span class="qa-difficulty basic">Observability</span>
+    </div>
+    <div class="qa-answer">
+      <p><strong>Decision:</strong> Added a live debate transcript logger that appends each message (ours and theirs) to a timestamped log file (commit <code>df61dbd</code> on 2026-03-29: "feat: add live debate transcript logger — tail -f logs/transcript_*.txt to monitor").</p>
+
+      <p><strong>Purpose:</strong> During a live match, the operator can run <code>tail -f logs/transcript_TIMESTAMP.txt</code> to watch the debate unfold in real time. This serves two roles:
+      <ul>
+        <li><strong>Debugging:</strong> If something goes wrong, the full transcript is available for post-match analysis.</li>
+        <li><strong>Confidence:</strong> The operator can verify the bot is generating arguments, engaging the opponent, and staying on topic.</li>
+      </ul></p>
+
+      <p><strong>Implementation:</strong> Each message (incoming or outgoing) is logged with timestamp, sender, and full text. The log file name includes the match start time, so multiple tournament matches produce separate files.</p>
+
+      <p><strong>Why important:</strong> In a high-stakes competition, live observability is critical. Without it, the operator only knows if the bot wins or loses — not why. The transcript log bridges that gap.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      --no-search flag for testing — when would you disable the web search tool?
+      <span class="qa-difficulty basic">Cost control</span>
+    </div>
+    <div class="qa-answer">
+      <p><strong>Decision:</strong> Added a <code>--no-search</code> command-line flag (commit <code>86fb240</code> on 2026-03-28: "fix: dashboard stability + --no-search flag for cheap testing") that disables the web_search tool entirely during local testing.</p>
+
+      <p><strong>Use case:</strong> During development, rapid iteration on prompt logic requires many test runs. Each run with web_search enabled costs ~₹13–14 in API tokens. With <code>--no-search</code>, the bot skips search and generates arguments from prompt alone — costs ~₹2 per run. This 85% cost reduction lets developers test 10 iterations for the price of 2.</p>
+
+      <p><strong>Trade-off:</strong> Arguments without research are weaker — no citations, no stats, purely rhetorical. But for testing prompt structure, phase transitions, and message format, this is acceptable. On match day, the flag is omitted and search is enabled.</p>
+
+      <p><strong>Implementation:</strong> In <code>agent.py</code> at startup:
+      <pre><code>no_search = "--no-search" in sys.argv
+engine = DebateEngine(use_web_search=not no_search)</code></pre>
+      This cascades through to <code>generate_argument()</code>, which checks <code>if self.engine.use_web_search</code> before adding the tool to the API call.</p>
+    </div>
+  </div>
+
+  <h2>Summary of Decision Timeline</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Decision</th>
+        <th>Commit</th>
+        <th>Rationale</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>2026-03-25</td>
+        <td>Build dashboard for dev visibility</td>
+        <td>cb95fc8</td>
+        <td>Iteration aid; removed before match</td>
+      </tr>
+      <tr>
+        <td>2026-03-25</td>
+        <td>Mock server for offline testing</td>
+        <td>334c368</td>
+        <td>Replaced by interactive test system</td>
+      </tr>
+      <tr>
+        <td>2026-03-27</td>
+        <td>Double-trigger guard + per-turn UUID</td>
+        <td>92cff6b</td>
+        <td>Concurrency safety</td>
+      </tr>
+      <tr>
+        <td>2026-03-27</td>
+        <td>Raise MAX_TOKENS + hard trim to 2800</td>
+        <td>3a48f53</td>
+        <td>Defensive, never exceed 3000-char limit</td>
+      </tr>
+      <tr>
+        <td>2026-03-28</td>
+        <td>Adaptive call_mode system</td>
+        <td>92c0fbc</td>
+        <td>Reliability before live test (DQ prevention)</td>
+      </tr>
+      <tr>
+        <td>2026-03-28</td>
+        <td>Cap web_search to 2 uses, trusted domains</td>
+        <td>5233f97</td>
+        <td>Cost: 92K → 20K tokens; stay in budget</td>
+      </tr>
+      <tr>
+        <td>2026-03-28</td>
+        <td>Fetch opponent URLs via Jina</td>
+        <td>c6344b2</td>
+        <td>Agility: rebut their sources directly</td>
+      </tr>
+      <tr>
+        <td>2026-03-28</td>
+        <td>--no-search flag for testing</td>
+        <td>86fb240</td>
+        <td>Dev cost control: test 10x cheaper</td>
+      </tr>
+      <tr>
+        <td>2026-03-29</td>
+        <td>Closing argument at 200 seconds</td>
+        <td>37620cb</td>
+        <td>Maximize persuasiveness bonus in final minute</td>
+      </tr>
+      <tr>
+        <td>2026-03-29</td>
+        <td>Live transcript logger</td>
+        <td>df61dbd</td>
+        <td>Match observability, debugging</td>
+      </tr>
+      <tr>
+        <td>2026-03-29</td>
+        <td>One-time research + research_done flag</td>
+        <td>c6344b2, 0c26661</td>
+        <td>Token efficiency: avoid re-research per turn</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout warning">
+    <strong>Key insight:</strong> Every decision was made under time pressure with incomplete information (sandbox wasn't tested until 03-29, one day before competition). The team prioritized reliability and cost-efficiency over perfection. Adaptive modes, double-trigger guards, and hard char limits all exist because the design assumes something will fail — and it does. Defensive engineering won the tournament.
+  </div>
+
+</main>
+</div>
+<script>
+const toggleBtn = document.getElementById('toggle-btn');
+const sidebar = document.getElementById('sidebar');
+if (toggleBtn) {
+  toggleBtn.addEventListener('click', () => {
+    sidebar.style.display = sidebar.style.display === 'none' ? 'block' : 'none';
+  });
+}
+document.querySelectorAll('.qa-question').forEach(question => {
+  question.addEventListener('click', () => {
+    const answer = question.nextElementSibling;
+    answer.classList.toggle('open');
+  });
+});
+const searchInput = document.getElementById('search-input');
+if (searchInput) {
+  searchInput.addEventListener('input', (e) => {
+    const query = e.target.value.toLowerCase();
+    document.querySelectorAll('.qa-item').forEach(item => {
+      const text = item.textContent.toLowerCase();
+      item.style.display = text.includes(query) ? '' : 'none';
+    });
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Testing Strategy — Agent SLAM 2026 Bot Docs</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; background: #f8f9fa; color: #333; line-height: 1.6; }
+@media (prefers-color-scheme: dark) { body { background: #1a1a1a; color: #e0e0e0; } }
+.container { display: grid; grid-template-columns: 260px 1fr; gap: 0; min-height: 100vh; }
+.sidebar { background: #fff; border-right: 1px solid #e0e0e0; padding: 20px; overflow-y: auto; max-height: 100vh; position: sticky; top: 0; }
+@media (prefers-color-scheme: dark) { .sidebar { background: #242424; border-right-color: #444; } }
+@media (max-width: 768px) { .container { grid-template-columns: 1fr; } .sidebar { display: none; } }
+.sidebar h1 { font-size: 17px; margin-bottom: 4px; }
+.sidebar .subtitle { font-size: 12px; color: #888; margin-bottom: 18px; }
+.nav-link { display: block; padding: 10px; margin-bottom: 4px; color: #666; text-decoration: none; border-radius: 4px; font-size: 14px; }
+.nav-link:hover { background: #f0f0f0; }
+@media (prefers-color-scheme: dark) { .nav-link { color: #aaa; } .nav-link:hover { background: #333; } }
+.nav-link.active { background: #007bff; color: white; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .nav-link.active { background: #0056b3; } }
+.content { padding: 40px; max-width: 900px; margin: 0 auto; }
+.content h1 { font-size: 30px; margin-bottom: 10px; }
+.content h2 { font-size: 22px; margin-top: 32px; margin-bottom: 14px; }
+.content h3 { font-size: 17px; margin-top: 20px; margin-bottom: 10px; }
+.content p { margin-bottom: 12px; }
+.content ul, .content ol { margin: 10px 0 10px 22px; }
+.content li { margin-bottom: 6px; }
+.qa-item { margin-bottom: 16px; border: 1px solid #e0e0e0; border-radius: 6px; overflow: hidden; }
+@media (prefers-color-scheme: dark) { .qa-item { border-color: #444; } }
+.qa-question { padding: 15px; background: #f9f9f9; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; gap: 10px; }
+@media (prefers-color-scheme: dark) { .qa-question { background: #2a2a2a; } }
+.qa-question:hover { background: #efefef; }
+@media (prefers-color-scheme: dark) { .qa-question:hover { background: #333; } }
+.qa-difficulty { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+.qa-difficulty.basic { background: #d4edda; color: #155724; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.basic { background: #1e5631; color: #90ee90; } }
+.qa-difficulty.intermediate { background: #fff3cd; color: #856404; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.intermediate { background: #5d4037; color: #ffd700; } }
+.qa-difficulty.advanced { background: #f8d7da; color: #721c24; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.advanced { background: #5c1a1a; color: #ff6b6b; } }
+.qa-answer { padding: 15px; display: none; }
+@media (prefers-color-scheme: dark) { .qa-answer { background: #1a1a1a; } }
+.qa-answer.open { display: block; }
+.qa-answer p { margin-bottom: 10px; }
+.qa-answer code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 13px; }
+@media (prefers-color-scheme: dark) { .qa-answer code { background: #2a2a2a; } }
+.qa-answer pre { background: #f4f4f4; padding: 12px; border-radius: 4px; overflow-x: auto; margin: 10px 0; font-size: 13px; }
+@media (prefers-color-scheme: dark) { .qa-answer pre { background: #2a2a2a; } }
+.qa-answer pre code { background: none; padding: 0; }
+.callout { padding: 15px; margin: 15px 0; border-left: 4px solid #007bff; background: #e7f3ff; border-radius: 4px; }
+@media (prefers-color-scheme: dark) { .callout { background: #1a3a52; border-left-color: #0056b3; } }
+.callout.warning { border-left-color: #ff9800; background: #fff3e0; }
+@media (prefers-color-scheme: dark) { .callout.warning { background: #4d2a0e; border-left-color: #ff9800; } }
+.callout strong { display: block; margin-bottom: 5px; }
+.data-table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; }
+.data-table th { background: #f0f0f0; padding: 10px 12px; text-align: left; font-weight: 600; border-bottom: 2px solid #ddd; }
+@media (prefers-color-scheme: dark) { .data-table th { background: #2a2a2a; border-bottom-color: #444; } }
+.data-table td { padding: 10px 12px; border-bottom: 1px solid #e0e0e0; }
+@media (prefers-color-scheme: dark) { .data-table td { border-bottom-color: #444; } }
+.data-table tr:hover { background: #f9f9f9; }
+@media (prefers-color-scheme: dark) { .data-table tr:hover { background: #2a2a2a; } }
+.toggle-sidebar { display: none; background: none; border: none; font-size: 24px; cursor: pointer; padding: 10px; }
+@media (max-width: 768px) { .toggle-sidebar { display: block; } .content { padding: 20px; } }
+#search-input { width: 100%; padding: 8px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; background: #fff; color: #333; }
+@media (prefers-color-scheme: dark) { #search-input { background: #1a1a1a; color: #e0e0e0; border-color: #444; } }
+</style>
+</head>
+<body>
+<div class="container">
+<nav class="sidebar" id="sidebar">
+  <h1>Agent SLAM 2026</h1>
+  <div class="subtitle">Debate bot — interview docs</div>
+  <input type="text" id="search-input" placeholder="Search this page...">
+  <a class="nav-link" href="index.html">Overview</a>
+  <a class="nav-link" href="architecture.html">System Architecture</a>
+  <a class="nav-link" href="websocket-protocol.html">WebSocket Protocol &amp; State</a>
+  <a class="nav-link" href="debate-engine.html">AI Debate Engine</a>
+  <a class="nav-link" href="strategy-prompting.html">Prompt Engineering &amp; Strategy</a>
+  <a class="nav-link" href="reliability.html">Reliability &amp; Adaptive Modes</a>
+  <a class="nav-link active" href="testing.html">Testing Strategy</a>
+  <a class="nav-link" href="walkthrough.html">Code Walkthrough</a>
+  <a class="nav-link" href="decisions.html">Engineering Decisions</a>
+  <a class="nav-link" href="bugs-lessons.html">Bugs &amp; Lessons Learned</a>
+  <a class="nav-link" href="limitations.html">Limitations &amp; Status</a>
+  <a class="nav-link" href="frontend-dashboard.html">Frontend Dashboard</a>
+</nav>
+<main class="content">
+  <button class="toggle-sidebar" id="toggle-btn">☰</button>
+  <h1>Testing Strategy</h1>
+  <p>This page documents the two local test harnesses used to validate the bot before competition. Both exist because the official competition sandbox is rate-limited and does not simulate realistic opponent behavior. Local testing allows unlimited iteration and full visibility into bot performance.</p>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      Why do we need local test servers instead of using the official sandbox?
+      <span class="qa-difficulty basic">Basic</span>
+    </div>
+    <div class="qa-answer">
+      <p>The official competition sandbox (referenced in the codebase and competition rulebook) has real-world constraints that limit testing velocity:</p>
+      <ul>
+        <li><strong>Rate limiting:</strong> The sandbox server imposes request rate limits to prevent abuse and to preserve server resources shared across all teams testing.</li>
+        <li><strong>No opponent simulation:</strong> The sandbox does not automatically inject opponent arguments; a human must supply them via the API, which is slow and error-prone during rapid iteration.</li>
+        <li><strong>No full-match simulation:</strong> The sandbox does not simulate the full 10-minute match flow with realistic debate pacing and time pressure.</li>
+        <li><strong>Cost and audit overhead:</strong> Every sandbox match consumes API quota and is logged by the administrators. Running 20 test matches on sandbox would be conspicuous; running 20 locally is free and private.</li>
+      </ul>
+      <p>Local test servers allow the bot to run unlimited debate cycles, test all code paths (including emergency modes), and isolate specific failure modes without consuming competition credits or drawing admin attention.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What is tests/test_server.py and when would you use it?
+      <span class="qa-difficulty basic">Basic</span>
+    </div>
+    <div class="qa-answer">
+      <p><code>tests/test_server.py</code> is an interactive test harness where a human provides opponent arguments via stdin (copy-paste). It simulates a live match by:</p>
+      <ol>
+        <li>Starting a WebSocket server on <code>localhost:8766</code></li>
+        <li>Waiting for the bot to connect and authenticate</li>
+        <li>Sending a <code>match-state</code> message to trigger the bot's opening argument</li>
+        <li>Waiting for the bot to respond (logging "BOT DID NOT RESPOND IN 180s — DQ SCENARIO" if timeout)</li>
+        <li>Prompting the human to paste an opponent argument via stdin (blank line to send)</li>
+        <li>Injecting that argument as a <code>debate-message</code> from the opponent team</li>
+        <li>Flipping the turn back to the bot, which generates a rebuttal</li>
+        <li>Repeating until the match ends or the human exits</li>
+      </ol>
+      <p><strong>Use this when:</strong></p>
+      <ul>
+        <li>You want to test the bot's rebuttal quality against real ChatGPT or research-backed arguments.</li>
+        <li>You need manual judgment on whether the bot's arguments are persuasive (automation can't score rhetoric).</li>
+        <li>You're testing niche edge cases (e.g., "what if opponent makes a valid logical point?").</li>
+        <li>You want visibility into the bot's thinking for a specific debate segment.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      How do you run the interactive test server?
+      <span class="qa-difficulty basic">Basic</span>
+    </div>
+    <div class="qa-answer">
+      <p>From the docstring in <code>tests/test_server.py</code>:</p>
+      <pre><code>Terminal 1:  python3 tests/test_server.py
+Terminal 2:  SANDBOX_WS_URL=ws://localhost:8766 python3 agent.py --sandbox \
+              --topic "..." --pros team1 --cons team2</code></pre>
+      <p>The server runs on port 8766 and immediately starts listening. When the bot connects:</p>
+      <ul>
+        <li>The server logs <code>Connected to match server</code> (from the bot's websocket handler)</li>
+        <li>The server sends a <code>welcome</code> message (logged in the bot)</li>
+        <li>The server sends <code>match-state(started, BOT_TEAM)</code> to trigger the bot's opening</li>
+        <li>Terminal 1 waits for a response and then prompts: <code>Enter opponent message (blank line to send):</code></li>
+        <li>You type or paste the opponent's argument, press Enter twice, and the server injects it</li>
+        <li>The bot generates a rebuttal and sends it</li>
+        <li>Repeat until you type "quit" or 180 seconds pass without a bot response (simulating a DQ)</li>
+      </ul>
+      <p><strong>Key environment variables:</strong></p>
+      <ul>
+        <li><code>SANDBOX_WS_URL=ws://localhost:8766</code> — tells the bot to connect to the local server instead of the official sandbox</li>
+        <li><code>--topic "..."</code> — the debate topic (e.g., "The US tariffs imposed in 2025 will do more harm than good")</li>
+        <li><code>--pros team1 --cons team2</code> — the stance assignment (bot will be CON, opponent will be PRO)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What validation does the interactive test server perform?
+      <span class="qa-difficulty intermediate">Intermediate</span>
+    </div>
+    <div class="qa-answer">
+      <p>After each bot message, <code>test_server.py</code> runs a validation routine in the <code>handle_bot</code> function:</p>
+      <pre><code>if msg_type in ("debate-message", "sandbox-message"):
+    text = msg.get("data", {}).get("message", "")
+    match.bot_msgs += 1
+    # Validation
+    issues = []
+    if len(text) &gt; 3000:
+        issues.append(f"OVER LIMIT: {len(text)} chars")
+    if "**" in text or "##" in text or "```" in text:
+        issues.append("MARKDOWN DETECTED")
+    if len(text) &lt; 500:
+        issues.append(f"SHORT: {len(text)} chars")</code></pre>
+      <p><strong>Validation checks:</strong></p>
+      <ul>
+        <li><strong>Over 3000 chars:</strong> The competition rulebook mandates a 3000-character hard limit. Any message &gt;3000 chars is flagged as disqualifying.</li>
+        <li><strong>Markdown syntax:</strong> Markdown like <code>**bold**</code>, <code>##heading</code>, or <code>```code```</code> will fail on the server (which expects plain text). This check catches accidental formatting.</li>
+        <li><strong>Under 500 chars:</strong> Debates require substantive arguments. A message under 500 chars is flagged as potentially too short (not a hard error, but a warning).</li>
+      </ul>
+      <p>These validation checks are NOT enforced by the local server; they are warnings printed to help debug bot issues before sandbox/live competition.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What is tests/full_test.py and how does it differ from the interactive server?
+      <span class="qa-difficulty intermediate">Intermediate</span>
+    </div>
+    <div class="qa-answer">
+      <p><code>tests/full_test.py</code> is a fully automated test harness that simulates a complete 10-minute debate (600 seconds) with a pre-scripted opponent. Key differences from the interactive server:</p>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Aspect</th>
+            <th>test_server.py (Interactive)</th>
+            <th>full_test.py (Automated)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Match duration</strong></td>
+            <td>150 seconds (2.5 min)</td>
+            <td>600 seconds (10 min)</td>
+          </tr>
+          <tr>
+            <td><strong>Opponent arguments</strong></td>
+            <td>Human pastes via stdin</td>
+            <td>6 pre-scripted PRO arguments</td>
+          </tr>
+          <tr>
+            <td><strong>Human intervention</strong></td>
+            <td>Yes, required</td>
+            <td>No, fully automated</td>
+          </tr>
+          <tr>
+            <td><strong>Best for</strong></td>
+            <td>Manual quality review, edge cases</td>
+            <td>Regression testing, phase flow, CI pipeline</td>
+          </tr>
+          <tr>
+            <td><strong>Output</strong></td>
+            <td>Terminal logs + human judgment</td>
+            <td>Summary of bot messages + issues found</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      How does the auto-opponent inject arguments in full_test.py?
+      <span class="qa-difficulty advanced">Advanced</span>
+    </div>
+    <div class="qa-answer">
+      <p>The <code>full_test.py</code> harness includes 6 pre-written PRO arguments that simulate a realistic debate. Per the file's structure documentation:</p>
+      <pre><code>OPPONENT_ARGUMENTS = [ "...(6 pre-written PRO arguments)..." ]
+
+async def run_opponent():
+    """Auto-opponent logic: waits for bot, starts match, injects the 6 arguments in sequence
+    with 5-8s thinking delays between them, waiting up to 150s for each bot response
+    (logs 'BOT DID NOT RESPOND WITHIN 150s — POTENTIAL DQ SCENARIO' on timeout).
+    Validates each bot response: flags &gt;3000 chars, markdown (** ## ```), and &lt;500 chars as SHORT.
+    Stops injecting further arguments if &lt;30s remain. Sends match-finish at the end and logs
+    a summary of bot_msgs/opp_msgs sent."""</code></pre>
+      <p><strong>How the injection works:</strong></p>
+      <ol>
+        <li>The test server waits for the bot to connect, then starts the match by sending <code>match-state(status=started, turn=BOT_TEAM)</code> to trigger the opening.</li>
+        <li>After receiving the opening, the server injects the first PRO argument as a <code>debate-message</code> from <code>OPP_TEAM</code>.</li>
+        <li>It then waits up to 150 seconds for the bot to respond with a rebuttal.</li>
+        <li>If the bot does not respond within 150s, it logs "BOT DID NOT RESPOND WITHIN 150s — POTENTIAL DQ SCENARIO" and stops injecting (simulating the real 2-minute penalty).</li>
+        <li>Once the bot responds, the server waits 5-8 seconds (simulating human thinking time), then injects the next argument.</li>
+        <li>This repeats for all 6 arguments, or until &lt;30 seconds remain in the match (at which point injection stops to avoid mid-closing arguments).</li>
+        <li>When time expires or all arguments are sent, the server sends a <code>match-finish</code> message and logs a summary: <code>bot_msgs sent, opp_msgs received</code>.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What is the purpose of the 6 pre-written arguments in full_test.py?
+      <span class="qa-difficulty intermediate">Intermediate</span>
+    </div>
+    <div class="qa-answer">
+      <p>The 6 pre-scripted PRO arguments are not real research data; they are test fixtures designed to exercise the bot's full debate flow. Per the file's documentation:</p>
+      <pre><code># 6 pre-written, competition-quality PRO arguments (opening, rebuttal, cross-examination
+# WITH a real citable URL to test the Jina fetch path, defense, late-defense/pressure, closing).
+# Each is 3-6 sentences with specific (fabricated-for-testing) statistics and named sources
+# like "Peterson Institute," "Brookings Institution," "World Bank," "Yale Budget Lab" —
+# these are test fixtures to exercise the bot's rebuttal logic, not real research data used live.</code></pre>
+      <p><strong>The 6 arguments span the debate phases:</strong></p>
+      <ol>
+        <li><strong>Opening:</strong> Bot's opening + opponent's opening</li>
+        <li><strong>Rebuttal 1:</strong> Opponent attacks bot's opening</li>
+        <li><strong>Cross-examination:</strong> Opponent makes aggressive logical point</li>
+        <li><strong>One argument includes a real citable URL</strong> to test the Jina fetch path (the web search tool that the bot uses to cite sources)</li>
+        <li><strong>Defense/Pressure:</strong> Opponent doubles down under time pressure</li>
+        <li><strong>Closing:</strong> Opponent's closing summary</li>
+      </ol>
+      <p><strong>Purpose:</strong> To verify that the bot can navigate all 5 debate phases (opening, rebuttal, cross-exam, defense, closing) without crashing, timing out, or violating the 3000-char limit. It's a smoke test for the entire debate flow, not a quality evaluation.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      How do you run the automated full_test.py?
+      <span class="qa-difficulty intermediate">Intermediate</span>
+    </div>
+    <div class="qa-answer">
+      <p>From the docstring in <code>full_test.py</code>:</p>
+      <pre><code>Terminal 1:  python3 tests/full_test.py
+Terminal 2:  SANDBOX_WS_URL=ws://localhost:8766 python3 agent.py --sandbox \
+              --topic "The US tariffs imposed in 2025 will do more harm than good to the global economy" \
+              --pros team1 --cons team2</code></pre>
+      <p><strong>What happens:</strong></p>
+      <ol>
+        <li>Terminal 1 starts the test server on port 8766, initializes a 600-second match timer, and prepares the 6 arguments.</li>
+        <li>Terminal 2 connects the bot to <code>ws://localhost:8766</code> in sandbox mode.</li>
+        <li>The server sends a welcome and match-state to trigger the bot's opening argument.</li>
+        <li>The server waits for a response, then injects argument 1 (PRO opening).</li>
+        <li>The bot generates a rebuttal (CON rebuttal 1).</li>
+        <li>The server waits 5-8 seconds, then injects argument 2 (PRO rebuttal), and so on.</li>
+        <li>After 600 seconds elapse, the server sends match-finish and logs the final summary.</li>
+        <li>Both the bot and server log all messages to the <code>logs/</code> directory for post-match analysis.</li>
+      </ol>
+      <p><strong>No human intervention required.</strong> This is useful for CI pipelines or overnight testing runs.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What does "stops injecting further arguments if &lt;30s remain" mean?
+      <span class="qa-difficulty basic">Basic</span>
+    </div>
+    <div class="qa-answer">
+      <p>Near the end of the match, the test server stops injecting new opponent arguments if less than 30 seconds remain. This is deliberate:</p>
+      <ul>
+        <li>If there are only 20 seconds left and the server injects a new argument, the bot has ~15 seconds to generate a response before the match ends.</li>
+        <li>The bot's closing mode is designed to send a final summary when &lt;150 seconds remain, not to rebut a brand-new point.</li>
+        <li>If the server kept injecting, the bot might miss its window to send a closing statement (which counts toward persuasiveness score).</li>
+        <li>By stopping injections early, the test ensures the bot gets a chance to run its closing phase, which tests the <code>call_mode == "critical"</code> logic in reliability.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      How do the two test harnesses relate to the bot's code?
+      <span class="qa-difficulty advanced">Advanced</span>
+    </div>
+    <div class="qa-answer">
+      <p>Both test harnesses run the <strong>exact same bot code</strong> as live competition; they only replace the WebSocket server. The bot itself does not know it's in a test — it sends and receives JSON messages over a WebSocket, which is agnostic to whether that socket is connected to the competition server or a local test server.</p>
+      <p>This design has several advantages:</p>
+      <ul>
+        <li><strong>No test-specific code in the bot:</strong> The bot has no conditional branches like <code>if TEST_MODE: ... else: ...</code>. It simply connects to whatever WebSocket URL is provided via <code>WS_URL</code> or <code>SANDBOX_WS_URL</code> environment variables.</li>
+        <li><strong>Identical message flow:</strong> The test servers implement the exact same JSON message types (<code>welcome</code>, <code>match-state</code>, <code>debate-message</code>, <code>match-finish</code>) as the real competition server. The bot's handlers do not distinguish.</li>
+        <li><strong>Full visibility:</strong> Because the test servers are in the same repository and under the author's control, they can log every message, every WebSocket frame, and every API call the bot makes, providing full observability during debugging.</li>
+      </ul>
+      <p>This is a common pattern in distributed systems testing: mock the dependencies (WebSocket server) while keeping the system under test (the bot) unchanged.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Test-Driven Iteration:</strong> Before the competition, run full_test.py at least 5 times. Each run tests the bot against the same 6 arguments, so you can measure whether your prompt changes actually improve rebuttal quality. Log the response times, char counts, and call_mode transitions from each run, and track whether the bot correctly enters closing mode near the end. This data will show whether your last-minute tuning helped or hurt.
+  </div>
+
+  <div class="callout warning">
+    <strong>Sandbox Transition:</strong> The transition from local test_server.py to official sandbox is critical. Before the real competition, run at least one full match on the official sandbox (using the WS_URL and credentials provided by the organizers). This is your only chance to verify that real network conditions, real server timing, and real error responses don't break the bot. Local tests can't catch rate-limiting errors, authentication failures, or message format incompatibilities with the real server. Budget 2 hours for this verification run.
+  </div>
+
+</main>
+</div>
+<script>
+const toggleBtn = document.getElementById('toggle-btn');
+const sidebar = document.getElementById('sidebar');
+if (toggleBtn) {
+  toggleBtn.addEventListener('click', () => {
+    sidebar.style.display = sidebar.style.display === 'none' ? 'block' : 'none';
+  });
+}
+document.querySelectorAll('.qa-question').forEach(question => {
+  question.addEventListener('click', () => {
+    const answer = question.nextElementSibling;
+    answer.classList.toggle('open');
+  });
+});
+const searchInput = document.getElementById('search-input');
+if (searchInput) {
+  searchInput.addEventListener('input', (e) => {
+    const query = e.target.value.toLowerCase();
+    document.querySelectorAll('.qa-item').forEach(item => {
+      const text = item.textContent.toLowerCase();
+      item.style.display = text.includes(query) ? '' : 'none';
+    });
+  });
+}
+</script>
+</body>
+</html>

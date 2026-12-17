@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebSocket Protocol &amp; State — Agent SLAM 2026 Bot Docs</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; background: #f8f9fa; color: #333; line-height: 1.6; }
+@media (prefers-color-scheme: dark) { body { background: #1a1a1a; color: #e0e0e0; } }
+.container { display: grid; grid-template-columns: 260px 1fr; gap: 0; min-height: 100vh; }
+.sidebar { background: #fff; border-right: 1px solid #e0e0e0; padding: 20px; overflow-y: auto; max-height: 100vh; position: sticky; top: 0; }
+@media (prefers-color-scheme: dark) { .sidebar { background: #242424; border-right-color: #444; } }
+@media (max-width: 768px) { .container { grid-template-columns: 1fr; } .sidebar { display: none; } }
+.sidebar h1 { font-size: 17px; margin-bottom: 4px; }
+.sidebar .subtitle { font-size: 12px; color: #888; margin-bottom: 18px; }
+.nav-link { display: block; padding: 10px; margin-bottom: 4px; color: #666; text-decoration: none; border-radius: 4px; font-size: 14px; }
+.nav-link:hover { background: #f0f0f0; }
+@media (prefers-color-scheme: dark) { .nav-link { color: #aaa; } .nav-link:hover { background: #333; } }
+.nav-link.active { background: #007bff; color: white; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .nav-link.active { background: #0056b3; } }
+.content { padding: 40px; max-width: 900px; margin: 0 auto; }
+.content h1 { font-size: 30px; margin-bottom: 10px; }
+.content h2 { font-size: 22px; margin-top: 32px; margin-bottom: 14px; }
+.content h3 { font-size: 17px; margin-top: 20px; margin-bottom: 10px; }
+.content p { margin-bottom: 12px; }
+.content ul, .content ol { margin: 10px 0 10px 22px; }
+.content li { margin-bottom: 6px; }
+.qa-item { margin-bottom: 16px; border: 1px solid #e0e0e0; border-radius: 6px; overflow: hidden; }
+@media (prefers-color-scheme: dark) { .qa-item { border-color: #444; } }
+.qa-question { padding: 15px; background: #f9f9f9; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; gap: 10px; }
+@media (prefers-color-scheme: dark) { .qa-question { background: #2a2a2a; } }
+.qa-question:hover { background: #efefef; }
+@media (prefers-color-scheme: dark) { .qa-question:hover { background: #333; } }
+.qa-difficulty { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+.qa-difficulty.basic { background: #d4edda; color: #155724; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.basic { background: #1e5631; color: #90ee90; } }
+.qa-difficulty.intermediate { background: #fff3cd; color: #856404; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.intermediate { background: #5d4037; color: #ffd700; } }
+.qa-difficulty.advanced { background: #f8d7da; color: #721c24; }
+@media (prefers-color-scheme: dark) { .qa-difficulty.advanced { background: #5c1a1a; color: #ff6b6b; } }
+.qa-answer { padding: 15px; display: none; }
+@media (prefers-color-scheme: dark) { .qa-answer { background: #1a1a1a; } }
+.qa-answer.open { display: block; }
+.qa-answer p { margin-bottom: 10px; }
+.qa-answer code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 13px; }
+@media (prefers-color-scheme: dark) { .qa-answer code { background: #2a2a2a; } }
+.qa-answer pre { background: #f4f4f4; padding: 12px; border-radius: 4px; overflow-x: auto; margin: 10px 0; font-size: 13px; }
+@media (prefers-color-scheme: dark) { .qa-answer pre { background: #2a2a2a; } }
+.qa-answer pre code { background: none; padding: 0; }
+.callout { padding: 15px; margin: 15px 0; border-left: 4px solid #007bff; background: #e7f3ff; border-radius: 4px; }
+@media (prefers-color-scheme: dark) { .callout { background: #1a3a52; border-left-color: #0056b3; } }
+.callout.warning { border-left-color: #ff9800; background: #fff3e0; }
+@media (prefers-color-scheme: dark) { .callout.warning { background: #4d2a0e; border-left-color: #ff9800; } }
+.callout strong { display: block; margin-bottom: 5px; }
+.data-table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; }
+.data-table th { background: #f0f0f0; padding: 10px 12px; text-align: left; font-weight: 600; border-bottom: 2px solid #ddd; }
+@media (prefers-color-scheme: dark) { .data-table th { background: #2a2a2a; border-bottom-color: #444; } }
+.data-table td { padding: 10px 12px; border-bottom: 1px solid #e0e0e0; }
+@media (prefers-color-scheme: dark) { .data-table td { border-bottom-color: #444; } }
+.data-table tr:hover { background: #f9f9f9; }
+@media (prefers-color-scheme: dark) { .data-table tr:hover { background: #2a2a2a; } }
+.toggle-sidebar { display: none; background: none; border: none; font-size: 24px; cursor: pointer; padding: 10px; }
+@media (max-width: 768px) { .toggle-sidebar { display: block; } .content { padding: 20px; } }
+#search-input { width: 100%; padding: 8px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; background: #fff; color: #333; }
+@media (prefers-color-scheme: dark) { #search-input { background: #1a1a1a; color: #e0e0e0; border-color: #444; } }
+</style>
+</head>
+<body>
+<div class="container">
+<nav class="sidebar" id="sidebar">
+  <h1>Agent SLAM 2026</h1>
+  <div class="subtitle">Debate bot — interview docs</div>
+  <input type="text" id="search-input" placeholder="Search this page...">
+  <a class="nav-link" href="index.html">Overview</a>
+  <a class="nav-link" href="architecture.html">System Architecture</a>
+  <a class="nav-link active" href="websocket-protocol.html">WebSocket Protocol &amp; State</a>
+  <a class="nav-link" href="debate-engine.html">AI Debate Engine</a>
+  <a class="nav-link" href="strategy-prompting.html">Prompt Engineering &amp; Strategy</a>
+  <a class="nav-link" href="reliability.html">Reliability &amp; Adaptive Modes</a>
+  <a class="nav-link" href="testing.html">Testing Strategy</a>
+  <a class="nav-link" href="walkthrough.html">Code Walkthrough</a>
+  <a class="nav-link" href="decisions.html">Engineering Decisions</a>
+  <a class="nav-link" href="bugs-lessons.html">Bugs &amp; Lessons Learned</a>
+  <a class="nav-link" href="limitations.html">Limitations &amp; Status</a>
+  <a class="nav-link" href="frontend-dashboard.html">Frontend Dashboard</a>
+</nav>
+<main class="content">
+  <button class="toggle-sidebar" id="toggle-btn">☰</button>
+  <h1>WebSocket Protocol &amp; State</h1>
+  <p>The bot communicates exclusively over WebSocket. This page documents the 13 message types handled by <code>ws_client.py — listen()</code>, the MatchState dataclass that tracks live match state, turn detection logic, and the JSON payload formats for incoming and outgoing messages.</p>
+
+  <h2>Incoming Message Types (13 total)</h2>
+
+  <table class="data-table">
+    <tr>
+      <th>Type</th>
+      <th>Handler</th>
+      <th>Action</th>
+    </tr>
+    <tr>
+      <td><code>welcome</code></td>
+      <td>inline in <code>listen()</code></td>
+      <td>Log connection confirmation. No state change.</td>
+    </tr>
+    <tr>
+      <td><code>match-state</code></td>
+      <td><code>handle_match_state()</code></td>
+      <td>Full state update (teams, topic, turn, status, finish_time). One-time research triggered if topic just arrived. Check if our_turn and call <code>take_turn()</code>.</td>
+    </tr>
+    <tr>
+      <td><code>match-update</code></td>
+      <td><code>handle_match_update()</code></td>
+      <td>Match started: set status=&quot;started&quot; and update finish_time. Check turn and call <code>take_turn()</code>.</td>
+    </tr>
+    <tr>
+      <td><code>debate-message</code></td>
+      <td><code>handle_debate_message()</code></td>
+      <td>Opponent argument received: record in conversation. If opponent cited a URL, fetch it via Jina. Set our_turn=True and call <code>take_turn()</code>.</td>
+    </tr>
+    <tr>
+      <td><code>sandbox-message</code></td>
+      <td>inline in <code>listen()</code></td>
+      <td>Echo of our own message (sandbox mode only). Log, no other action.</td>
+    </tr>
+    <tr>
+      <td><code>match-paused</code></td>
+      <td>inline in <code>listen()</code></td>
+      <td>Set status=&quot;paused&quot;, abort any in-progress turn. Wait for match-resumed.</td>
+    </tr>
+    <tr>
+      <td><code>match-resumed</code></td>
+      <td><code>handle_match_resumed()</code></td>
+      <td>Match resumed: update finish_time, set status=&quot;started&quot;. Check turn and call <code>take_turn()</code>.</td>
+    </tr>
+    <tr>
+      <td><code>match-finish</code></td>
+      <td><code>handle_match_finish()</code></td>
+      <td>Match over: set running=False. Bot shuts down gracefully and logs usage summary.</td>
+    </tr>
+    <tr>
+      <td><code>previous-message</code></td>
+      <td><code>handle_previous_messages()</code></td>
+      <td>Late-join recovery: load past conversation history from server. Recount message_count from loaded data.</td>
+    </tr>
+    <tr>
+      <td><code>user-joined</code></td>
+      <td>inline in <code>listen()</code></td>
+      <td>Spectator joined. Log only, no state change.</td>
+    </tr>
+    <tr>
+      <td><code>user-left</code></td>
+      <td>inline in <code>listen()</code></td>
+      <td>Spectator left. Log only, no state change.</td>
+    </tr>
+    <tr>
+      <td><code>error</code></td>
+      <td>inline in <code>listen()</code></td>
+      <td>Server error: log warning, transcribe to audit log. Do not crash.</td>
+    </tr>
+    <tr>
+      <td><code>info</code></td>
+      <td>inline in <code>listen()</code></td>
+      <td>Server info message. Log at INFO level.</td>
+    </tr>
+  </table>
+
+  <div class="callout">
+    <strong>All handlers wrapped in try/except:</strong> A malformed message or handler exception does NOT kill the listen loop. The bot logs the error and continues waiting for the next message.
+  </div>
+
+  <h2>MatchState Dataclass</h2>
+
+  <p><code>state_machine.py</code> defines the MatchState dataclass with these fields and computed properties:</p>
+
+  <h3>Fields</h3>
+  <table class="data-table">
+    <tr>
+      <th>Field</th>
+      <th>Type</th>
+      <th>Set By</th>
+      <th>Purpose</th>
+    </tr>
+    <tr>
+      <td><code>team1</code></td>
+      <td>str</td>
+      <td><code>update_from_match_state()</code></td>
+      <td>First team name from match-state</td>
+    </tr>
+    <tr>
+      <td><code>team2</code></td>
+      <td>str</td>
+      <td><code>update_from_match_state()</code></td>
+      <td>Second team name from match-state</td>
+    </tr>
+    <tr>
+      <td><code>topic</code></td>
+      <td>str</td>
+      <td><code>update_from_match_state()</code></td>
+      <td>Debate topic (e.g., &quot;Should AI be regulated?&quot;)</td>
+    </tr>
+    <tr>
+      <td><code>turn</code></td>
+      <td>str</td>
+      <td><code>update_from_match_state()</code> or message handlers</td>
+      <td>Team name of who should speak next</td>
+    </tr>
+    <tr>
+      <td><code>status</code></td>
+      <td>str</td>
+      <td><code>update_from_match_state()</code></td>
+      <td>&quot;pending&quot;, &quot;started&quot;, or &quot;paused&quot;</td>
+    </tr>
+    <tr>
+      <td><code>finish_time</code></td>
+      <td>int</td>
+      <td>match-state or match-update handlers</td>
+      <td>Unix milliseconds when match ends (server-side clock)</td>
+    </tr>
+    <tr>
+      <td><code>our_team</code></td>
+      <td>str</td>
+      <td>Set in <code>main()</code> from TEAM_NAME env var</td>
+      <td>Our bot&apos;s team name (used for turn detection)</td>
+    </tr>
+    <tr>
+      <td><code>conversation</code></td>
+      <td>list</td>
+      <td><code>record_opponent_message()</code>, <code>record_our_message()</code></td>
+      <td>List of dicts: {&quot;team&quot;, &quot;message&quot;, &quot;timestamp&quot;, &quot;is_ours&quot;}</td>
+    </tr>
+    <tr>
+      <td><code>message_count</code></td>
+      <td>int</td>
+      <td><code>record_our_message()</code></td>
+      <td>How many times our bot has sent a message (used for phase detection)</td>
+    </tr>
+    <tr>
+      <td><code>response_times</code></td>
+      <td>list</td>
+      <td><code>record_response_time()</code></td>
+      <td>List of floats: seconds taken per turn (used to compute avg_response_time for call_mode)</td>
+    </tr>
+    <tr>
+      <td><code>research_data</code></td>
+      <td>str</td>
+      <td><code>handle_match_state()</code></td>
+      <td>Pre-fetched background info and URLs, injected into every debate prompt</td>
+    </tr>
+    <tr>
+      <td><code>closing_sent</code></td>
+      <td>bool</td>
+      <td><code>take_turn()</code></td>
+      <td>Flag to prevent sending closing argument twice</td>
+    </tr>
+  </table>
+
+  <h3>Key Properties</h3>
+  <table class="data-table">
+    <tr>
+      <th>Property</th>
+      <th>Type</th>
+      <th>Logic</th>
+    </tr>
+    <tr>
+      <td><code>our_stance</code></td>
+      <td>str</td>
+      <td>Return &quot;PRO&quot; if <code>our_team == pros</code>, else &quot;CON&quot;</td>
+    </tr>
+    <tr>
+      <td><code>is_our_turn</code></td>
+      <td>bool</td>
+      <td>Return <code>turn == our_team AND status == "started"</code></td>
+    </tr>
+    <tr>
+      <td><code>seconds_remaining_in_match</code></td>
+      <td>int</td>
+      <td>Compute <code>(finish_time - now_ms) / 1000</code>, max 0</td>
+    </tr>
+    <tr>
+      <td><code>seconds_on_our_turn</code></td>
+      <td>float</td>
+      <td>Compute <code>now - turn_start_time</code>. Used to guard against 85s cutoff.</td>
+    </tr>
+    <tr>
+      <td><code>avg_response_time</code></td>
+      <td>float</td>
+      <td>Return <code>sum(response_times) / len(response_times)</code>, or 0.0 if empty</td>
+    </tr>
+    <tr>
+      <td><code>debate_phase</code></td>
+      <td>str</td>
+      <td>Auto-detect: opening, rebuttal_first, cross_examination, defense, or closing</td>
+    </tr>
+    <tr>
+      <td><code>call_mode</code></td>
+      <td>str</td>
+      <td>Adaptive mode: fast, normal, caution, emergency, critical (based on time and avg response)</td>
+    </tr>
+  </table>
+
+  <h2>Turn Detection &amp; Our-Team Mapping</h2>
+
+  <p><code>MatchState.is_our_turn</code> property is the single source of truth for determining when the bot should speak. It requires both conditions:</p>
+  <pre><code>@property
+def is_our_turn(self) -&gt; bool:
+    return self.turn == self.our_team and self.status == "started"</code></pre>
+
+  <p><strong>The challenge:</strong> The server sends team names like &quot;team1&quot; or &quot;team2&quot;, but the bot is configured with TEAM_NAME from the environment (e.g., &quot;My-Team-Name&quot;). If these do not match exactly, <code>is_our_turn</code> will always be False and the bot never speaks.</p>
+
+  <p><strong>The solution:</strong> <code>update_from_match_state()</code> auto-maps our_team on first match-state arrival:</p>
+  <pre><code>if self.our_team and self.team1 and self.our_team not in (self.team1, self.team2):
+    if self.our_team.lower() in self.team1.lower():
+        self.our_team = self.team1
+    elif self.our_team.lower() in self.team2.lower():
+        self.our_team = self.team2</code></pre>
+
+  <p>This case-insensitive substring match handles off-by-one naming mismatches (e.g., TEAM_NAME=&quot;My-Team&quot; vs server &quot;MY-TEAM-1&quot;). If no match is found, an error is logged and the bot cannot identify its turn.</p>
+
+  <div class="callout warning">
+    <strong>Pre-match validation:</strong> Before match day, ensure TEAM_NAME exactly matches what the server will send, or at least shares a clear substring. A mismatch means zero arguments sent and guaranteed loss.
+  </div>
+
+  <h2>Outgoing Message Payloads</h2>
+
+  <h3>Live Mode (debate-message)</h3>
+  <pre><code>{
+  "type": "debate-message",
+  "data": {
+    "message": "Your argument text here"
+  }
+}</code></pre>
+
+  <h3>Sandbox Mode (sandbox-message)</h3>
+  <pre><code>{
+  "type": "sandbox-message",
+  "data": {
+    "message": "Your argument text here"
+  }
+}</code></pre>
+
+  <p>The only difference is the <code>type</code> field. The payload is built in <code>take_turn()</code> and sent via <code>send_json()</code>. Message length must be &lt;3000 chars (enforced by debate_engine trimming).</p>
+
+  <h2>Q&amp;A</h2>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      How many message types does the bot handle?
+      <span class="qa-difficulty basic">BASIC</span>
+    </div>
+    <div class="qa-answer">
+      <p><strong>13 types</strong>, all handled in <code>ws_client.py — listen()</code>:</p>
+      <ol>
+        <li>welcome</li>
+        <li>match-state</li>
+        <li>match-update</li>
+        <li>debate-message</li>
+        <li>sandbox-message</li>
+        <li>match-paused</li>
+        <li>match-resumed</li>
+        <li>match-finish</li>
+        <li>previous-message</li>
+        <li>user-joined</li>
+        <li>user-left</li>
+        <li>error</li>
+        <li>info</li>
+      </ol>
+      <p>The bot never sends unsupported message types and treats unknown types as benign (logs debug, continues listening).</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What is MatchState and why is it a dataclass?
+      <span class="qa-difficulty basic">BASIC</span>
+    </div>
+    <div class="qa-answer">
+      <p><code>MatchState</code> in <code>state_machine.py</code> is a single mutable object that holds the entire live match state: teams, topic, whose turn it is, conversation history, remaining time, etc. It is a dataclass (Python 3.10+ feature) for three reasons:</p>
+      <ol>
+        <li><strong>Type safety:</strong> Fields have explicit types (<code>team1: str</code>, <code>finish_time: int</code>), so IDE type checkers catch mismatches early</li>
+        <li><strong>Readability:</strong> All state is declared in one place; no hidden __init__ boilerplate</li>
+        <li><strong>Default factory:</strong> Mutable fields like <code>conversation: list = field(default_factory=list)</code> prevent accidental sharing across instances</li>
+      </ol>
+      <p>Every handler in <code>ws_client.py</code> calls methods on the same <code>state</code> object, so state is always synchronized and there is no race condition between turn detection and message sending.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      How does the bot detect it is its turn to speak?
+      <span class="qa-difficulty intermediate">INTERMEDIATE</span>
+    </div>
+    <div class="qa-answer">
+      <p>The bot checks the property <code>state.is_our_turn</code> (defined in <code>state_machine.py</code>):</p>
+      <pre><code>@property
+def is_our_turn(self) -&gt; bool:
+    return self.turn == self.our_team and self.status == "started"</code></pre>
+      <p><code>self.turn</code> is set by the server in match-state or debate-message handlers to the team name of who speaks next. <code>self.our_team</code> is our team's name (from TEAM_NAME env var, possibly auto-mapped via substring match). Match must also be <code>"started"</code> (not &quot;pending&quot; or &quot;paused&quot;).</p>
+      <p>Every incoming message handler checks <code>is_our_turn</code> after updating state, and if True calls <code>take_turn()</code>. This happens automatically with zero race conditions because all message handling is sequential in the <code>listen()</code> loop.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What is the auto-mapping heuristic for our_team and when does it run?
+      <span class="qa-difficulty advanced">ADVANCED</span>
+    </div>
+    <div class="qa-answer">
+      <p>When the first match-state arrives, <code>update_from_match_state()</code> compares the configured TEAM_NAME against server-sent team1 and team2. If they do not match exactly, the code attempts a case-insensitive substring match:</p>
+      <pre><code>if self.our_team and self.team1 and self.our_team not in (self.team1, self.team2):
+    if self.our_team.lower() in self.team1.lower():
+        self.our_team = self.team1  # overwrite
+    elif self.our_team.lower() in self.team2.lower():
+        self.our_team = self.team2</code></pre>
+      <p>For example, if TEAM_NAME=&quot;Alpha&quot; and server sends team1=&quot;ALPHA-TEAM&quot;, the substring match succeeds and our_team is updated to &quot;ALPHA-TEAM&quot;. Future <code>is_our_turn</code> checks now work.</p>
+      <p><strong>If no substring match is found:</strong> An error is logged but the bot does NOT shut down. Instead, <code>is_our_turn</code> will always be False and the bot will send zero arguments (silent failure). This is why environment validation before match day is critical.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What happens when match-state arrives and what is the state-update sequence?
+      <span class="qa-difficulty intermediate">INTERMEDIATE</span>
+    </div>
+    <div class="qa-answer">
+      <p><code>handle_match_state()</code> in <code>ws_client.py</code> is the most complex handler:</p>
+      <ol>
+        <li>Call <code>state.update_from_match_state(data)</code> which updates team1, team2, topic, turn, finish_time, pros, cons, status fields</li>
+        <li>Log the new state (turn, status, topic)</li>
+        <li><strong>One-time research:</strong> If topic just arrived (non-empty, not yet researched, status=&quot;started&quot;, web search enabled), spawn a background thread to fetch URLs and background info via <code>engine.research_topic()</code>. Timeout at 45 seconds. Store result in <code>state.research_data</code> (or empty string if timeout).</li>
+        <li>Check <code>is_our_turn</code> and call <code>take_turn()</code> if True</li>
+      </ol>
+      <p><strong>Timing note:</strong> research_topic runs in a thread, so it does not block the listen loop. If research is still running when it is our turn, the debate engine waits for it to finish before generating the opening argument.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      How does the bot track time and what are the key timing properties?
+      <span class="qa-difficulty intermediate">INTERMEDIATE</span>
+    </div>
+    <div class="qa-answer">
+      <p>MatchState has three timing-related properties:</p>
+      <table class="data-table">
+        <tr>
+          <th>Property</th>
+          <th>Computes</th>
+          <th>Used For</th>
+        </tr>
+        <tr>
+          <td><code>seconds_remaining_in_match</code></td>
+          <td><code>(finish_time - now_ms) / 1000</code></td>
+          <td>Decides call_mode (critical if &lt;60s), influences debate_phase (closing if &lt;150s)</td>
+        </tr>
+        <tr>
+          <td><code>seconds_on_our_turn</code></td>
+          <td><code>now - turn_start_time</code></td>
+          <td>Guard in take_turn(): skip if &gt;85s (avoid late sends)</td>
+        </tr>
+        <tr>
+          <td><code>avg_response_time</code></td>
+          <td><code>mean(response_times)</code></td>
+          <td>Influences call_mode (emergency if &gt;60s), caution if &gt;45s</td>
+        </tr>
+      </table>
+      <p><code>finish_time</code> is a Unix timestamp (milliseconds) from the server. The bot uses <code>time.time() * 1000</code> for comparison. <code>turn_start_time</code> is recorded in local time whenever a turn starts, either via <code>update_from_match_state()</code> or message handlers setting <code>self.turn = self.our_team</code>.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      How is the conversation history stored and retrieved?
+      <span class="qa-difficulty basic">BASIC</span>
+    </div>
+    <div class="qa-answer">
+      <p><code>state.conversation</code> is a list of dicts. Each entry has:</p>
+      <pre><code>{
+  "team": "team-name",
+  "message": "argument text",
+  "timestamp": "1234567890",
+  "is_ours": True or False
+}</code></pre>
+      <p>Messages are recorded by two methods:</p>
+      <ul>
+        <li><code>record_opponent_message(team, message, timestamp)</code> — called when debate-message arrives from the other team</li>
+        <li><code>record_our_message(message)</code> — called after we successfully send a message, using current time as timestamp</li>
+      </ul>
+      <p>Retrieved via <code>conversation_as_text(last_n=8)</code> which formats the last N messages as &quot;[US]: message&quot; or &quot;[OPPONENT]: message&quot; and returns a multi-line string for injection into debate prompts. Also <code>last_opponent_message()</code> returns the most recent non-our message (used for agility).</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What happens when the opponent cites a URL in their argument?
+      <span class="qa-difficulty advanced">ADVANCED</span>
+    </div>
+    <div class="qa-answer">
+      <p>In <code>handle_debate_message()</code>, after recording the opponent's message, the handler extracts any URLs from the message text using a regex:</p>
+      <pre><code>urls = re.findall(r'https?://[^\s\)\"\'>]+', message)</code></pre>
+      <p>If a URL is found and <code>use_web_search</code> is enabled, the bot calls <code>debate_engine.fetch_opponent_url(url)</code> (full implementation in debate_engine.py, not shown here) which fetches the URL content via Jina (a URL-to-text API). The fetched text is appended to <code>state.research_data</code> with the prefix:</p>
+      <pre><code>"OPPONENT CITED THIS SOURCE (read it and use it against them):\nURL: {url}\n{fetched_text}"</code></pre>
+      <p>This research data is then injected into the debate prompt, so the bot can directly rebut the opponent&apos;s cited source, not just their argument about it. This is a key anti-hallucination and agility feature.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      How does the bot handle late-joining a match (reconnection after partial conversation)?
+      <span class="qa-difficulty intermediate">INTERMEDIATE</span>
+    </div>
+    <div class="qa-answer">
+      <p>When the bot reconnects after a disconnect (or is spawned mid-match), the server sends a <code>previous-message</code> message containing all past exchanges. <code>handle_previous_messages()</code> processes it:</p>
+      <pre><code>async def handle_previous_messages(self, data: dict) -&gt; None:
+    conversations = data.get("conversations", [])
+    self.state.load_previous_messages(conversations)
+    logger.info("Loaded %d previous messages", len(conversations))</code></pre>
+      <p><code>load_previous_messages()</code> iterates over the conversation list, appends each to <code>state.conversation</code>, and re-counts <code>message_count</code> by summing entries where <code>is_ours == True</code>. This re-synchronizes the bot&apos;s understanding of how many turns it has taken.</p>
+      <p><strong>Caveat:</strong> <code>response_times</code> list is NOT reconstructed, so <code>avg_response_time</code> will be skewed on late join. The bot falls back to <code>normal</code> mode until a new response is recorded.</p>
+    </div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-question">
+      What format are outgoing messages and what happens if a message is too long?
+      <span class="qa-difficulty basic">BASIC</span>
+    </div>
+    <div class="qa-answer">
+      <p>Outgoing payloads are JSON:</p>
+      <pre><code>{
+  "type": "debate-message",
+  "data": {
+    "message": "Your argument text here"
+  }
+}</code></pre>
+      <p>or <code>"sandbox-message"</code> in sandbox mode. Built in <code>take_turn()</code> and sent via <code>send_json()</code>.</p>
+      <p><strong>Length constraint:</strong> Tournament rules limit messages to 3000 characters. The debate_engine trims responses to under 3000 chars (targeting 2800 for safety margin) by finding the last complete sentence boundary and truncating there. If the bot receives a message &gt;3000 chars from the API, it is trimmed before sending, so a late message is never rejected by the judge due to length.</p>
+    </div>
+  </div>
+
+</main>
+</div>
+<script>
+const toggleBtn = document.getElementById('toggle-btn');
+const sidebar = document.getElementById('sidebar');
+if (toggleBtn) {
+  toggleBtn.addEventListener('click', () => {
+    sidebar.style.display = sidebar.style.display === 'none' ? 'block' : 'none';
+  });
+}
+document.querySelectorAll('.qa-question').forEach(question => {
+  question.addEventListener('click', () => {
+    const answer = question.nextElementSibling;
+    answer.classList.toggle('open');
+  });
+});
+const searchInput = document.getElementById('search-input');
+if (searchInput) {
+  searchInput.addEventListener('input', (e) => {
+    const query = e.target.value.toLowerCase();
+    document.querySelectorAll('.qa-item').forEach(item => {
+      const text = item.textContent.toLowerCase();
+      item.style.display = text.includes(query) ? '' : 'none';
+    });
+  });
+}
+</script>
+</body>
+</html>
